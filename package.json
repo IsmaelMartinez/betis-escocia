@@ -36,13 +36,13 @@
   "dependencies": {
     "@hookform/resolvers": "^6.0.0",
     "@vercel/analytics": "^2.0.1",
-    "@vercel/speed-insights": "^2.1.0",
+    "@vercel/speed-insights": "^2.1.1",
     "axios": "^1.21.1",
     "axios-rate-limit": "^1.9.0",
     "clsx": "^2.1.1",
     "date-fns": "^4.4.0",
     "dotenv": "^18.0.10",
-    "lucide-react": "^1.77.0",
+    "lucide-react": "^1.82.0",
     "next": "^16.4.6",
     "react": "^19.2.5",
     "react-dom": "^19.3.1",
@@ -67,17 +67,17 @@
     "eslint": "^10.2.1",
     "eslint-config-next": "^16.4.6",
     "jsdom": "^30.1.3",
-    "lefthook": "^2.2.2",
+    "lefthook": "^2.2.4",
     "lighthouse": "^13.6.0",
     "playwright": "^1.59.1",
     "tailwindcss": "^4",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
-    "undici": "^8.13.0",
+    "undici": "^8.13.1",
     "vitest": "^5.0.0"
   },
   "optionalDependencies": {
-    "@rollup/rollup-linux-x64-gnu": "^4.68.7",
+    "@rollup/rollup-linux-x64-gnu": "^4.68.8",
     "@tailwindcss/oxide-linux-x64-gnu": "^4.2.4",
     "lightningcss-linux-x64-gnu": "^1.33.0"
   }
