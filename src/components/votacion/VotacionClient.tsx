@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import StyleMockup from "@/components/votacion/StyleMockup";
 import {
   COMMENT_TARGETS,
@@ -301,8 +302,8 @@ export default function VotacionClient() {
             Elige el estilo
           </h2>
           <p className="mt-2 max-w-2xl text-gray-600">
-            Cuatro direcciones para la portada. Los móviles son bocetos con
-            datos de ejemplo, no la web real.
+            Cuatro direcciones para la portada. Los móviles son bocetos; pulsa
+            en cada uno para ver la portada completa con datos de ejemplo.
           </p>
           <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {STYLE_OPTIONS.map((o) => {
@@ -317,9 +318,19 @@ export default function VotacionClient() {
                       : "border-gray-200"
                   }`}
                 >
-                  <div className="flex justify-center rounded-lg bg-betis-verde-light px-2 py-4">
+                  <Link
+                    href={`/votacion/estilos/${o.id}`}
+                    className="flex justify-center rounded-lg bg-betis-verde-light px-2 py-4 transition-opacity hover:opacity-90"
+                    aria-label={`Ver la portada completa: ${o.name}`}
+                  >
                     <StyleMockup id={o.id} />
-                  </div>
+                  </Link>
+                  <Link
+                    href={`/votacion/estilos/${o.id}`}
+                    className="text-sm font-semibold text-betis-verde-dark underline underline-offset-4 hover:text-betis-verde"
+                  >
+                    Ver la portada completa →
+                  </Link>
                   <h3 className="flex flex-wrap items-baseline justify-between gap-2 font-display text-xl font-bold uppercase text-scotland-navy">
                     {o.name}
                     {styleLeader === o.id && (

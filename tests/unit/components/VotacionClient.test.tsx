@@ -52,6 +52,10 @@ describe("VotacionClient", () => {
     });
     expect(buttons).toHaveLength(4);
     buttons.forEach((b) => expect(b).toBeDisabled());
+    // Previews stay reachable even before voting opens.
+    expect(
+      screen.getAllByRole("link", { name: "Ver la portada completa →" })[0],
+    ).toHaveAttribute("href", "/votacion/estilos/partido");
   });
 
   it("shows an error when results cannot load", async () => {
