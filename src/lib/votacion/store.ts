@@ -1,0 +1,237 @@
+import { createHash } from "node:crypto";
+import { z } from "zod";
+import {
+  COMMENT_TARGETS,
+  DOMAIN_IDS,
+  ITEM_IDS,
+  STYLE_IDS,
+} from "@/lib/votacion/options";
+
+/**
+ * Storage for the /votacion page: anonymous ballots and comments kept in a
+ * Redis database reached over the Upstash REST API (what Vercel's
+ * "Upstash for Redis" marketplace integration provisions). Plain fetch, no
+ * client library.
+ *
+ * Keys:
+ *   votacion:ballots   hash  voterId -> Ballot JSON (one per browser)
+ *   votacion:comments  list  newest first, capped at MAX_COMMENTS
+ *   votacion:rl:<kind>:<ip hash>  counters for rate limiting
+ */
+
+export const BALLOTS_KEY = "votacion:ballots";
+export const COMMENTS_KEY = "votacion:comments";
+export const MAX_COMMENTS = 300;
+export const COMMENTS_SHOWN = 150;
+
+export const ballotSchema = z.object({
+  name: z.string().trim().max(40).optional().default(""),
+  style: z.enum(STYLE_IDS).nullable().default(null),
+  domain: z.enum(DOMAIN_IDS).nullable().default(null),
+  items: z
+    .partialRecord(z.enum(ITEM_IDS), z.union([z.literal(1), z.literal(-1)]))
+    .default({}),
+});
+export type Ballot = z.infer<typeof ballotSchema>;
+
+const targetIds = COMMENT_TARGETS.map((t) => t.id) as [string, ...string[]];
+
+export const commentInputSchema = z.object({
+  name: z.string().trim().max(40).optional().default(""),
+  target: z.enum(targetIds).default("general"),
+  text: z.string().trim().min(1).max(1000),
+  // Honeypot: real people never see or fill this field.
+  website: z.string().optional().default(""),
+});
+export type CommentInput = z.infer<typeof commentInputSchema>;
+
+export type StoredComment = {
+  id: string;
+  target: string;
+  name: string;
+  text: string;
+  at: number;
+};
+
+export type Results = {
+  voters: number;
+  styles: Record<string, number>;
+  domains: Record<string, number>;
+  items: Record<string, { si: number; no: number }>;
+  comments: StoredComment[];
+};
+
+type StoreConfig = { url: string; token: string };
+
+/** Reads the REST credentials under either naming the integration uses. */
+export function getStoreConfig(
+  env: NodeJS.ProcessEnv = process.env,
+): StoreConfig | null {
+  const url = env.KV_REST_API_URL || env.UPSTASH_REDIS_REST_URL;
+  const token = env.KV_REST_API_TOKEN || env.UPSTASH_REDIS_REST_TOKEN;
+  if (!url || !token) return null;
+  return { url: url.replace(/\/+$/, ""), token };
+}
+
+export function isVotingClosed(env: NodeJS.ProcessEnv = process.env): boolean {
+  return env.VOTACION_CERRADA === "true";
+}
+
+export class StoreUnavailableError extends Error {
+  constructor(message = "La votación no está disponible ahora mismo") {
+    super(message);
+    this.name = "StoreUnavailableError";
+  }
+}
+
+type Command = (string | number)[];
+
+async function pipeline(
+  config: StoreConfig,
+  commands: Command[],
+): Promise<unknown[]> {
+  const res = await fetch(`${config.url}/pipeline`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${config.token}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(commands),
+    cache: "no-store",
+  });
+  if (!res.ok) {
+    throw new StoreUnavailableError();
+  }
+  const body = (await res.json()) as { result?: unknown; error?: string }[];
+  return body.map((entry) => {
+    if (entry.error) throw new StoreUnavailableError();
+    return entry.result;
+  });
+}
+
+function requireConfig(): StoreConfig {
+  const config = getStoreConfig();
+  if (!config) throw new StoreUnavailableError();
+  return config;
+}
+
+export function emptyResults(): Results {
+  return {
+    voters: 0,
+    styles: Object.fromEntries(STYLE_IDS.map((id) => [id, 0])),
+    domains: Object.fromEntries(DOMAIN_IDS.map((id) => [id, 0])),
+    items: Object.fromEntries(ITEM_IDS.map((id) => [id, { si: 0, no: 0 }])),
+    comments: [],
+  };
+}
+
+function parseJson(value: unknown): unknown {
+  if (typeof value !== "string") return null;
+  try {
+    return JSON.parse(value);
+  } catch {
+    return null;
+  }
+}
+
+/** Tallies ballots from HGETALL's flat [field, value, ...] reply. */
+export function tally(
+  flatBallots: unknown,
+  rawComments: unknown,
+  voterId?: string | null,
+): { results: Results; mine: Ballot | null } {
+  const results = emptyResults();
+  let mine: Ballot | null = null;
+  const flat = Array.isArray(flatBallots) ? flatBallots : [];
+
+  for (let i = 0; i + 1 < flat.length; i += 2) {
+    const parsed = ballotSchema.safeParse(parseJson(flat[i + 1]));
+    if (!parsed.success) continue;
+    const ballot = parsed.data;
+    if (voterId && flat[i] === voterId) mine = ballot;
+
+    const voted =
+      ballot.style !== null ||
+      ballot.domain !== null ||
+      Object.keys(ballot.items).length > 0;
+    if (!voted) continue;
+    results.voters += 1;
+    if (ballot.style) results.styles[ballot.style] += 1;
+    if (ballot.domain) results.domains[ballot.domain] += 1;
+    for (const [id, v] of Object.entries(ballot.items)) {
+      if (v === 1) results.items[id].si += 1;
+      else results.items[id].no += 1;
+    }
+  }
+
+  const list = Array.isArray(rawComments) ? rawComments : [];
+  for (const raw of list) {
+    const c = parseJson(raw) as Partial<StoredComment> | null;
+    if (
+      c &&
+      typeof c.id === "string" &&
+      typeof c.target === "string" &&
+      typeof c.text === "string" &&
+      typeof c.at === "number"
+    ) {
+      results.comments.push({
+        id: c.id,
+        target: c.target,
+        name: typeof c.name === "string" ? c.name : "",
+        text: c.text,
+        at: c.at,
+      });
+    }
+  }
+
+  return { results, mine };
+}
+
+export async function getResults(
+  voterId?: string | null,
+): Promise<{ results: Results; mine: Ballot | null }> {
+  const config = requireConfig();
+  const [ballots, comments] = await pipeline(config, [
+    ["HGETALL", BALLOTS_KEY],
+    ["LRANGE", COMMENTS_KEY, 0, COMMENTS_SHOWN - 1],
+  ]);
+  return tally(ballots, comments, voterId);
+}
+
+export async function saveBallot(voterId: string, ballot: Ballot) {
+  const config = requireConfig();
+  await pipeline(config, [
+    ["HSET", BALLOTS_KEY, voterId, JSON.stringify(ballot)],
+  ]);
+}
+
+export async function addComment(comment: StoredComment) {
+  const config = requireConfig();
+  await pipeline(config, [
+    ["LPUSH", COMMENTS_KEY, JSON.stringify(comment)],
+    ["LTRIM", COMMENTS_KEY, 0, MAX_COMMENTS - 1],
+  ]);
+}
+
+/**
+ * Fixed-window rate limit per client address. Returns true when the request
+ * is within `limit` for the current window.
+ */
+export async function withinRateLimit(
+  kind: string,
+  clientAddress: string,
+  limit: number,
+  windowSeconds: number,
+): Promise<boolean> {
+  const config = requireConfig();
+  const hash = createHash("sha256")
+    .update(clientAddress)
+    .digest("hex")
+    .slice(0, 32);
+  const key = `votacion:rl:${kind}:${hash}`;
+  const [count] = await pipeline(config, [
+    ["INCR", key],
+    ["EXPIRE", key, windowSeconds, "NX"],
+  ]);
+  return typeof count === "number" && count <= limit;
+}

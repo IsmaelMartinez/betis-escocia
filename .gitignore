@@ -61,6 +61,9 @@ data/trivia-questions.json
 
 # ignore generated html folder
 html/
+
+# vitest HTML report output
+.vitest/
 .env.local
 
 # claude settings
