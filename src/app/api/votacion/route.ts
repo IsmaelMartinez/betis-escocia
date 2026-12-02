@@ -47,6 +47,16 @@ function clientAddress(request: NextRequest): string {
   );
 }
 
+function setVoterCookie(response: NextResponse, voterId: string) {
+  response.cookies.set(COOKIE, voterId, {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    maxAge: COOKIE_MAX_AGE,
+    path: "/",
+  });
+}
+
 function error(message: string, status: number) {
   return NextResponse.json({ success: false, error: message }, { status });
 }
@@ -59,15 +69,21 @@ export async function GET(request: NextRequest) {
       closed: isVotingClosed(),
     });
   }
+  // The id is handed out here, on page load, before the page enables any
+  // writes. Otherwise a first vote and a first comment sent together could
+  // each mint their own id and count the same browser twice.
+  const existingId = voterIdFrom(request);
   try {
-    const { results, mine } = await getResults(voterIdFrom(request));
-    return NextResponse.json({
+    const { results, mine } = await getResults(existingId);
+    const response = NextResponse.json({
       success: true,
       configured: true,
       closed: isVotingClosed(),
       results,
       mine,
     });
+    if (!existingId) setVoterCookie(response, randomUUID());
+    return response;
   } catch (e) {
     log.error("votacion GET failed", e);
     return error("No se pueden cargar los votos ahora mismo", 503);
@@ -112,27 +128,26 @@ export async function POST(request: NextRequest) {
         await addComment({ id: randomUUID(), at: Date.now(), ...comment });
       }
     }
-
-    const { results, mine } = await getResults(voterId);
-    const response = NextResponse.json({
-      success: true,
-      configured: true,
-      closed: false,
-      results,
-      mine,
-    });
-    if (!existingId) {
-      response.cookies.set(COOKIE, voterId, {
-        httpOnly: true,
-        sameSite: "lax",
-        secure: process.env.NODE_ENV === "production",
-        maxAge: COOKIE_MAX_AGE,
-        path: "/",
-      });
-    }
-    return response;
   } catch (e) {
     if (!(e instanceof StoreUnavailableError)) log.error("votacion POST", e);
     return error("No se ha podido guardar. Inténtalo de nuevo.", 503);
   }
+
+  // The write is committed from here on: report success and keep the
+  // cookie even if refreshing the results fails, so a retry never
+  // duplicates a comment or creates a second voter.
+  let refreshed: Awaited<ReturnType<typeof getResults>> | null = null;
+  try {
+    refreshed = await getResults(voterId);
+  } catch (e) {
+    log.error("votacion POST refresh failed", e);
+  }
+  const response = NextResponse.json({
+    success: true,
+    configured: true,
+    closed: false,
+    ...(refreshed && { results: refreshed.results, mine: refreshed.mine }),
+  });
+  if (!existingId) setVoterCookie(response, voterId);
+  return response;
 }

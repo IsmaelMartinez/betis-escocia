@@ -68,6 +68,24 @@ describe("/api/votacion", () => {
       expect(store.getResults).toHaveBeenCalledWith(VOTER);
     });
 
+    it("hands out a voter id on first load so later writes share it", async () => {
+      const res = await GET(req("GET"));
+      const cookie = res.cookies.get("votacion_id");
+      expect(cookie?.value).toMatch(/^[0-9a-f-]{36}$/);
+      expect(cookie?.httpOnly).toBe(true);
+    });
+
+    it("keeps an existing voter id", async () => {
+      const res = await GET(req("GET", undefined, `votacion_id=${VOTER}`));
+      expect(res.cookies.get("votacion_id")).toBeUndefined();
+    });
+
+    it("does not hand out an id when the store is not configured", async () => {
+      vi.stubEnv("KV_REST_API_URL", "");
+      const res = await GET(req("GET"));
+      expect(res.cookies.get("votacion_id")).toBeUndefined();
+    });
+
     it("ignores a malformed cookie", async () => {
       await GET(req("GET", undefined, "votacion_id=not-a-uuid"));
       expect(store.getResults).toHaveBeenCalledWith(null);
@@ -188,6 +206,18 @@ describe("/api/votacion", () => {
         5,
         300,
       );
+    });
+
+    it("reports success and sets the cookie when only the refresh fails", async () => {
+      store.getResults.mockRejectedValueOnce(new Error("refresh down"));
+      const res = await POST(
+        req("POST", { type: "comment", comment: { text: "guardado" } }),
+      );
+      expect(res.status).toBe(200);
+      const body = await res.json();
+      expect(body).toEqual({ success: true, configured: true, closed: false });
+      expect(store.addComment).toHaveBeenCalledTimes(1);
+      expect(res.cookies.get("votacion_id")?.value).toMatch(/^[0-9a-f-]{36}$/);
     });
 
     it("returns 503 when saving fails", async () => {

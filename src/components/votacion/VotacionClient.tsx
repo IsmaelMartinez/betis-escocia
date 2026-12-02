@@ -59,6 +59,9 @@ export default function VotacionClient() {
   const [sendingComment, setSendingComment] = useState(false);
 
   const pending = useRef<Ballot | null>(null);
+  // The last ballot the server confirmed; the UI falls back to it when a
+  // save fails, so an unsaved choice never shows as "Tu voto".
+  const acked = useRef<Ballot>(EMPTY_BALLOT);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const inFlight = useRef(false);
 
@@ -70,7 +73,10 @@ export default function VotacionClient() {
     }
     setClosed(Boolean(reply.closed));
     if (reply.results) setResults(reply.results);
-    if (!keepBallot && reply.mine) setBallot(reply.mine);
+    if (!keepBallot && reply.mine) {
+      acked.current = reply.mine;
+      setBallot(reply.mine);
+    }
     setStatus("ready");
   }, []);
 
@@ -134,8 +140,12 @@ export default function VotacionClient() {
     const reply = await post({ type: "ballot", ballot: toSend });
     inFlight.current = false;
     if (reply) {
+      acked.current = toSend;
       applyReply(reply, true);
       if (!pending.current) setNotice("Voto guardado");
+    } else if (!pending.current) {
+      // Nothing newer is queued: show what is actually saved.
+      setBallot(acked.current);
     }
     if (pending.current) {
       void flush();

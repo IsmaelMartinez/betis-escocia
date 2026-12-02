@@ -184,8 +184,38 @@ describe("VotacionClient", () => {
       jsonResponse({ success: false, error: "La votación está cerrada" }, 403),
     );
     fireEvent.click(first);
+    expect(first).toHaveAttribute("aria-pressed", "true");
     expect(
       await screen.findAllByText("La votación está cerrada"),
     ).not.toHaveLength(0);
+    // The unsaved choice is rolled back to what the server has.
+    await waitFor(() => expect(first).toHaveAttribute("aria-pressed", "false"));
+  });
+
+  it("rolls back to the last saved ballot when a later save fails", async () => {
+    fetchMock.mockReturnValueOnce(
+      jsonResponse(
+        readyReply({
+          mine: { name: "", style: "album", domain: null, items: {} },
+        }),
+      ),
+    );
+    render(<VotacionClient />);
+    const saved = await screen.findByRole("button", { name: "✓ Tu voto" });
+    const [partido] = screen.getAllByRole("button", {
+      name: "Votar este estilo",
+    });
+
+    fetchMock.mockReturnValueOnce(Promise.reject(new Error("offline")));
+    fireEvent.click(partido);
+    expect(partido).toHaveAttribute("aria-pressed", "true");
+
+    expect(
+      await screen.findByText(
+        "No se ha podido guardar. Comprueba la conexión.",
+      ),
+    ).toBeInTheDocument();
+    await waitFor(() => expect(saved).toHaveAttribute("aria-pressed", "true"));
+    expect(partido).toHaveAttribute("aria-pressed", "false");
   });
 });
