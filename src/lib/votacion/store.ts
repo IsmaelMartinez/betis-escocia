@@ -73,6 +73,10 @@ export type StoredComment = {
 
 export type Results = {
   voters: number;
+  /** Names voters chose to give, sorted, each listed once. */
+  names: string[];
+  /** Voters who gave no name (counted per ballot, not per distinct name). */
+  anonymous: number;
   styles: Record<string, number>;
   domains: Record<string, number>;
   items: Record<string, { si: number; no: number }>;
@@ -140,6 +144,8 @@ export function emptyResults(): Results {
     domains: Object.fromEntries(DOMAIN_IDS.map((id) => [id, 0])),
     items: Object.fromEntries(ITEM_IDS.map((id) => [id, { si: 0, no: 0 }])),
     comments: [],
+    names: [],
+    anonymous: 0,
   };
 }
 
@@ -161,6 +167,7 @@ export function tally(
   const results = emptyResults();
   let mine: Ballot | null = null;
   const flat = Array.isArray(flatBallots) ? flatBallots : [];
+  const names = new Set<string>();
 
   for (let i = 0; i + 1 < flat.length; i += 2) {
     const parsed = ballotSchema.safeParse(parseJson(flat[i + 1]));
@@ -174,6 +181,8 @@ export function tally(
       Object.keys(ballot.items).length > 0;
     if (!voted) continue;
     results.voters += 1;
+    if (ballot.name) names.add(ballot.name);
+    else results.anonymous += 1;
     if (ballot.style) results.styles[ballot.style] += 1;
     if (ballot.domain) results.domains[ballot.domain] += 1;
     for (const [id, v] of Object.entries(ballot.items)) {
@@ -181,6 +190,8 @@ export function tally(
       else results.items[id].no += 1;
     }
   }
+
+  results.names = [...names].sort((a, b) => a.localeCompare(b, "es"));
 
   const list = Array.isArray(rawComments) ? rawComments : [];
   for (const raw of list) {
