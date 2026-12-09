@@ -123,6 +123,96 @@ describe("VotacionClient", () => {
     ).toHaveTextContent("(tu voto).");
   });
 
+  it("lets voters undo any choice", async () => {
+    fetchMock.mockReturnValueOnce(
+      jsonResponse(
+        readyReply({
+          mine: {
+            name: "",
+            style: "tartan",
+            domain: "rbetisescocia.com",
+            items: { menu4: 1 },
+          },
+        }),
+      ),
+    );
+    render(<VotacionClient />);
+    await screen.findByRole("button", { name: "Tu voto: Tartán bético" });
+    fetchMock.mockReturnValue(jsonResponse(readyReply()));
+
+    // Design: a visible "Quitar" next to the vote.
+    fireEvent.click(
+      screen.getByRole("button", { name: "Quitar mi voto: Tartán bético" }),
+    );
+    expect(
+      screen.getByRole("button", { name: "Votar Tartán bético" }),
+    ).toHaveAttribute("aria-pressed", "false");
+
+    // Domain: same.
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: "Quitar mi voto: rbetisescocia.com",
+      }),
+    );
+    expect(
+      screen.getByRole("button", { name: "Votar rbetisescocia.com" }),
+    ).toHaveAttribute("aria-pressed", "false");
+
+    // Idea: the active pill shows ✕ and tapping it again removes it.
+    const yes = screen.getByRole("button", {
+      name: "Sí: Menú de 7 a 4 secciones",
+    });
+    expect(yes).toHaveTextContent("✕");
+    fireEvent.click(yes);
+    expect(yes).toHaveAttribute("aria-pressed", "false");
+    expect(yes).not.toHaveTextContent("✕");
+
+    expect(await screen.findByText("Voto quitado")).toBeInTheDocument();
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
+    expect(JSON.parse(fetchMock.mock.calls[1][1].body).ballot).toEqual({
+      name: "",
+      style: null,
+      domain: null,
+      items: {},
+    });
+  });
+
+  it("clears all of a voter's choices at once", async () => {
+    fetchMock.mockReturnValueOnce(
+      jsonResponse(
+        readyReply({
+          mine: {
+            name: "",
+            style: "album",
+            domain: "beticosenescocia.com",
+            items: { ingles: -1, fotos: 1 },
+          },
+        }),
+      ),
+    );
+    render(<VotacionClient />);
+    const clear = await screen.findByRole("button", {
+      name: "Borrar mis votos",
+    });
+    fetchMock.mockReturnValue(jsonResponse(readyReply()));
+    fireEvent.click(clear);
+
+    expect(screen.queryAllByRole("button", { pressed: true })).toHaveLength(0);
+    expect(
+      screen.queryByRole("button", { name: "Borrar mis votos" }),
+    ).not.toBeInTheDocument();
+    expect(
+      await screen.findByText("Tus votos se han borrado"),
+    ).toBeInTheDocument();
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
+    expect(JSON.parse(fetchMock.mock.calls[1][1].body).ballot).toEqual({
+      name: "",
+      style: null,
+      domain: null,
+      items: {},
+    });
+  });
+
   it("shows an error when results cannot load", async () => {
     fetchMock.mockReturnValueOnce(jsonResponse({ success: false }, 503));
     render(<VotacionClient />);

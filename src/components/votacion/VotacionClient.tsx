@@ -62,6 +62,8 @@ export default function VotacionClient() {
   const [tryStyle, setTryStyle] = useState<string | null>(null);
 
   const pending = useRef<Ballot | null>(null);
+  // What the toast says once the queued change is saved.
+  const pendingNotice = useRef("Voto guardado");
   // The last ballot the server confirmed; the UI falls back to it when a
   // save fails, so an unsaved choice never shows as "Tu voto".
   const acked = useRef<Ballot>(EMPTY_BALLOT);
@@ -145,7 +147,7 @@ export default function VotacionClient() {
     if (reply) {
       acked.current = toSend;
       applyReply(reply, true);
-      if (!pending.current) setNotice("Voto guardado");
+      if (!pending.current) setNotice(pendingNotice.current);
     } else if (!pending.current) {
       // Nothing newer is queued: show what is actually saved.
       setBallot(acked.current);
@@ -157,7 +159,8 @@ export default function VotacionClient() {
     }
   }, [post, applyReply]);
 
-  const changeBallot = (next: Ballot) => {
+  const changeBallot = (next: Ballot, message = "Voto guardado") => {
+    pendingNotice.current = message;
     setBallot(next);
     pending.current = { ...next, name: name.trim() };
     if (timer.current) clearTimeout(timer.current);
@@ -166,16 +169,31 @@ export default function VotacionClient() {
 
   const canVote = status === "ready" && !closed;
 
+  // Every choice can be undone: tapping it again (or "Quitar") removes it.
   const pickStyle = (id: string) =>
-    changeBallot({ ...ballot, style: ballot.style === id ? null : id });
+    ballot.style === id
+      ? changeBallot({ ...ballot, style: null }, "Voto quitado")
+      : changeBallot({ ...ballot, style: id });
   const pickDomain = (id: string) =>
-    changeBallot({ ...ballot, domain: ballot.domain === id ? null : id });
+    ballot.domain === id
+      ? changeBallot({ ...ballot, domain: null }, "Voto quitado")
+      : changeBallot({ ...ballot, domain: id });
   const voteItem = (id: string, value: 1 | -1) => {
     const items = { ...ballot.items };
-    if (items[id] === value) delete items[id];
+    const removing = items[id] === value;
+    if (removing) delete items[id];
     else items[id] = value;
-    changeBallot({ ...ballot, items });
+    changeBallot({ ...ballot, items }, removing ? "Voto quitado" : undefined);
   };
+  const hasVotes =
+    ballot.style !== null ||
+    ballot.domain !== null ||
+    Object.keys(ballot.items).length > 0;
+  const clearMyVotes = () =>
+    changeBallot(
+      { ...ballot, style: null, domain: null, items: {} },
+      "Tus votos se han borrado",
+    );
 
   const saveName = (value: string) => {
     setName(value);
@@ -330,6 +348,15 @@ export default function VotacionClient() {
                   : `${plural(results.voters, "persona ha", "personas han")} votado.`}
               </p>
             )}
+            {canVote && hasVotes && (
+              <button
+                type="button"
+                onClick={clearMyVotes}
+                className={`${t.accentText} text-xs font-semibold underline underline-offset-2 sm:ml-auto`}
+              >
+                Borrar mis votos
+              </button>
+            )}
           </div>
         </section>
 
@@ -395,9 +422,20 @@ export default function VotacionClient() {
                     >
                       {mine ? "✓ Tu voto" : "Votar"}
                     </button>
-                    <span className={`${t.muted} text-xs tabular-nums`}>
-                      {count} {count === 1 ? "voto" : "votos"}
-                    </span>
+                    {mine && canVote ? (
+                      <button
+                        type="button"
+                        onClick={() => pickStyle(o.id)}
+                        aria-label={`Quitar mi voto: ${o.name}`}
+                        className={`${t.accentText} text-xs font-semibold underline underline-offset-2`}
+                      >
+                        Quitar
+                      </button>
+                    ) : (
+                      <span className={`${t.muted} text-xs tabular-nums`}>
+                        {count} {count === 1 ? "voto" : "votos"}
+                      </span>
+                    )}
                   </div>
                 </article>
               );
@@ -448,6 +486,16 @@ export default function VotacionClient() {
                   >
                     {mine ? "✓ Tu voto" : "Votar"}
                   </button>
+                  {mine && canVote && (
+                    <button
+                      type="button"
+                      onClick={() => pickDomain(o.id)}
+                      aria-label={`Quitar mi voto: ${o.id}`}
+                      className={`${t.accentText} shrink-0 text-xs font-semibold underline underline-offset-2`}
+                    >
+                      Quitar
+                    </button>
+                  )}
                 </li>
               );
             })}
@@ -463,7 +511,7 @@ export default function VotacionClient() {
           {step(
             "4",
             "Ideas para simplificar",
-            "Sí o No en las que quieras",
+            "Sí o No en las que quieras · toca otra vez para quitarlo",
             "h-ideas",
           )}
           <ul>
@@ -484,9 +532,13 @@ export default function VotacionClient() {
                       aria-label={`Sí: ${o.title}`}
                       disabled={!canVote}
                       onClick={() => voteItem(o.id, 1)}
+                      title={
+                        v === 1 ? "Toca otra vez para quitarlo" : undefined
+                      }
                       className={`${pill} ${t.yes}`}
                     >
                       Sí {n.si}
+                      {v === 1 && <span aria-hidden="true"> ✕</span>}
                     </button>
                     <button
                       type="button"
@@ -494,9 +546,13 @@ export default function VotacionClient() {
                       aria-label={`No: ${o.title}`}
                       disabled={!canVote}
                       onClick={() => voteItem(o.id, -1)}
+                      title={
+                        v === -1 ? "Toca otra vez para quitarlo" : undefined
+                      }
                       className={`${pill} ${t.no}`}
                     >
                       No {n.no}
+                      {v === -1 && <span aria-hidden="true"> ✕</span>}
                     </button>
                   </div>
                 </li>
