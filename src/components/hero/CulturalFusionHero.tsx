@@ -37,9 +37,7 @@ export default function CulturalFusionHero({
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full blur-3xl bg-oro-glow opacity-40 pointer-events-none" />
 
       {/* Content container */}
-      <div
-        className={`relative mx-auto px-4 sm:px-6 lg:px-8 ${containerClassName}`}
-      >
+      <div className={`relative mx-auto px-4 sm:px-6 lg:px-8 ${containerClassName}`}>
         {children}
       </div>
     </section>

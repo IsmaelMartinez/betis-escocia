@@ -1,12 +1,7 @@
-"use client";
+'use client';
 
-import {
-  ReactNode,
-  InputHTMLAttributes,
-  TextareaHTMLAttributes,
-  SelectHTMLAttributes,
-} from "react";
-import { AlertCircle } from "lucide-react";
+import { ReactNode, InputHTMLAttributes, TextareaHTMLAttributes, SelectHTMLAttributes } from 'react';
+import { AlertCircle } from 'lucide-react';
 
 interface FieldProps {
   readonly label: string;
@@ -19,30 +14,30 @@ interface FieldProps {
   readonly className?: string;
 }
 
-export default function Field({
-  label,
-  htmlFor,
-  required = false,
-  error,
-  touched,
+export default function Field({ 
+  label, 
+  htmlFor, 
+  required = false, 
+  error, 
+  touched, 
   icon,
-  children,
-  className = "",
+  children, 
+  className = '' 
 }: FieldProps) {
   const hasError = touched && error;
   const fieldId = htmlFor;
-
+  
   return (
     <div className={`space-y-2 ${className}`}>
-      <label
-        htmlFor={fieldId}
+      <label 
+        htmlFor={fieldId} 
         className="block text-sm font-medium text-gray-700"
       >
         {icon && <span className="inline-block mr-2">{icon}</span>}
         {label}
         {required && <span className="text-red-500 ml-1">*</span>}
       </label>
-
+      
       <div className="relative">
         {children}
         {hasError && (
@@ -51,7 +46,7 @@ export default function Field({
           </div>
         )}
       </div>
-
+      
       {hasError && (
         <p className="text-sm text-red-600 flex items-center mt-1">
           <AlertCircle className="h-4 w-4 mr-1" />
@@ -68,28 +63,18 @@ interface ValidatedInputProps extends InputHTMLAttributes<HTMLInputElement> {
   readonly touched?: boolean;
 }
 
-export function ValidatedInput({
-  error,
-  touched,
-  className = "",
-  ...props
-}: ValidatedInputProps) {
+export function ValidatedInput({ error, touched, className = '', ...props }: ValidatedInputProps) {
   const hasError = touched && error;
-
-  const baseStyles =
-    "w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-betis-green focus:border-transparent transition-colors";
-  const errorStyles = hasError
-    ? "border-red-500 focus:ring-red-500"
-    : "border-gray-300";
-  const disabledStyles = props.disabled
-    ? "bg-gray-100 text-gray-500 cursor-not-allowed"
-    : "";
-
+  
+  const baseStyles = "w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-betis-green focus:border-transparent transition-colors";
+  const errorStyles = hasError ? "border-red-500 focus:ring-red-500" : "border-gray-300";
+  const disabledStyles = props.disabled ? "bg-gray-100 text-gray-500 cursor-not-allowed" : "";
+  
   return (
     <input
       {...props}
       className={`${baseStyles} ${errorStyles} ${disabledStyles} ${className}`}
-      aria-invalid={hasError ? "true" : "false"}
+      aria-invalid={hasError ? 'true' : 'false'}
       aria-describedby={hasError ? `${props.id}-error` : undefined}
     />
   );
@@ -101,25 +86,17 @@ interface ValidatedTextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElem
   readonly touched?: boolean;
 }
 
-export function ValidatedTextarea({
-  error,
-  touched,
-  className = "",
-  ...props
-}: ValidatedTextareaProps) {
+export function ValidatedTextarea({ error, touched, className = '', ...props }: ValidatedTextareaProps) {
   const hasError = touched && error;
-
-  const baseStyles =
-    "w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-betis-green focus:border-transparent transition-colors";
-  const errorStyles = hasError
-    ? "border-red-500 focus:ring-red-500"
-    : "border-gray-300";
-
+  
+  const baseStyles = "w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-betis-green focus:border-transparent transition-colors";
+  const errorStyles = hasError ? "border-red-500 focus:ring-red-500" : "border-gray-300";
+  
   return (
     <textarea
       {...props}
       className={`${baseStyles} ${errorStyles} ${className}`}
-      aria-invalid={hasError ? "true" : "false"}
+      aria-invalid={hasError ? 'true' : 'false'}
       aria-describedby={hasError ? `${props.id}-error` : undefined}
     />
   );
@@ -131,26 +108,17 @@ interface ValidatedSelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
   readonly touched?: boolean;
 }
 
-export function ValidatedSelect({
-  error,
-  touched,
-  className = "",
-  children,
-  ...props
-}: ValidatedSelectProps) {
+export function ValidatedSelect({ error, touched, className = '', children, ...props }: ValidatedSelectProps) {
   const hasError = touched && error;
-
-  const baseStyles =
-    "w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-betis-green focus:border-transparent transition-colors";
-  const errorStyles = hasError
-    ? "border-red-500 focus:ring-red-500"
-    : "border-gray-300";
-
+  
+  const baseStyles = "w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-betis-green focus:border-transparent transition-colors";
+  const errorStyles = hasError ? "border-red-500 focus:ring-red-500" : "border-gray-300";
+  
   return (
     <select
       {...props}
       className={`${baseStyles} ${errorStyles} ${className}`}
-      aria-invalid={hasError ? "true" : "false"}
+      aria-invalid={hasError ? 'true' : 'false'}
       aria-describedby={hasError ? `${props.id}-error` : undefined}
     >
       {children}

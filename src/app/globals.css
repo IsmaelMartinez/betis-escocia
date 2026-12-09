@@ -35,103 +35,102 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
-
+  
   /* ===========================================
    * PEÑA BÉTICA ESCOCESA - BRAND COLORS
    * See docs/design-system.md for full guidelines
    * =========================================== */
-
+  
   /* ===========================================
    * TIER 1: CORE BRAND COLORS
    * =========================================== */
-
+  
   /* Primary: Betis Verde (Authentic Real Betis Green) */
-  --betis-verde: #048d47;
-  --betis-verde-dark: #036b38;
-  --betis-verde-light: #e8f5ed;
-  --betis-verde-pale: #f0f9f4;
-  --betis-verde-accessible: #036b38; /* WCAG AA compliant on white */
-
+  --betis-verde: #048D47;
+  --betis-verde-dark: #036B38;
+  --betis-verde-light: #E8F5ED;
+  --betis-verde-pale: #F0F9F4;
+  --betis-verde-accessible: #036B38; /* WCAG AA compliant on white */
+  
   /* Secondary: Scottish Colors (from logo) */
-  --scotland-navy: #0b1426;
-  --scotland-blue: #005eb8;
-
+  --scotland-navy: #0B1426;
+  --scotland-blue: #005EB8;
+  
   /* Accent: Betis Gold */
-  --betis-oro: #d4af37;
-  --betis-oro-dark: #b8960f;
-  --betis-oro-light: #f5e6b3;
-
+  --betis-oro: #D4AF37;
+  --betis-oro-dark: #B8960F;
+  --betis-oro-light: #F5E6B3;
+  
   /* Neutrals */
-  --betis-blanco: #ffffff;
+  --betis-blanco: #FFFFFF;
   --betis-negro: #000000;
   --betis-dark: #0f1419;
-
+  
   /* ===========================================
    * TIER 2: EXTENDED PALETTE (Design System v2)
    * =========================================== */
-
+  
   /* Verdiblanco System - for stripe patterns */
-  --verdiblanco-stripe: #048d47;
-  --verdiblanco-white: #ffffff;
-
+  --verdiblanco-stripe: #048D47;
+  --verdiblanco-white: #FFFFFF;
+  
   /* Rich Gold Spectrum */
-  --oro-bright: #ffd700;
-  --oro-antique: #c9a227;
-  --oro-shadow: #8b6914;
-
+  --oro-bright: #FFD700;
+  --oro-antique: #C9A227;
+  --oro-shadow: #8B6914;
+  
   /* Scottish Atmosphere */
-  --scotland-slate: #1e2a3a;
-  --scotland-mist: #e8ecf0;
-  --scotland-stone: #9ca3af;
-
+  --scotland-slate: #1E2A3A;
+  --scotland-mist: #E8ECF0;
+  --scotland-stone: #9CA3AF;
+  
   /* Warm Canvas (not pure white) */
-  --canvas-warm: #fdfbf7;
-  --canvas-cream: #faf8f5;
-
+  --canvas-warm: #FDFBF7;
+  --canvas-cream: #FAF8F5;
+  
   /* ===========================================
    * TIER 3: SEMANTIC TOKENS
    * =========================================== */
-
+  
   /* Match States */
-  --match-live: #ef4444;
+  --match-live: #EF4444;
   --match-upcoming: var(--betis-verde);
-  --match-finished: #6b7280;
-  --match-postponed: #f59e0b;
-
+  --match-finished: #6B7280;
+  --match-postponed: #F59E0B;
+  
   /* Interactive States */
   --focus-ring: var(--betis-verde);
   --hover-overlay: rgba(4, 141, 71, 0.1);
-
+  
   /* Gray Scale */
-  --gray-50: #f9fafb;
-  --gray-100: #f3f4f6;
-  --gray-200: #e5e7eb;
-  --gray-300: #d1d5db;
-  --gray-400: #9ca3af;
-  --gray-500: #6b7280;
-  --gray-600: #4b5563;
+  --gray-50: #F9FAFB;
+  --gray-100: #F3F4F6;
+  --gray-200: #E5E7EB;
+  --gray-300: #D1D5DB;
+  --gray-400: #9CA3AF;
+  --gray-500: #6B7280;
+  --gray-600: #4B5563;
   --gray-700: #374151;
-  --gray-800: #1f2937;
+  --gray-800: #1F2937;
   --gray-900: #111827;
-
+  
   /* Status Colors */
   --status-success: #059669;
-  --status-warning: #d97706;
-  --status-error: #dc2626;
-  --status-info: #2563eb;
-
+  --status-warning: #D97706;
+  --status-error: #DC2626;
+  --status-info: #2563EB;
+  
   /* ===========================================
    * TYPOGRAPHY SYSTEM
    * =========================================== */
-
+  
   /* Font Families - uses CSS variables from next/font/google */
-  --font-display-stack:
-    var(--font-display), "Oswald", var(--font-geist-sans), sans-serif;
+  --font-display-stack: var(--font-display), 'Oswald', var(--font-geist-sans), sans-serif;
   --font-heading: var(--font-body), var(--font-geist-sans), sans-serif;
   --font-body-stack: var(--font-body), var(--font-geist-sans), sans-serif;
-  --font-mono: var(--font-geist-mono), "JetBrains Mono", monospace;
-  --font-accent-stack: var(--font-accent), "Playfair Display", serif;
-
+  --font-mono: var(--font-geist-mono), 'JetBrains Mono', monospace;
+  --font-accent-stack: var(--font-accent), 'Playfair Display', serif;
+  
   /* Type Scale (modular scale 1.25) */
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
@@ -144,7 +143,7 @@
   --text-5xl: 3rem;
   --text-6xl: 3.75rem;
   --text-7xl: 4.5rem;
-
+  
   /* Legacy aliases (for backwards compatibility during migration) */
   --betis-green: var(--betis-verde);
   --betis-green-dark: var(--betis-verde-dark);
@@ -167,15 +166,12 @@ body {
  * =========================================== */
 
 /* Force light mode for form elements to ensure readability */
-input,
-select,
-textarea {
+input, select, textarea {
   color: #1f2937 !important;
   background-color: #ffffff !important;
 }
 
-input::placeholder,
-textarea::placeholder {
+input::placeholder, textarea::placeholder {
   color: #6b7280 !important;
 }
 
@@ -200,243 +196,111 @@ form {
  * =========================================== */
 
 /* Background Colors - Primary */
-.bg-betis-verde {
-  background-color: var(--betis-verde);
-}
-.bg-betis-verde-dark {
-  background-color: var(--betis-verde-dark);
-}
-.bg-betis-verde-light {
-  background-color: var(--betis-verde-light);
-}
-.bg-betis-verde-pale {
-  background-color: var(--betis-verde-pale);
-}
+.bg-betis-verde { background-color: var(--betis-verde); }
+.bg-betis-verde-dark { background-color: var(--betis-verde-dark); }
+.bg-betis-verde-light { background-color: var(--betis-verde-light); }
+.bg-betis-verde-pale { background-color: var(--betis-verde-pale); }
 
 /* Background Colors - Secondary */
-.bg-scotland-navy {
-  background-color: var(--scotland-navy);
-}
-.bg-scotland-blue {
-  background-color: var(--scotland-blue);
-}
+.bg-scotland-navy { background-color: var(--scotland-navy); }
+.bg-scotland-blue { background-color: var(--scotland-blue); }
 
 /* Background Colors - Accent */
-.bg-betis-oro {
-  background-color: var(--betis-oro);
-}
-.bg-betis-oro-dark {
-  background-color: var(--betis-oro-dark);
-}
-.bg-betis-oro-light {
-  background-color: var(--betis-oro-light);
-}
+.bg-betis-oro { background-color: var(--betis-oro); }
+.bg-betis-oro-dark { background-color: var(--betis-oro-dark); }
+.bg-betis-oro-light { background-color: var(--betis-oro-light); }
 
 /* Background Colors - Neutrals */
-.bg-betis-blanco {
-  background-color: var(--betis-blanco);
-}
-.bg-betis-negro {
-  background-color: var(--betis-negro);
-}
-.bg-betis-dark {
-  background-color: var(--betis-dark);
-}
+.bg-betis-blanco { background-color: var(--betis-blanco); }
+.bg-betis-negro { background-color: var(--betis-negro); }
+.bg-betis-dark { background-color: var(--betis-dark); }
 
 /* Text Colors - Primary */
-.text-betis-verde {
-  color: var(--betis-verde-accessible);
-}
-.text-betis-verde-dark {
-  color: var(--betis-verde-dark);
-}
-.text-betis-verde-light {
-  color: var(--betis-verde-light);
-}
+.text-betis-verde { color: var(--betis-verde-accessible); }
+.text-betis-verde-dark { color: var(--betis-verde-dark); }
+.text-betis-verde-light { color: var(--betis-verde-light); }
 
 /* Text Colors - Secondary */
-.text-scotland-navy {
-  color: var(--scotland-navy);
-}
-.text-scotland-blue {
-  color: var(--scotland-blue);
-}
+.text-scotland-navy { color: var(--scotland-navy); }
+.text-scotland-blue { color: var(--scotland-blue); }
 
 /* Text Colors - Accent */
-.text-betis-oro {
-  color: var(--betis-oro);
-}
-.text-betis-oro-dark {
-  color: var(--betis-oro-dark);
-}
+.text-betis-oro { color: var(--betis-oro); }
+.text-betis-oro-dark { color: var(--betis-oro-dark); }
 
 /* Text Colors - Neutrals */
-.text-betis-blanco {
-  color: var(--betis-blanco);
-}
-.text-betis-negro {
-  color: var(--betis-negro);
-}
-.text-betis-dark {
-  color: var(--betis-dark);
-}
+.text-betis-blanco { color: var(--betis-blanco); }
+.text-betis-negro { color: var(--betis-negro); }
+.text-betis-dark { color: var(--betis-dark); }
 
 /* Border Colors */
-.border-betis-verde {
-  border-color: var(--betis-verde);
-}
-.border-betis-verde-dark {
-  border-color: var(--betis-verde-dark);
-}
-.border-betis-oro {
-  border-color: var(--betis-oro);
-}
-.border-scotland-navy {
-  border-color: var(--scotland-navy);
-}
+.border-betis-verde { border-color: var(--betis-verde); }
+.border-betis-verde-dark { border-color: var(--betis-verde-dark); }
+.border-betis-oro { border-color: var(--betis-oro); }
+.border-scotland-navy { border-color: var(--scotland-navy); }
 
 /* Legacy class aliases (for backwards compatibility) */
-.bg-betis-green {
-  background-color: var(--betis-verde);
-}
-.bg-betis-green-dark {
-  background-color: var(--betis-verde-dark);
-}
-.text-betis-green {
-  color: var(--betis-verde-accessible);
-}
-.text-betis-green-light {
-  color: var(--betis-verde-light);
-}
-.border-betis-green {
-  border-color: var(--betis-verde);
-}
-.bg-betis-gold {
-  background-color: var(--betis-oro);
-}
-.bg-betis-gold-dark {
-  background-color: var(--betis-oro-dark);
-}
-.text-betis-gold {
-  color: var(--betis-oro);
-}
-.text-betis-black {
-  color: var(--betis-negro);
-}
-.bg-betis-black {
-  background-color: var(--betis-negro);
-}
+.bg-betis-green { background-color: var(--betis-verde); }
+.bg-betis-green-dark { background-color: var(--betis-verde-dark); }
+.text-betis-green { color: var(--betis-verde-accessible); }
+.text-betis-green-light { color: var(--betis-verde-light); }
+.border-betis-green { border-color: var(--betis-verde); }
+.bg-betis-gold { background-color: var(--betis-oro); }
+.bg-betis-gold-dark { background-color: var(--betis-oro-dark); }
+.text-betis-gold { color: var(--betis-oro); }
+.text-betis-black { color: var(--betis-negro); }
+.bg-betis-black { background-color: var(--betis-negro); }
 
 /* ===========================================
  * EXTENDED PALETTE UTILITIES (Design System v2)
  * =========================================== */
 
 /* Scottish Atmosphere */
-.bg-scotland-slate {
-  background-color: var(--scotland-slate);
-}
-.bg-scotland-mist {
-  background-color: var(--scotland-mist);
-}
-.bg-scotland-stone {
-  background-color: var(--scotland-stone);
-}
-.text-scotland-slate {
-  color: var(--scotland-slate);
-}
-.text-scotland-mist {
-  color: var(--scotland-mist);
-}
-.text-scotland-stone {
-  color: var(--scotland-stone);
-}
+.bg-scotland-slate { background-color: var(--scotland-slate); }
+.bg-scotland-mist { background-color: var(--scotland-mist); }
+.bg-scotland-stone { background-color: var(--scotland-stone); }
+.text-scotland-slate { color: var(--scotland-slate); }
+.text-scotland-mist { color: var(--scotland-mist); }
+.text-scotland-stone { color: var(--scotland-stone); }
 
 /* Warm Canvas */
-.bg-canvas-warm {
-  background-color: var(--canvas-warm);
-}
-.bg-canvas-cream {
-  background-color: var(--canvas-cream);
-}
+.bg-canvas-warm { background-color: var(--canvas-warm); }
+.bg-canvas-cream { background-color: var(--canvas-cream); }
 
 /* Rich Gold Spectrum */
-.bg-oro-bright {
-  background-color: var(--oro-bright);
-}
-.bg-oro-antique {
-  background-color: var(--oro-antique);
-}
-.bg-oro-shadow {
-  background-color: var(--oro-shadow);
-}
-.text-oro-bright {
-  color: var(--oro-bright);
-}
-.text-oro-antique {
-  color: var(--oro-antique);
-}
-.text-oro-shadow {
-  color: var(--oro-shadow);
-}
+.bg-oro-bright { background-color: var(--oro-bright); }
+.bg-oro-antique { background-color: var(--oro-antique); }
+.bg-oro-shadow { background-color: var(--oro-shadow); }
+.text-oro-bright { color: var(--oro-bright); }
+.text-oro-antique { color: var(--oro-antique); }
+.text-oro-shadow { color: var(--oro-shadow); }
 
 /* Match State Colors */
-.bg-match-live {
-  background-color: var(--match-live);
-}
-.bg-match-upcoming {
-  background-color: var(--match-upcoming);
-}
-.bg-match-finished {
-  background-color: var(--match-finished);
-}
-.bg-match-postponed {
-  background-color: var(--match-postponed);
-}
-.text-match-live {
-  color: var(--match-live);
-}
-.text-match-upcoming {
-  color: var(--match-upcoming);
-}
-.text-match-finished {
-  color: var(--match-finished);
-}
-.text-match-postponed {
-  color: var(--match-postponed);
-}
+.bg-match-live { background-color: var(--match-live); }
+.bg-match-upcoming { background-color: var(--match-upcoming); }
+.bg-match-finished { background-color: var(--match-finished); }
+.bg-match-postponed { background-color: var(--match-postponed); }
+.text-match-live { color: var(--match-live); }
+.text-match-upcoming { color: var(--match-upcoming); }
+.text-match-finished { color: var(--match-finished); }
+.text-match-postponed { color: var(--match-postponed); }
 
 /* Typography Utilities */
-.font-display {
-  font-family: var(--font-display-stack);
-}
-.font-heading {
-  font-family: var(--font-heading);
-}
-.font-body {
-  font-family: var(--font-body-stack);
-}
-.font-accent {
-  font-family: var(--font-accent-stack);
-}
+.font-display { font-family: var(--font-display-stack); }
+.font-heading { font-family: var(--font-heading); }
+.font-body { font-family: var(--font-body-stack); }
+.font-accent { font-family: var(--font-accent-stack); }
 
 /* ===========================================
  * GRADIENT UTILITIES
  * =========================================== */
 
-.bg-gradient-betis {
-  background: linear-gradient(
-    135deg,
-    var(--betis-verde) 0%,
-    var(--betis-verde-dark) 100%
-  );
+.bg-gradient-betis { 
+  background: linear-gradient(135deg, var(--betis-verde) 0%, var(--betis-verde-dark) 100%); 
 }
 
 .bg-gradient-betis-horizontal {
-  background: linear-gradient(
-    90deg,
-    var(--betis-verde) 0%,
-    var(--betis-verde-dark) 100%
-  );
+  background: linear-gradient(90deg, var(--betis-verde) 0%, var(--betis-verde-dark) 100%);
 }
 
 .bg-gradient-scotland {
@@ -444,20 +308,11 @@ form {
 }
 
 .bg-gradient-hero {
-  background: linear-gradient(
-    to bottom right,
-    var(--betis-verde),
-    var(--betis-verde-dark),
-    var(--scotland-navy)
-  );
+  background: linear-gradient(to bottom right, var(--betis-verde), var(--betis-verde-dark), var(--scotland-navy));
 }
 
 .bg-gradient-dark-overlay {
-  background: linear-gradient(
-    135deg,
-    rgba(0, 0, 0, 0.7) 0%,
-    rgba(0, 0, 0, 0.4) 100%
-  );
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.4) 100%);
 }
 
 .bg-gradient-radial {
@@ -480,49 +335,28 @@ form {
  * TEXT EFFECTS
  * =========================================== */
 
-.text-shadow-sm {
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
-}
-.text-shadow {
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
-}
-.text-shadow-lg {
-  text-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
-}
-.text-shadow-xl {
-  text-shadow: 0 6px 12px rgba(0, 0, 0, 0.7);
-}
-.drop-shadow-2xl {
-  filter: drop-shadow(0 25px 25px rgba(0, 0, 0, 0.5));
-}
+.text-shadow-sm { text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3); }
+.text-shadow { text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4); }
+.text-shadow-lg { text-shadow: 0 4px 8px rgba(0, 0, 0, 0.5); }
+.text-shadow-xl { text-shadow: 0 6px 12px rgba(0, 0, 0, 0.7); }
+.drop-shadow-2xl { filter: drop-shadow(0 25px 25px rgba(0, 0, 0, 0.5)); }
 
 /* ===========================================
  * BORDER UTILITIES
  * =========================================== */
 
-.border-3 {
-  border-width: 3px;
-}
-.border-4 {
-  border-width: 4px;
-}
+.border-3 { border-width: 3px; }
+.border-4 { border-width: 4px; }
 
 /* ===========================================
  * ANIMATION KEYFRAMES
  * =========================================== */
 
 @keyframes pulse {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.7;
-  }
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
 }
-.animate-pulse {
-  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
+.animate-pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
 
 @keyframes fadeInUp {
   from {
@@ -580,12 +414,8 @@ form {
 }
 
 @keyframes shimmer {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(100%);
-  }
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
 }
 
 /* ===========================================
@@ -626,9 +456,7 @@ form {
  * =========================================== */
 
 .hover-lift {
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .hover-lift:hover {
@@ -738,7 +566,7 @@ form {
   position: relative;
 }
 .pattern-verdiblanco-edge-left::before {
-  content: "";
+  content: '';
   position: absolute;
   left: 0;
   top: 0;
@@ -760,7 +588,7 @@ form {
 
 /* Subtle tartan crosshatch */
 .pattern-tartan-subtle {
-  background-image:
+  background-image: 
     linear-gradient(90deg, transparent 50%, rgba(11, 20, 38, 0.03) 50%),
     linear-gradient(0deg, transparent 50%, rgba(212, 175, 55, 0.02) 50%);
   background-size: 24px 24px;
@@ -768,7 +596,7 @@ form {
 
 /* Medium tartan crosshatch */
 .pattern-tartan-medium {
-  background-image:
+  background-image: 
     linear-gradient(90deg, transparent 50%, rgba(11, 20, 38, 0.06) 50%),
     linear-gradient(0deg, transparent 50%, rgba(212, 175, 55, 0.04) 50%);
   background-size: 20px 20px;
@@ -776,7 +604,7 @@ form {
 
 /* Navy tartan - for dark sections */
 .pattern-tartan-navy {
-  background-image:
+  background-image: 
     linear-gradient(90deg, transparent 50%, rgba(255, 255, 255, 0.03) 50%),
     linear-gradient(0deg, transparent 50%, rgba(212, 175, 55, 0.05) 50%);
   background-size: 24px 24px;
@@ -784,7 +612,7 @@ form {
 
 /* Celtic-inspired grid */
 .pattern-celtic-grid {
-  background-image:
+  background-image: 
     linear-gradient(rgba(11, 20, 38, 0.1) 1px, transparent 1px),
     linear-gradient(90deg, rgba(11, 20, 38, 0.1) 1px, transparent 1px);
   background-size: 20px 20px;
@@ -807,18 +635,27 @@ form {
 
 /* Stadium atmosphere - radial glow effect */
 .bg-stadium-atmosphere {
-  background:
-    radial-gradient(ellipse at top, rgba(4, 141, 71, 0.1) 0%, transparent 60%),
-    linear-gradient(180deg, var(--canvas-warm) 0%, white 100%);
+  background: 
+    radial-gradient(
+      ellipse at top,
+      rgba(4, 141, 71, 0.1) 0%,
+      transparent 60%
+    ),
+    linear-gradient(
+      180deg,
+      var(--canvas-warm) 0%,
+      white 100%
+    );
 }
 
 /* Gold glow - for special sections */
 .bg-oro-glow {
-  background: radial-gradient(
-    ellipse at center,
-    rgba(212, 175, 55, 0.15) 0%,
-    transparent 70%
-  );
+  background: 
+    radial-gradient(
+      ellipse at center,
+      rgba(212, 175, 55, 0.15) 0%,
+      transparent 70%
+    );
 }
 
 /* Navy depth - for footer/dark sections */
@@ -859,17 +696,17 @@ form {
   position: relative;
 }
 .pattern-hero-layered::before {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
-  background-image:
+  background-image: 
     linear-gradient(90deg, transparent 50%, rgba(11, 20, 38, 0.02) 50%),
     linear-gradient(0deg, transparent 50%, rgba(212, 175, 55, 0.015) 50%);
   background-size: 32px 32px;
   pointer-events: none;
 }
 .pattern-hero-layered::after {
-  content: "";
+  content: '';
   position: absolute;
   left: 0;
   top: 0;
@@ -887,7 +724,7 @@ form {
 
 /* Card with subtle cultural texture */
 .pattern-card-cultural {
-  background:
+  background: 
     repeating-linear-gradient(
       90deg,
       rgba(4, 141, 71, 0.02) 0px,
@@ -895,7 +732,11 @@ form {
       transparent 2px,
       transparent 4px
     ),
-    linear-gradient(180deg, white 0%, var(--canvas-warm) 100%);
+    linear-gradient(
+      180deg,
+      white 0%,
+      var(--canvas-warm) 100%
+    );
 }
 
 /* Ticket stub perforated edge effect */
@@ -903,7 +744,7 @@ form {
   position: relative;
 }
 .pattern-ticket-edge::before {
-  content: "";
+  content: '';
   position: absolute;
   left: 0;
   top: 0;

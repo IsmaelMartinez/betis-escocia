@@ -1,12 +1,12 @@
-"use client";
+'use client';
 
-import { useState, useEffect } from "react";
-import { AlertCircle, RefreshCw, WifiOff } from "lucide-react";
+import { useState, useEffect } from 'react';
+import { AlertCircle, RefreshCw, WifiOff } from 'lucide-react';
 
 interface ErrorMessageProps {
   readonly title?: string;
   readonly message: string;
-  readonly type?: "error" | "warning" | "offline";
+  readonly type?: 'error' | 'warning' | 'offline';
   readonly onRetry?: () => void;
   readonly retryLabel?: string;
   readonly className?: string;
@@ -15,30 +15,30 @@ interface ErrorMessageProps {
 export default function ErrorMessage({
   title,
   message,
-  type = "error",
+  type = 'error',
   onRetry,
-  retryLabel = "Intentar de nuevo",
-  className = "",
+  retryLabel = 'Intentar de nuevo',
+  className = ''
 }: ErrorMessageProps) {
   const getStyles = () => {
     switch (type) {
-      case "warning":
+      case 'warning':
         return {
-          container: "bg-yellow-50 border-yellow-200 text-yellow-800",
-          icon: "text-yellow-500",
-          button: "bg-yellow-600 hover:bg-yellow-700 text-white",
+          container: 'bg-yellow-50 border-yellow-200 text-yellow-800',
+          icon: 'text-yellow-500',
+          button: 'bg-yellow-600 hover:bg-yellow-700 text-white'
         };
-      case "offline":
+      case 'offline':
         return {
-          container: "bg-gray-50 border-gray-200 text-gray-800",
-          icon: "text-gray-500",
-          button: "bg-gray-600 hover:bg-gray-700 text-white",
+          container: 'bg-gray-50 border-gray-200 text-gray-800',
+          icon: 'text-gray-500',
+          button: 'bg-gray-600 hover:bg-gray-700 text-white'
         };
       default:
         return {
-          container: "bg-red-50 border-red-200 text-red-800",
-          icon: "text-red-500",
-          button: "bg-red-600 hover:bg-red-700 text-white",
+          container: 'bg-red-50 border-red-200 text-red-800',
+          icon: 'text-red-500',
+          button: 'bg-red-600 hover:bg-red-700 text-white'
         };
     }
   };
@@ -46,7 +46,7 @@ export default function ErrorMessage({
   const styles = getStyles();
 
   const getIcon = () => {
-    if (type === "offline") {
+    if (type === 'offline') {
       return <WifiOff className={`h-5 w-5 ${styles.icon}`} />;
     }
     return <AlertCircle className={`h-5 w-5 ${styles.icon}`} />;
@@ -57,7 +57,9 @@ export default function ErrorMessage({
       <div className="flex items-start space-x-3">
         {getIcon()}
         <div className="flex-1">
-          {title && <h3 className="text-sm font-medium mb-1">{title}</h3>}
+          {title && (
+            <h3 className="text-sm font-medium mb-1">{title}</h3>
+          )}
           <p className="text-sm">{message}</p>
           {onRetry && (
             <button
@@ -75,11 +77,7 @@ export default function ErrorMessage({
 }
 
 // Specific error components for common scenarios
-export function ApiErrorMessage({
-  onRetry,
-}: {
-  readonly onRetry?: () => void;
-}) {
+export function ApiErrorMessage({ onRetry }: { readonly onRetry?: () => void }) {
   return (
     <ErrorMessage
       title="Error al cargar los datos"
@@ -89,11 +87,7 @@ export function ApiErrorMessage({
   );
 }
 
-export function MatchDataErrorMessage({
-  onRetry,
-}: {
-  readonly onRetry?: () => void;
-}) {
+export function MatchDataErrorMessage({ onRetry }: { readonly onRetry?: () => void }) {
   return (
     <ErrorMessage
       title="Error en los datos del evento"
@@ -116,7 +110,7 @@ export function NoMatchesMessage() {
 export function NoUpcomingMatchesMessage() {
   return (
     <ErrorMessage
-      type="warning"
+      type="warning" 
       title="No hay próximos eventos"
       message="No hay eventos próximos programados. Mantente atento para futuras fechas del Betis."
     />
@@ -133,11 +127,7 @@ export function NoRecentMatchesMessage() {
   );
 }
 
-export function ServerErrorMessage({
-  onRetry,
-}: {
-  readonly onRetry?: () => void;
-}) {
+export function ServerErrorMessage({ onRetry }: { readonly onRetry?: () => void }) {
   return (
     <ErrorMessage
       title="Error del servidor"
@@ -147,11 +137,7 @@ export function ServerErrorMessage({
   );
 }
 
-export function RateLimitErrorMessage({
-  onRetry,
-}: {
-  readonly onRetry?: () => void;
-}) {
+export function RateLimitErrorMessage({ onRetry }: { readonly onRetry?: () => void }) {
   return (
     <ErrorMessage
       title="Límite de consultas alcanzado"
@@ -175,12 +161,12 @@ export function OfflineMessage({ onRetry }: { readonly onRetry?: () => void }) {
 }
 
 // Error boundary fallback component
-export function ErrorBoundaryFallback({
-  error,
-  resetError,
-}: {
-  readonly error: Error;
-  readonly resetError: () => void;
+export function ErrorBoundaryFallback({ 
+  error, 
+  resetError 
+}: { 
+  readonly error: Error; 
+  readonly resetError: () => void; 
 }) {
   return (
     <div className="min-h-screen flex items-center justify-center p-4">
@@ -200,21 +186,21 @@ export function ErrorBoundaryFallback({
 // Network status component
 export function NetworkStatus() {
   const [isOnline, setIsOnline] = useState(true);
-
+  
   useEffect(() => {
-    if (typeof window === "undefined") return;
-
+    if (typeof window === 'undefined') return;
+    
     setIsOnline(navigator.onLine);
-
+    
     const handleOnline = () => setIsOnline(true);
     const handleOffline = () => setIsOnline(false);
 
-    window.addEventListener("online", handleOnline);
-    window.addEventListener("offline", handleOffline);
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
 
     return () => {
-      window.removeEventListener("online", handleOnline);
-      window.removeEventListener("offline", handleOffline);
+      window.removeEventListener('online', handleOnline);
+      window.removeEventListener('offline', handleOffline);
     };
   }, []);
 

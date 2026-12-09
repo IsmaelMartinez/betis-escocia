@@ -1,12 +1,12 @@
-"use client";
+'use client';
 
-import { useState, useEffect } from "react";
-import Image from "next/image";
-import Link from "next/link";
-import { Trophy, TrendingUp, TrendingDown } from "lucide-react";
+import { useState, useEffect } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { Trophy, TrendingUp, TrendingDown } from 'lucide-react';
 
 // Import types from footballDataService
-import type { StandingEntry } from "@/services/footballDataService";
+import type { StandingEntry } from '@/services/footballDataService';
 
 interface ClassificationWidgetProps {
   className?: string;
@@ -16,39 +16,26 @@ interface ClassificationWidgetProps {
 
 // Helper function to get position styling
 function getPositionStyle(position: number): string {
-  if (position <= 4) return "text-betis-verde font-bold"; // Champions League
-  if (position <= 6) return "text-scotland-blue font-bold"; // Europa League
-  if (position <= 7) return "text-orange-600 font-bold"; // Conference League
-  if (position >= 18) return "text-red-600 font-bold"; // Relegation
-  return "text-gray-900";
+  if (position <= 4) return 'text-betis-verde font-bold'; // Champions League
+  if (position <= 6) return 'text-scotland-blue font-bold'; // Europa League
+  if (position <= 7) return 'text-orange-600 font-bold'; // Conference League
+  if (position >= 18) return 'text-red-600 font-bold'; // Relegation
+  return 'text-gray-900';
 }
 
 // Helper function to get position badge
-function getPositionBadge(
-  position: number,
-): { text: string; color: string } | null {
-  if (position <= 4)
-    return { text: "UCL", color: "bg-betis-verde-light text-betis-verde-dark" };
-  if (position <= 6)
-    return { text: "UEL", color: "bg-blue-100 text-scotland-blue" };
-  if (position <= 7)
-    return { text: "UECL", color: "bg-orange-100 text-orange-800" };
-  if (position >= 18) return { text: "DESC", color: "bg-red-100 text-red-800" };
+function getPositionBadge(position: number): { text: string; color: string } | null {
+  if (position <= 4) return { text: 'UCL', color: 'bg-betis-verde-light text-betis-verde-dark' };
+  if (position <= 6) return { text: 'UEL', color: 'bg-blue-100 text-scotland-blue' };
+  if (position <= 7) return { text: 'UECL', color: 'bg-orange-100 text-orange-800' };
+  if (position >= 18) return { text: 'DESC', color: 'bg-red-100 text-red-800' };
   return null;
 }
 
-export default function ClassificationWidget({
-  className = "",
-  initialStandings = null,
-  simulateLoading = false,
-}: ClassificationWidgetProps) {
-  const [standings, setStandings] = useState<StandingEntry[] | null>(
-    initialStandings,
-  );
+export default function ClassificationWidget({ className = '', initialStandings = null, simulateLoading = false }: ClassificationWidgetProps) {
+  const [standings, setStandings] = useState<StandingEntry[] | null>(initialStandings);
   const [betisEntry, setBetisEntry] = useState<StandingEntry | null>(null);
-  const [isLoading, setIsLoading] = useState(
-    simulateLoading || initialStandings === null,
-  );
+  const [isLoading, setIsLoading] = useState(simulateLoading || initialStandings === null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -61,9 +48,7 @@ export default function ClassificationWidget({
     if (initialStandings !== null) {
       // If initialStandings are provided, use them directly
       setStandings(initialStandings);
-      const betis = initialStandings.find(
-        (entry: StandingEntry) => entry.team.id === 90,
-      );
+      const betis = initialStandings.find((entry: StandingEntry) => entry.team.id === 90);
       setBetisEntry(betis || null);
       setIsLoading(false);
       return;
@@ -73,31 +58,27 @@ export default function ClassificationWidget({
       try {
         setIsLoading(true);
         setError(null);
-
-        const response = await fetch("/api/standings");
+        
+        const response = await fetch('/api/standings');
         const apiResponse = await response.json();
-
+        
         if (response.ok) {
           // Handle createApiHandler response format
           const data = apiResponse.success ? apiResponse.data : apiResponse;
-
+          
           if (data.standings) {
             setStandings(data.standings.table);
-            const betis = data.standings.table.find(
-              (entry: StandingEntry) => entry.team.id === 90,
-            );
+            const betis = data.standings.table.find((entry: StandingEntry) => entry.team.id === 90);
             setBetisEntry(betis || null);
           } else {
-            setError("No se pudieron cargar las clasificaciones");
+            setError('No se pudieron cargar las clasificaciones');
           }
         } else {
-          setError(
-            apiResponse.error || "No se pudieron cargar las clasificaciones",
-          );
+          setError(apiResponse.error || 'No se pudieron cargar las clasificaciones');
         }
       } catch (err) {
-        console.error("Error fetching standings:", err);
-        setError("Error al cargar la clasificación");
+        console.error('Error fetching standings:', err);
+        setError('Error al cargar la clasificación');
       } finally {
         setIsLoading(false);
       }
@@ -114,13 +95,10 @@ export default function ClassificationWidget({
           <h2 className="text-xl font-bold text-gray-900">Clasificación</h2>
           <div className="h-4 w-20 bg-gray-300 rounded animate-pulse"></div>
         </div>
-
+        
         <div className="space-y-3">
           {Array.from({ length: 5 }).map((_, index) => (
-            <div
-              key={index}
-              className="flex items-center space-x-3 animate-pulse"
-            >
+            <div key={index} className="flex items-center space-x-3 animate-pulse">
               <div className="h-4 w-6 bg-gray-300 rounded"></div>
               <div className="h-6 w-6 bg-gray-300 rounded"></div>
               <div className="h-4 flex-1 bg-gray-300 rounded"></div>
@@ -169,7 +147,7 @@ export default function ClassificationWidget({
   const positionBadge = getPositionBadge(betisEntry.position);
 
   // Get teams around Betis (1 above, Betis, 1 below)
-  const betisIndex = standings.findIndex((entry) => entry.team.id === 90);
+  const betisIndex = standings.findIndex(entry => entry.team.id === 90);
   const startIndex = Math.max(0, betisIndex - 1);
   const endIndex = Math.min(standings.length, betisIndex + 2);
   const displayStandings = standings.slice(startIndex, endIndex);
@@ -196,19 +174,13 @@ export default function ClassificationWidget({
               unoptimized
             />
             <div>
-              <div className="font-bold text-lg">
-                {betisEntry.position}º posición
-              </div>
-              <div className="text-white text-sm">
-                {betisEntry.points} puntos
-              </div>
+              <div className="font-bold text-lg">{betisEntry.position}º posición</div>
+              <div className="text-white text-sm">{betisEntry.points} puntos</div>
             </div>
           </div>
           {positionBadge && (
             <div className="bg-white px-3 py-1 rounded-full">
-              <span className="text-xs font-bold text-betis-verde-dark">
-                {positionBadge.text}
-              </span>
+              <span className="text-xs font-bold text-betis-verde-dark">{positionBadge.text}</span>
             </div>
           )}
         </div>
@@ -219,20 +191,16 @@ export default function ClassificationWidget({
         {displayStandings.map((entry, index) => {
           const isBetis = entry.team.id === 90;
           const actualPosition = startIndex + index + 1;
-
+          
           return (
             <div
               key={entry.team.id}
               className={`flex items-center justify-between p-2 rounded ${
-                isBetis
-                  ? "bg-betis-verde-pale border border-betis-verde/20"
-                  : "hover:bg-gray-50"
+                isBetis ? 'bg-betis-verde-pale border border-betis-verde/20' : 'hover:bg-gray-50'
               }`}
             >
               <div className="flex items-center space-x-3 flex-1">
-                <span
-                  className={`text-sm font-medium w-6 ${getPositionStyle(actualPosition)}`}
-                >
+                <span className={`text-sm font-medium w-6 ${getPositionStyle(actualPosition)}`}>
                   {actualPosition}
                 </span>
                 <Image
@@ -243,20 +211,16 @@ export default function ClassificationWidget({
                   className="rounded"
                   unoptimized
                 />
-                <span
-                  className={`text-sm font-medium truncate ${isBetis ? "text-betis-verde-dark" : "text-gray-900"}`}
-                >
+                <span className={`text-sm font-medium truncate ${isBetis ? 'text-betis-verde-dark' : 'text-gray-900'}`}>
                   {entry.team.shortName || entry.team.name}
                 </span>
               </div>
-
+              
               <div className="flex items-center space-x-4">
-                <span
-                  className={`text-sm font-bold ${isBetis ? "text-betis-verde-dark" : "text-gray-900"}`}
-                >
+                <span className={`text-sm font-bold ${isBetis ? 'text-betis-verde-dark' : 'text-gray-900'}`}>
                   {entry.points}
                 </span>
-
+                
                 {/* Goal difference indicator */}
                 <div className="flex items-center">
                   {entry.goalDifference > 0 ? (
@@ -264,15 +228,10 @@ export default function ClassificationWidget({
                   ) : entry.goalDifference < 0 ? (
                     <TrendingDown className="h-3 w-3 text-red-700" />
                   ) : null}
-                  <span
-                    className={`text-xs ml-1 font-medium ${
-                      entry.goalDifference >= 0
-                        ? "text-betis-verde-dark"
-                        : "text-red-700"
-                    }`}
-                  >
-                    {entry.goalDifference > 0 ? "+" : ""}
-                    {entry.goalDifference}
+                  <span className={`text-xs ml-1 font-medium ${
+                    entry.goalDifference >= 0 ? 'text-betis-verde-dark' : 'text-red-700'
+                  }`}>
+                    {entry.goalDifference > 0 ? '+' : ''}{entry.goalDifference}
                   </span>
                 </div>
               </div>

@@ -1,8 +1,8 @@
-"use client";
+'use client';
 
-import { useState } from "react";
-import Image from "next/image";
-import { ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut } from "lucide-react";
+import { useState } from 'react';
+import Image from 'next/image';
+import { ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut } from 'lucide-react';
 
 interface ImageGalleryProps {
   images: string[];
@@ -10,11 +10,7 @@ interface ImageGalleryProps {
   onClose: () => void;
 }
 
-export default function ImageGallery({
-  images,
-  productName,
-  onClose,
-}: ImageGalleryProps) {
+export default function ImageGallery({ images, productName, onClose }: ImageGalleryProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isZoomed, setIsZoomed] = useState(false);
 
@@ -46,11 +42,7 @@ export default function ImageGallery({
               className="p-2 text-white hover:bg-white/20 rounded-full transition-colors"
               title={isZoomed ? "Zoom out" : "Zoom in"}
             >
-              {isZoomed ? (
-                <ZoomOut className="h-5 w-5" />
-              ) : (
-                <ZoomIn className="h-5 w-5" />
-              )}
+              {isZoomed ? <ZoomOut className="h-5 w-5" /> : <ZoomIn className="h-5 w-5" />}
             </button>
             <button
               onClick={onClose}
@@ -69,7 +61,7 @@ export default function ImageGallery({
             alt={`${productName} - Imagen ${currentIndex + 1}`}
             fill
             className={`object-contain transition-transform duration-300 ${
-              isZoomed ? "scale-150 cursor-move" : "cursor-zoom-in"
+              isZoomed ? 'scale-150 cursor-move' : 'cursor-zoom-in'
             }`}
             onClick={toggleZoom}
             sizes="(max-width: 768px) 90vw, 80vw"
@@ -109,8 +101,8 @@ export default function ImageGallery({
                 }}
                 className={`relative w-16 h-16 rounded-md overflow-hidden border-2 transition-all ${
                   index === currentIndex
-                    ? "border-betis-oro scale-110"
-                    : "border-transparent hover:border-white/50"
+                    ? 'border-betis-oro scale-110'
+                    : 'border-transparent hover:border-white/50'
                 }`}
               >
                 <Image

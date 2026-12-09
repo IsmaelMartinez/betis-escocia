@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
-import React from "react";
-import { ErrorBoundaryFallback } from "./ErrorMessage";
+import React from 'react';
+import { ErrorBoundaryFallback } from './ErrorMessage';
 
 interface ErrorBoundaryState {
   hasError: boolean;
@@ -10,16 +10,10 @@ interface ErrorBoundaryState {
 
 interface ErrorBoundaryProps {
   readonly children: React.ReactNode;
-  readonly fallback?: React.ComponentType<{
-    error: Error;
-    resetError: () => void;
-  }>;
+  readonly fallback?: React.ComponentType<{ error: Error; resetError: () => void }>;
 }
 
-export class ErrorBoundary extends React.Component<
-  ErrorBoundaryProps,
-  ErrorBoundaryState
-> {
+export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoundaryState> {
   constructor(props: ErrorBoundaryProps) {
     super(props);
     this.state = { hasError: false, error: null };
@@ -32,7 +26,7 @@ export class ErrorBoundary extends React.Component<
 
   componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
     // Log error details for debugging
-    console.error("Error Boundary caught an error:", error, errorInfo);
+    console.error('Error Boundary caught an error:', error, errorInfo);
   }
 
   resetError = () => {
@@ -42,12 +36,7 @@ export class ErrorBoundary extends React.Component<
   render() {
     if (this.state.hasError && this.state.error) {
       const FallbackComponent = this.props.fallback || ErrorBoundaryFallback;
-      return (
-        <FallbackComponent
-          error={this.state.error}
-          resetError={this.resetError}
-        />
-      );
+      return <FallbackComponent error={this.state.error} resetError={this.resetError} />;
     }
 
     return this.props.children;
@@ -57,16 +46,16 @@ export class ErrorBoundary extends React.Component<
 // HOC for wrapping components with error boundary
 export function withErrorBoundary<P extends object>(
   Component: React.ComponentType<P>,
-  fallback?: React.ComponentType<{ error: Error; resetError: () => void }>,
+  fallback?: React.ComponentType<{ error: Error; resetError: () => void }>
 ) {
   const WrappedComponent = (props: P) => (
     <ErrorBoundary fallback={fallback}>
       <Component {...props} />
     </ErrorBoundary>
   );
-
+  
   WrappedComponent.displayName = `withErrorBoundary(${Component.displayName || Component.name})`;
-
+  
   return WrappedComponent;
 }
 
@@ -76,18 +65,8 @@ function ApiErrorFallback({ resetError }: { readonly resetError: () => void }) {
     <div className="min-h-[200px] flex items-center justify-center p-4">
       <div className="bg-red-50 border border-red-200 rounded-lg p-6 max-w-md w-full text-center">
         <div className="text-red-600 mb-4">
-          <svg
-            className="h-8 w-8 mx-auto"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-            />
+          <svg className="h-8 w-8 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
         </div>
         <h3 className="text-lg font-semibold text-red-900 mb-2">
@@ -108,27 +87,13 @@ function ApiErrorFallback({ resetError }: { readonly resetError: () => void }) {
 }
 
 // Match Card Error Fallback Component
-function MatchCardErrorFallback({
-  resetError,
-}: {
-  readonly resetError: () => void;
-}) {
+function MatchCardErrorFallback({ resetError }: { readonly resetError: () => void }) {
   return (
     <div className="bg-white rounded-lg shadow-md border border-red-200 p-4">
       <div className="text-center">
         <div className="text-red-500 mb-2">
-          <svg
-            className="h-6 w-6 mx-auto"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-            />
+          <svg className="h-6 w-6 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
         </div>
         <p className="text-sm text-red-700 mb-3">Error al mostrar el partido</p>
@@ -144,21 +109,19 @@ function MatchCardErrorFallback({
 }
 
 // Specific error boundary for API-related errors
-export function ApiErrorBoundary({
-  children,
-}: {
-  readonly children: React.ReactNode;
-}) {
-  return <ErrorBoundary fallback={ApiErrorFallback}>{children}</ErrorBoundary>;
+export function ApiErrorBoundary({ children }: { readonly children: React.ReactNode }) {
+  return (
+    <ErrorBoundary fallback={ApiErrorFallback}>
+      {children}
+    </ErrorBoundary>
+  );
 }
 
 // Error boundary for match cards
-export function MatchCardErrorBoundary({
-  children,
-}: {
-  readonly children: React.ReactNode;
-}) {
+export function MatchCardErrorBoundary({ children }: { readonly children: React.ReactNode }) {
   return (
-    <ErrorBoundary fallback={MatchCardErrorFallback}>{children}</ErrorBoundary>
+    <ErrorBoundary fallback={MatchCardErrorFallback}>
+      {children}
+    </ErrorBoundary>
   );
 }

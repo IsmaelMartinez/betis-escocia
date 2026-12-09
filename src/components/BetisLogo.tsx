@@ -1,6 +1,6 @@
-"use client";
+'use client';
 
-import Image from "next/image";
+import Image from 'next/image';
 
 interface BetisLogoProps {
   readonly width?: number;
@@ -9,12 +9,7 @@ interface BetisLogoProps {
   readonly priority?: boolean;
 }
 
-export default function BetisLogo({
-  width = 80,
-  height = 80,
-  className = "",
-  priority = false,
-}: BetisLogoProps) {
+export default function BetisLogo({ width = 80, height = 80, className = "", priority = false }: BetisLogoProps) {
   return (
     <Image
       src="/images/logo_no_texto.jpg"

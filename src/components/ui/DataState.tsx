@@ -3,9 +3,9 @@
  * Eliminates repetitive loading, error, and empty state patterns
  */
 
-import React from "react";
-import { AlertCircle, RefreshCw } from "lucide-react";
-import Button from "@/components/ui/Button";
+import React from 'react';
+import { AlertCircle, RefreshCw } from 'lucide-react';
+import Button from '@/components/ui/Button';
 
 export interface DataStateProps {
   loading: boolean;
@@ -25,9 +25,9 @@ export function DataState({
   error,
   data,
   children,
-  emptyMessage = "No hay datos disponibles",
+  emptyMessage = 'No hay datos disponibles',
   onRetry,
-  skeletonCount = 3,
+  skeletonCount = 3
 }: DataStateProps) {
   if (loading) {
     return <LoadingSkeleton count={skeletonCount} />;
@@ -47,13 +47,7 @@ export function DataState({
 /**
  * Loading skeleton component
  */
-export function LoadingSkeleton({
-  count = 3,
-  className = "",
-}: {
-  count?: number;
-  className?: string;
-}) {
+export function LoadingSkeleton({ count = 3, className = '' }: { count?: number; className?: string }) {
   return (
     <div className={`space-y-4 animate-pulse ${className}`}>
       {Array.from({ length: count }).map((_, index) => (
@@ -70,27 +64,25 @@ export function LoadingSkeleton({
 /**
  * Error state component with retry functionality
  */
-export function ErrorState({
-  error,
+export function ErrorState({ 
+  error, 
   onRetry,
-  className = "",
-}: {
-  error: string;
+  className = ''
+}: { 
+  error: string; 
   onRetry?: () => void;
   className?: string;
 }) {
   return (
-    <div
-      className={`bg-red-50 border border-red-200 rounded-lg p-6 text-center ${className}`}
-    >
+    <div className={`bg-red-50 border border-red-200 rounded-lg p-6 text-center ${className}`}>
       <AlertCircle className="h-12 w-12 text-red-400 mx-auto mb-4" />
       <h3 className="text-lg font-semibold text-red-800 mb-2">
         Error al cargar datos
       </h3>
       <p className="text-red-600 mb-4">{error}</p>
       {onRetry && (
-        <Button
-          onClick={onRetry}
+        <Button 
+          onClick={onRetry} 
           variant="outline"
           leftIcon={<RefreshCw className="h-4 w-4" />}
         >
@@ -104,12 +96,12 @@ export function ErrorState({
 /**
  * Empty state component
  */
-export function EmptyState({
-  message,
+export function EmptyState({ 
+  message, 
   icon: Icon,
   action,
-  className = "",
-}: {
+  className = ''
+}: { 
   message: string;
   icon?: React.ComponentType<{ className?: string }>;
   action?: React.ReactNode;
@@ -133,9 +125,9 @@ export function ListDataState<T>({
   data,
   renderItem,
   onRetry,
-  emptyMessage = "No hay elementos",
+  emptyMessage = 'No hay elementos',
   skeletonCount = 3,
-  className = "",
+  className = ''
 }: {
   loading: boolean;
   error: string | null;
@@ -165,7 +157,7 @@ export function ListDataState<T>({
 /**
  * Card skeleton for loading states
  */
-export function CardSkeleton({ className = "" }: { className?: string }) {
+export function CardSkeleton({ className = '' }: { className?: string }) {
   return (
     <div className={`animate-pulse ${className}`}>
       <div className="bg-white rounded-2xl shadow-lg border border-gray-200 p-6">
@@ -192,11 +184,11 @@ export function CardSkeleton({ className = "" }: { className?: string }) {
 /**
  * Table skeleton for loading states
  */
-export function TableSkeleton({
-  rows = 5,
+export function TableSkeleton({ 
+  rows = 5, 
   columns = 4,
-  className = "",
-}: {
+  className = ''
+}: { 
   rows?: number;
   columns?: number;
   className?: string;
@@ -206,23 +198,17 @@ export function TableSkeleton({
       <div className="bg-white shadow-sm rounded-lg overflow-hidden">
         {/* Header */}
         <div className="bg-gray-50 px-6 py-3 border-b border-gray-200">
-          <div
-            className="grid gap-4"
-            style={{ gridTemplateColumns: `repeat(${columns}, 1fr)` }}
-          >
+          <div className="grid gap-4" style={{ gridTemplateColumns: `repeat(${columns}, 1fr)` }}>
             {Array.from({ length: columns }).map((_, index) => (
               <div key={index} className="h-4 bg-gray-300 rounded"></div>
             ))}
           </div>
         </div>
-
+        
         {/* Rows */}
         {Array.from({ length: rows }).map((_, rowIndex) => (
           <div key={rowIndex} className="px-6 py-4 border-b border-gray-100">
-            <div
-              className="grid gap-4"
-              style={{ gridTemplateColumns: `repeat(${columns}, 1fr)` }}
-            >
+            <div className="grid gap-4" style={{ gridTemplateColumns: `repeat(${columns}, 1fr)` }}>
               {Array.from({ length: columns }).map((_, colIndex) => (
                 <div key={colIndex} className="h-4 bg-gray-200 rounded"></div>
               ))}
