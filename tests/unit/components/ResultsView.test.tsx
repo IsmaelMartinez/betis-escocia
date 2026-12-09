@@ -9,6 +9,7 @@ function sample() {
   const r = emptyResults();
   r.voters = 5;
   r.names = ["Ana", "Juan"];
+  r.anonymous = 3;
   r.styles.tartan = 3;
   r.styles.partido = 2;
   r.domains["beticosenescocia.com"] = 2;

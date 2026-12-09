@@ -148,7 +148,7 @@ export default function ResultsView({
     const v = results.items[o.id] ?? { si: 0, no: 0 };
     return { ...o, ...v, total: v.si + v.no };
   }).sort((a, b) => b.si - b.no - (a.si - a.no) || b.total - a.total);
-  const anonymous = Math.max(0, results.voters - results.names.length);
+  const anonymous = results.anonymous;
   const targetLabel = (id: string) =>
     COMMENT_TARGETS.find((c) => c.id === id)?.label ?? "General";
 

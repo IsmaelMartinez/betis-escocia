@@ -73,8 +73,10 @@ export type StoredComment = {
 
 export type Results = {
   voters: number;
-  /** Names voters chose to give, sorted; the rest voted without a name. */
+  /** Names voters chose to give, sorted, each listed once. */
   names: string[];
+  /** Voters who gave no name (counted per ballot, not per distinct name). */
+  anonymous: number;
   styles: Record<string, number>;
   domains: Record<string, number>;
   items: Record<string, { si: number; no: number }>;
@@ -143,6 +145,7 @@ export function emptyResults(): Results {
     items: Object.fromEntries(ITEM_IDS.map((id) => [id, { si: 0, no: 0 }])),
     comments: [],
     names: [],
+    anonymous: 0,
   };
 }
 
@@ -179,6 +182,7 @@ export function tally(
     if (!voted) continue;
     results.voters += 1;
     if (ballot.name) names.add(ballot.name);
+    else results.anonymous += 1;
     if (ballot.style) results.styles[ballot.style] += 1;
     if (ballot.domain) results.domains[ballot.domain] += 1;
     for (const [id, v] of Object.entries(ballot.items)) {

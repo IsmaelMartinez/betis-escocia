@@ -191,6 +191,8 @@ describe("tally", () => {
     const { results } = tally(flat, []);
     expect(results.voters).toBe(4);
     expect(results.names).toEqual(["ana", "Íñigo"]);
+    // Two voters share "Íñigo"; only ballot d has no name.
+    expect(results.anonymous).toBe(1);
   });
 
   it("handles empty or malformed replies", () => {

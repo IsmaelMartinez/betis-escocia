@@ -213,6 +213,28 @@ describe("VotacionClient", () => {
     });
   });
 
+  it("sends a vote still waiting to save when the page is left", async () => {
+    fetchMock.mockReturnValueOnce(jsonResponse(readyReply()));
+    const { unmount } = render(<VotacionClient />);
+    const vote = await screen.findByRole("button", {
+      name: "Votar Tartán bético",
+    });
+    await waitFor(() => expect(vote).toBeEnabled());
+    fetchMock.mockReturnValue(jsonResponse(readyReply()));
+
+    fireEvent.click(vote);
+    // Leave (e.g. "Ver resultados") before the 400 ms debounce fires.
+    unmount();
+
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    const [, init] = fetchMock.mock.calls[1];
+    expect(init.keepalive).toBe(true);
+    expect(JSON.parse(init.body)).toEqual({
+      type: "ballot",
+      ballot: { name: "", style: "tartan", domain: null, items: {} },
+    });
+  });
+
   it("shows an error when results cannot load", async () => {
     fetchMock.mockReturnValueOnce(jsonResponse({ success: false }, 503));
     render(<VotacionClient />);

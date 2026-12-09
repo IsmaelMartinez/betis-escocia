@@ -106,9 +106,21 @@ export default function VotacionClient() {
     };
   }, [applyReply]);
 
+  // Leaving the page (for example to see the results) must not drop a vote
+  // still waiting for its 400 ms debounce: send it right away. keepalive lets
+  // the request finish even if the page itself goes away.
   useEffect(
     () => () => {
       if (timer.current) clearTimeout(timer.current);
+      const queued = pending.current;
+      if (!queued) return;
+      pending.current = null;
+      void fetch("/api/votacion", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ type: "ballot", ballot: queued }),
+        keepalive: true,
+      }).catch(() => {});
     },
     [],
   );
