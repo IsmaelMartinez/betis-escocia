@@ -175,6 +175,24 @@ describe("tally", () => {
     expect(mine?.style).toBe("partido");
   });
 
+  it("lists the names voters gave, sorted, once each", () => {
+    const flat = [
+      "a",
+      ballot({ name: "Íñigo", style: "partido" }),
+      "b",
+      ballot({ name: "ana", domain: "rbetisescocia.com" }),
+      "c",
+      ballot({ name: "Íñigo", items: { menu4: 1 } }),
+      "d",
+      ballot({ style: "limpio" }), // no name
+      "e",
+      ballot({ name: "Solo mirando" }), // named but chose nothing: not a voter
+    ];
+    const { results } = tally(flat, []);
+    expect(results.voters).toBe(4);
+    expect(results.names).toEqual(["ana", "Íñigo"]);
+  });
+
   it("handles empty or malformed replies", () => {
     expect(tally(null, null)).toEqual({ results: emptyResults(), mine: null });
   });

@@ -294,7 +294,13 @@ export default function VotacionClient() {
             ¿Cómo queremos la nueva web?
           </h1>
           <p className={`${t.lede} mt-2 text-sm`}>
-            Dos minutos y sin cuentas. Puedes cambiar tu voto cuando quieras.
+            Dos minutos y sin cuentas. Puedes cambiar tu voto cuando quieras.{" "}
+            <Link
+              href="/votacion/resultados"
+              className="font-semibold underline underline-offset-2"
+            >
+              Ver resultados →
+            </Link>
           </p>
         </div>
         <div className={t.stripe} aria-hidden="true" />
