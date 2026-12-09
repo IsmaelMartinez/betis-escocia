@@ -438,3 +438,120 @@
   text-align: center;
   padding: 8px;
 }
+
+/* Escocia en pastel */
+.pastel {
+  background: #f7f9fb;
+  color: #1d2a44;
+  display: flex;
+  flex-direction: column;
+}
+.pastel .tartan {
+  height: 22px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(140, 200, 165, 0.55) 0 6px,
+      transparent 6px 14px,
+      rgba(186, 166, 214, 0.5) 14px 18px,
+      transparent 18px 26px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(160, 196, 232, 0.55) 0 5px,
+      transparent 5px 11px
+    ),
+    #eef6f1;
+}
+.pastel .nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  font-weight: 600;
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  color: #2f6b4f;
+}
+.pastel .body {
+  padding: 4px 10px 10px;
+  display: grid;
+  gap: 8px;
+}
+.pastel .h {
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1;
+  text-transform: uppercase;
+  color: #1d2a44;
+}
+.pastel .tag2 {
+  justify-self: start;
+  background: #e8def3;
+  color: #5d4580;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 3px 7px;
+  border-radius: 99px;
+  text-transform: uppercase;
+}
+.pastel .card {
+  background: #fff;
+  border-radius: 10px;
+  border-left: 4px solid #8cc8a5;
+  padding: 7px 8px;
+  display: grid;
+  gap: 2px;
+  box-shadow: 0 1px 4px rgba(29, 42, 68, 0.08);
+}
+.pastel .b {
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+.pastel .small {
+  font-size: 7.5px;
+  color: #5b667a;
+}
+.pastel .chips {
+  display: flex;
+  gap: 4px;
+}
+.pastel .chip {
+  flex: 1;
+  border-radius: 8px;
+  padding: 6px 4px;
+  text-align: center;
+  font-size: 7px;
+  font-weight: 700;
+}
+.pastel .mint {
+  background: #d8eee1;
+  color: #2f6b4f;
+}
+.pastel .lilac {
+  background: #e8def3;
+  color: #5d4580;
+}
+.pastel .sky {
+  background: #dbe8f6;
+  color: #2d5a8c;
+}
+.pastel .thistle {
+  width: 26px;
+  height: 26px;
+  justify-self: end;
+}
+.pastel .foot {
+  margin-top: auto;
+  background: #e8def3;
+  color: #5d4580;
+  font-size: 7px;
+  text-align: center;
+  padding: 7px;
+}
+.pastel .join {
+  border-left-color: #ad8fd0;
+  background: #f4effa;
+}

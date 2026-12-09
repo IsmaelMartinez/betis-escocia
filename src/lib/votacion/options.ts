@@ -7,6 +7,8 @@
 export type StyleOption = {
   id: string;
   name: string;
+  /** One line for the compact voting card. */
+  short: string;
   pitch: string;
   changes: string[];
   ideal: string;
@@ -28,6 +30,7 @@ export const STYLE_OPTIONS: StyleOption[] = [
   {
     id: "partido",
     name: "Día de partido",
+    short: "Lo primero: cuándo y dónde es el próximo partido.",
     pitch:
       "La web como la pizarra del pub: lo primero que ves es cuándo y dónde es el próximo partido.",
     changes: [
@@ -40,6 +43,7 @@ export const STYLE_OPTIONS: StyleOption[] = [
   {
     id: "limpio",
     name: "Verdiblanco limpio",
+    short: "Blanco, verde y sin adornos. Sobria y clara.",
     pitch:
       "Blanco, verde y mucho aire. El mismo contenido de hoy, sin texturas ni adornos.",
     changes: [
@@ -52,6 +56,7 @@ export const STYLE_OPTIONS: StyleOption[] = [
   {
     id: "album",
     name: "Álbum de la peña",
+    short: "Fotos e historias de la gente por delante.",
     pitch:
       "La gente por delante del club: fotos de los partidos en el Polwarth e historias de béticos en Escocia.",
     changes: [
@@ -64,6 +69,7 @@ export const STYLE_OPTIONS: StyleOption[] = [
   {
     id: "renovada",
     name: "La de siempre, renovada",
+    short: "La web de ahora, más ligera y ordenada.",
     pitch:
       "La web que ya conocemos, más ligera: mismo estilo y colores, pero con menos capas, menos secciones y el partido más a mano.",
     changes: [
@@ -72,6 +78,19 @@ export const STYLE_OPTIONS: StyleOption[] = [
       "Menú más corto y el próximo partido justo debajo de la cabecera",
     ],
     ideal: "nos gusta lo que hay y solo queremos ordenarlo.",
+  },
+  {
+    id: "pastel",
+    name: "Escocia en pastel",
+    short: "Verdiblanco suave con cardo, brezo y tartán pastel.",
+    pitch:
+      "Más escocesa que ninguna: el verde del Betis en tono pastel junto al lila del brezo, el azul de la bandera y un tartán suave.",
+    changes: [
+      "Colores pastel: verde menta, lila brezo y azul cielo",
+      "Tartán suave y el cardo escocés como detalles",
+      "Tarjetas redondeadas y tranquilas, fáciles de leer",
+    ],
+    ideal: "queremos que se note que somos béticos de Escocia.",
   },
 ];
 

@@ -5,6 +5,7 @@ import PartidoPreview from "@/components/votacion/previews/PartidoPreview";
 import LimpioPreview from "@/components/votacion/previews/LimpioPreview";
 import AlbumPreview from "@/components/votacion/previews/AlbumPreview";
 import RenovadaPreview from "@/components/votacion/previews/RenovadaPreview";
+import PastelPreview from "@/components/votacion/previews/PastelPreview";
 import { STYLE_OPTIONS } from "@/lib/votacion/options";
 
 /**
@@ -18,6 +19,7 @@ const PREVIEWS: Record<string, () => React.ReactElement> = {
   limpio: LimpioPreview,
   album: AlbumPreview,
   renovada: RenovadaPreview,
+  pastel: PastelPreview,
 };
 
 type Params = { params: Promise<{ estilo: string }> };

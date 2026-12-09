@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, waitFor, fireEvent } from "@testing-library/react";
 import VotacionClient from "@/components/votacion/VotacionClient";
 import { emptyResults } from "@/lib/votacion/store";
+import { STYLE_OPTIONS } from "@/lib/votacion/options";
 
 const fetchMock = vi.fn();
 
@@ -47,15 +48,24 @@ describe("VotacionClient", () => {
     expect(screen.getByText("Día de partido")).toBeInTheDocument();
     expect(screen.getByText("La de siempre, renovada")).toBeInTheDocument();
     expect(screen.getAllByText(".scot")).toHaveLength(2);
-    const buttons = screen.getAllByRole("button", {
-      name: "Votar este estilo",
-    });
-    expect(buttons).toHaveLength(4);
+    expect(screen.getByText("Escocia en pastel")).toBeInTheDocument();
+    const buttons = STYLE_OPTIONS.map((o) =>
+      screen.getByRole("button", { name: `Votar ${o.name}` }),
+    );
+    expect(buttons).toHaveLength(5);
     buttons.forEach((b) => expect(b).toBeDisabled());
+    expect(
+      screen.getByRole("button", { name: "Votar beticosenescocia.scot" }),
+    ).toBeDisabled();
+    expect(
+      screen.getByRole("button", { name: "Sí: Versión en inglés" }),
+    ).toBeDisabled();
     // Previews stay reachable even before voting opens.
     expect(
-      screen.getAllByRole("link", { name: "Ver la portada completa →" })[0],
-    ).toHaveAttribute("href", "/votacion/estilos/partido");
+      screen.getByRole("link", {
+        name: "Ver la portada completa: Escocia en pastel",
+      }),
+    ).toHaveAttribute("href", "/votacion/estilos/pastel");
   });
 
   it("shows an error when results cannot load", async () => {
@@ -85,7 +95,7 @@ describe("VotacionClient", () => {
       await screen.findByText("3 personas han votado."),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "✓ Tu voto" }),
+      screen.getByRole("button", { name: "Tu voto: Álbum de la peña" }),
     ).toBeInTheDocument();
     expect(screen.getAllByText("Va ganando")).toHaveLength(2);
   });
@@ -95,8 +105,8 @@ describe("VotacionClient", () => {
     fetchMock.mockReturnValueOnce(jsonResponse(readyReply()));
     render(<VotacionClient />);
 
-    const [first] = await screen.findAllByRole("button", {
-      name: "Votar este estilo",
+    const first = await screen.findByRole("button", {
+      name: "Votar Día de partido",
     });
     await waitFor(() => expect(first).toBeEnabled());
 
@@ -121,7 +131,9 @@ describe("VotacionClient", () => {
   it("toggles yes/no on an idea", async () => {
     fetchMock.mockReturnValueOnce(jsonResponse(readyReply()));
     render(<VotacionClient />);
-    const yes = (await screen.findAllByRole("button", { name: /^Sí/ }))[0];
+    const yes = await screen.findByRole("button", {
+      name: "Sí: Menú de 7 a 4 secciones",
+    });
     await waitFor(() => expect(yes).toBeEnabled());
 
     fetchMock.mockReturnValue(jsonResponse(readyReply()));
@@ -154,9 +166,7 @@ describe("VotacionClient", () => {
     fetchMock.mockReturnValueOnce(
       jsonResponse(readyReply({ results: withComment })),
     );
-    fireEvent.click(
-      screen.getByRole("button", { name: "Publicar comentario" }),
-    );
+    fireEvent.click(screen.getByRole("button", { name: "Publicar" }));
 
     expect(await screen.findByText("Me gusta la renovada")).toBeInTheDocument();
     expect(screen.getByText("Anónimo")).toBeInTheDocument();
@@ -175,8 +185,8 @@ describe("VotacionClient", () => {
   it("shows the server's message when a save is refused", async () => {
     fetchMock.mockReturnValueOnce(jsonResponse(readyReply()));
     render(<VotacionClient />);
-    const [first] = await screen.findAllByRole("button", {
-      name: "Votar este dominio",
+    const first = await screen.findByRole("button", {
+      name: "Votar beticosenescocia.com",
     });
     await waitFor(() => expect(first).toBeEnabled());
 
@@ -201,9 +211,11 @@ describe("VotacionClient", () => {
       ),
     );
     render(<VotacionClient />);
-    const saved = await screen.findByRole("button", { name: "✓ Tu voto" });
-    const [partido] = screen.getAllByRole("button", {
-      name: "Votar este estilo",
+    const saved = await screen.findByRole("button", {
+      name: "Tu voto: Álbum de la peña",
+    });
+    const partido = screen.getByRole("button", {
+      name: "Votar Día de partido",
     });
 
     fetchMock.mockReturnValueOnce(Promise.reject(new Error("offline")));
