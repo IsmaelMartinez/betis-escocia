@@ -144,6 +144,13 @@ export default function TartanPreview() {
             Clasificación
           </h2>
           <table className="w-full text-sm">
+            <thead className="sr-only">
+              <tr>
+                <th scope="col">Posición</th>
+                <th scope="col">Equipo</th>
+                <th scope="col">Puntos</th>
+              </tr>
+            </thead>
             <tbody>
               {SAMPLE_STANDINGS.map((r) => (
                 <tr

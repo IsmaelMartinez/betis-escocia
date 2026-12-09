@@ -530,6 +530,7 @@ export default function VotacionClient() {
                       type="button"
                       aria-pressed={v === 1}
                       aria-label={`Sí: ${o.title}`}
+                      aria-describedby={`idea-${o.id}-si`}
                       disabled={!canVote}
                       onClick={() => voteItem(o.id, 1)}
                       title={
@@ -544,6 +545,7 @@ export default function VotacionClient() {
                       type="button"
                       aria-pressed={v === -1}
                       aria-label={`No: ${o.title}`}
+                      aria-describedby={`idea-${o.id}-no`}
                       disabled={!canVote}
                       onClick={() => voteItem(o.id, -1)}
                       title={
@@ -554,6 +556,12 @@ export default function VotacionClient() {
                       No {n.no}
                       {v === -1 && <span aria-hidden="true"> ✕</span>}
                     </button>
+                    <span id={`idea-${o.id}-si`} className="sr-only">
+                      {plural(n.si, "voto", "votos")} a favor
+                    </span>
+                    <span id={`idea-${o.id}-no`} className="sr-only">
+                      {plural(n.no, "voto", "votos")} en contra
+                    </span>
                   </div>
                 </li>
               );

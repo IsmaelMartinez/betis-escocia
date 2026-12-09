@@ -273,6 +273,22 @@ describe("VotacionClient", () => {
     expect(await screen.findByText("1 persona ha votado.")).toBeInTheDocument();
   });
 
+  it("tells screen readers each idea's vote counts", async () => {
+    const results = emptyResults();
+    results.items.ingles = { si: 3, no: 1 };
+    fetchMock.mockReturnValueOnce(jsonResponse(readyReply({ results })));
+    render(<VotacionClient />);
+    const yes = await screen.findByRole("button", {
+      name: "Sí: Versión en inglés",
+    });
+    await waitFor(() =>
+      expect(yes).toHaveAccessibleDescription("3 votos a favor"),
+    );
+    expect(
+      screen.getByRole("button", { name: "No: Versión en inglés" }),
+    ).toHaveAccessibleDescription("1 voto en contra");
+  });
+
   it("toggles yes/no on an idea", async () => {
     fetchMock.mockReturnValueOnce(jsonResponse(readyReply()));
     render(<VotacionClient />);
