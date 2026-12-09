@@ -3,15 +3,15 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import {
   addComment,
   ballotSchema,
-  BALLOTS_KEY,
-  COMMENTS_KEY,
   commentInputSchema,
   emptyResults,
   getResults,
   getStoreConfig,
+  hasBallot,
   isVotingClosed,
   saveBallot,
   StoreUnavailableError,
+  storeKeys,
   tally,
   withinRateLimit,
 } from "@/lib/votacion/store";
@@ -43,6 +43,35 @@ describe("getStoreConfig", () => {
     expect(
       getStoreConfig({ KV_REST_API_URL: "https://x" } as NodeJS.ProcessEnv),
     ).toBeNull();
+  });
+});
+
+describe("storeKeys", () => {
+  const env = (v?: string) =>
+    (v === undefined ? {} : { VOTACION_RONDA: v }) as NodeJS.ProcessEnv;
+
+  it("keeps the original key names for round 1", () => {
+    expect(storeKeys(env())).toEqual({
+      round: "1",
+      ballots: "votacion:ballots",
+      comments: "votacion:comments",
+    });
+    expect(storeKeys(env("1")).ballots).toBe("votacion:ballots");
+  });
+
+  it("starts a fresh round under new keys", () => {
+    expect(storeKeys(env("2"))).toEqual({
+      round: "2",
+      ballots: "votacion:r2:ballots",
+      comments: "votacion:r2:comments",
+    });
+    expect(storeKeys(env(" 12 ")).ballots).toBe("votacion:r12:ballots");
+  });
+
+  it("falls back to round 1 on a bad value", () => {
+    for (const v of ["", "0", "abc", "-1", "1000", "2:evil"]) {
+      expect(storeKeys(env(v)).round).toBe("1");
+    }
   });
 });
 
@@ -181,8 +210,8 @@ describe("store calls", () => {
     expect(url).toBe("https://kv.example/pipeline");
     expect(init.headers.Authorization).toBe("Bearer secret");
     expect(JSON.parse(init.body)).toEqual([
-      ["HGETALL", BALLOTS_KEY],
-      ["LRANGE", COMMENTS_KEY, 0, 149],
+      ["HGETALL", "votacion:ballots"],
+      ["LRANGE", "votacion:comments", 0, 149],
     ]);
   });
 
@@ -191,7 +220,7 @@ describe("store calls", () => {
     const b = ballotSchema.parse({ style: "limpio" });
     await saveBallot("v1", b);
     expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual([
-      ["HSET", BALLOTS_KEY, "v1", JSON.stringify(b)],
+      ["HSET", "votacion:ballots", "v1", JSON.stringify(b)],
     ]);
   });
 
@@ -200,9 +229,29 @@ describe("store calls", () => {
     const c = { id: "x", target: "general", name: "", text: "hola", at: 1 };
     await addComment(c);
     expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual([
-      ["LPUSH", COMMENTS_KEY, JSON.stringify(c)],
-      ["LTRIM", COMMENTS_KEY, 0, 299],
+      ["LPUSH", "votacion:comments", JSON.stringify(c)],
+      ["LTRIM", "votacion:comments", 0, 299],
     ]);
+  });
+
+  it("uses the current round's keys", async () => {
+    vi.stubEnv("VOTACION_RONDA", "2");
+    fetchMock.mockReturnValue(reply([{ result: [] }, { result: [] }]));
+    await getResults();
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual([
+      ["HGETALL", "votacion:r2:ballots"],
+      ["LRANGE", "votacion:r2:comments", 0, 149],
+    ]);
+  });
+
+  it("checks whether a browser already voted this round", async () => {
+    fetchMock.mockReturnValueOnce(reply([{ result: 1 }]));
+    expect(await hasBallot("v1")).toBe(true);
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual([
+      ["HEXISTS", "votacion:ballots", "v1"],
+    ]);
+    fetchMock.mockReturnValueOnce(reply([{ result: 0 }]));
+    expect(await hasBallot("v2")).toBe(false);
   });
 
   it("rate-limits per hashed address", async () => {

@@ -1,0 +1,268 @@
+/* The voting page wears whichever design the visitor tries or votes for.
+   Each theme only redefines these tokens; the classes below use them. */
+
+.root {
+  --v-bg: #f5faf7;
+  --v-surface: #ffffff;
+  --v-border: #e5e7eb;
+  --v-ink: #0b1426;
+  --v-muted: #6b7280;
+  --v-accent: #048d47;
+  --v-on-accent: #ffffff;
+  --v-accent-ink: #036b38;
+  --v-soft: #f0f9f4;
+  --v-no: #b91c1c;
+  --v-badge: var(--v-accent);
+  --v-on-badge: var(--v-on-accent);
+  --v-input: #ffffff;
+  --v-sketch: #e8f5ed;
+  --v-shadow: none;
+  --v-header-bg: #0b1426;
+  --v-header-ink: #ffffff;
+  --v-header-muted: rgba(255, 255, 255, 0.8);
+  --v-eyebrow: #d4af37;
+  --v-stripe: repeating-linear-gradient(
+    90deg,
+    #048d47 0 22px,
+    #ffffff 22px 44px
+  );
+  --v-stripe-h: 8px;
+  --v-radius: 12px;
+  --v-display: var(--font-display-stack, sans-serif);
+  --v-transform: uppercase;
+  --v-heading-style: normal;
+  --v-heading-weight: 900;
+  background: var(--v-bg);
+  color: var(--v-ink);
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease;
+}
+
+.root[data-vtheme="partido"] {
+  --v-bg: #0b1426;
+  --v-surface: #13203a;
+  --v-border: #263552;
+  --v-ink: #f3f7f4;
+  --v-muted: #9fb0c8;
+  --v-accent: #ffd84d;
+  --v-on-accent: #0b1426;
+  --v-accent-ink: #ffd84d;
+  --v-soft: #1b2a47;
+  --v-no: #f87171;
+  --v-input: #0f1a30;
+  --v-sketch: #1b2a47;
+  --v-header-bg: #070d1a;
+  --v-eyebrow: #d4af37;
+  --v-stripe: linear-gradient(#ffd84d, #ffd84d);
+  --v-stripe-h: 4px;
+  --v-radius: 8px;
+}
+
+.root[data-vtheme="limpio"] {
+  --v-bg: #ffffff;
+  --v-border: #e5e5e5;
+  --v-ink: #111827;
+  --v-soft: #e8f5ed;
+  --v-header-bg: #ffffff;
+  --v-header-ink: #0b1426;
+  --v-header-muted: #4b5563;
+  --v-eyebrow: #048d47;
+  --v-stripe-h: 6px;
+  --v-radius: 6px;
+  --v-heading-weight: 700;
+}
+
+.root[data-vtheme="album"] {
+  --v-bg: #eaf3ec;
+  --v-border: #d6e6db;
+  --v-ink: #1f2a24;
+  --v-muted: #4a5a50;
+  --v-accent: #036b38;
+  --v-soft: #dcefe2;
+  --v-sketch: #dcefe2;
+  --v-shadow: 0 3px 10px rgba(31, 42, 36, 0.1);
+  --v-header-bg: #036b38;
+  --v-eyebrow: #f5e6b3;
+  --v-stripe: repeating-linear-gradient(
+    90deg,
+    #ffffff 0 12px,
+    #036b38 12px 22px
+  );
+  --v-stripe-h: 4px;
+  --v-radius: 4px;
+  --v-display: var(--font-accent-stack, serif);
+  --v-transform: none;
+  --v-heading-style: italic;
+  --v-heading-weight: 700;
+}
+
+.root[data-vtheme="renovada"] {
+  --v-bg: #faf8f3;
+  --v-border: #ece7dc;
+  --v-shadow: 0 4px 14px rgba(11, 20, 38, 0.08);
+  --v-badge: #ffd700;
+  --v-on-badge: #0b1426;
+  --v-header-bg: linear-gradient(135deg, #0b1426 0%, #0b1426 40%, #036b38 100%);
+  --v-eyebrow: #ffd700;
+  --v-stripe: linear-gradient(#d4af37, #d4af37);
+  --v-stripe-h: 4px;
+  --v-radius: 16px;
+}
+
+.root[data-vtheme="tartan"] {
+  --v-bg: #f2f5fb;
+  --v-border: #d6deee;
+  --v-ink: #0e1b3d;
+  --v-muted: #4b5a7a;
+  --v-accent: #00954c;
+  --v-accent-ink: #0065bd;
+  --v-soft: #e3eefb;
+  --v-no: #c0262d;
+  --v-badge: #6b2c91;
+  --v-sketch: #e3eefb;
+  --v-header-bg: #0065bd;
+  --v-eyebrow: #f2c230;
+  --v-stripe:
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 149, 76, 0.85) 0 18px,
+      transparent 18px 34px,
+      rgba(107, 44, 145, 0.8) 34px 40px,
+      transparent 40px 56px,
+      rgba(255, 255, 255, 0.75) 56px 58px,
+      transparent 58px 76px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 149, 76, 0.6) 0 6px,
+      transparent 6px 12px
+    ),
+    #0065bd;
+  --v-stripe-h: 14px;
+  --v-radius: 8px;
+}
+
+.header {
+  background: var(--v-header-bg);
+  color: var(--v-header-ink);
+  position: relative;
+  transition: background 0.35s ease;
+}
+.eyebrow {
+  color: var(--v-eyebrow);
+}
+.lede {
+  color: var(--v-header-muted);
+}
+.stripe {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: var(--v-stripe-h);
+  background: var(--v-stripe);
+}
+.h {
+  font-family: var(--v-display);
+  text-transform: var(--v-transform);
+  font-style: var(--v-heading-style);
+  font-weight: var(--v-heading-weight);
+}
+.card {
+  background: var(--v-surface);
+  border: 1px solid var(--v-border);
+  border-radius: var(--v-radius);
+  box-shadow: var(--v-shadow);
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    border-radius 0.35s ease;
+}
+.tile {
+  border: 1px solid var(--v-border);
+  border-radius: calc(var(--v-radius) * 0.75);
+}
+.selected {
+  border-color: var(--v-accent);
+  background: var(--v-soft);
+  box-shadow: 0 0 0 2px var(--v-accent);
+}
+.rowOn {
+  background: var(--v-soft);
+}
+.muted {
+  color: var(--v-muted);
+}
+.accentText {
+  color: var(--v-accent-ink);
+}
+.badge {
+  background: var(--v-badge);
+  color: var(--v-on-badge);
+  font-family: var(--v-display);
+}
+.sketch {
+  background: var(--v-sketch);
+  border-radius: calc(var(--v-radius) * 0.6);
+}
+.sketch[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px var(--v-accent);
+}
+.btn {
+  border: 1px solid var(--v-accent);
+  color: var(--v-accent-ink);
+  background: transparent;
+  border-radius: calc(var(--v-radius) * 0.5);
+}
+.btn:hover:not(:disabled) {
+  background: var(--v-soft);
+}
+.btn[aria-pressed="true"],
+.solid {
+  background: var(--v-accent);
+  border-color: var(--v-accent);
+  color: var(--v-on-accent);
+}
+.pill {
+  border: 1px solid var(--v-border);
+  color: var(--v-ink);
+  border-radius: 999px;
+}
+.pill:hover:not(:disabled) {
+  border-color: var(--v-accent);
+}
+.yes[aria-pressed="true"] {
+  background: var(--v-accent);
+  border-color: var(--v-accent);
+  color: var(--v-on-accent);
+}
+.no[aria-pressed="true"] {
+  background: var(--v-no);
+  border-color: var(--v-no);
+  color: #ffffff;
+}
+.input {
+  background: var(--v-input);
+  color: var(--v-ink);
+  border: 1px solid var(--v-border);
+  border-radius: calc(var(--v-radius) * 0.6);
+}
+.input:focus {
+  border-color: var(--v-accent);
+  outline: none;
+}
+.input::placeholder {
+  color: var(--v-muted);
+}
+.notice {
+  background: var(--v-soft);
+  border: 1px solid var(--v-border);
+  border-radius: calc(var(--v-radius) * 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root,
+  .header,
+  .card {
+    transition: none;
+  }
+}

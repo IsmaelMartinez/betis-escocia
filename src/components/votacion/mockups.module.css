@@ -438,3 +438,115 @@
   text-align: center;
   padding: 8px;
 }
+
+/* Tartán bético */
+.tartanStyle {
+  background: #f2f5fb;
+  color: #0e1b3d;
+  display: flex;
+  flex-direction: column;
+}
+.tartanStyle .nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  font-weight: 600;
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  color: #fff;
+  background: #0065bd;
+}
+.tartanStyle .hero {
+  padding: 12px 10px;
+}
+.tartanStyle .heroCard {
+  background: #fff;
+  border-radius: 6px;
+  padding: 8px;
+  box-shadow: 0 3px 10px rgba(14, 27, 61, 0.25);
+}
+.tartanStyle .h {
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1;
+  text-transform: uppercase;
+  color: #0e1b3d;
+}
+.tartanStyle .tagline {
+  font-family: var(--font-accent-stack, serif);
+  font-style: italic;
+  font-size: 9px;
+  color: #6b2c91;
+  margin-top: 3px;
+}
+.tartanStyle .body {
+  padding: 8px 10px 10px;
+  display: grid;
+  gap: 7px;
+}
+.tartanStyle .card {
+  background: #fff;
+  border-radius: 6px;
+  border-left: 4px solid #00954c;
+  padding: 7px 8px;
+  display: grid;
+  gap: 2px;
+}
+.tartanStyle .label {
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #0065bd;
+}
+.tartanStyle .b {
+  font-weight: 700;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+.tartanStyle .small {
+  font-size: 7.5px;
+  color: #4b5a7a;
+}
+.tartanStyle .chips {
+  display: flex;
+  gap: 4px;
+}
+.tartanStyle .chip {
+  flex: 1;
+  border-radius: 5px;
+  padding: 6px 4px;
+  text-align: center;
+  font-size: 7px;
+  font-weight: 700;
+  color: #fff;
+}
+.tartanStyle .green {
+  background: #00954c;
+}
+.tartanStyle .blue {
+  background: #0065bd;
+}
+.tartanStyle .purple {
+  background: #6b2c91;
+}
+.tartanStyle .thistleRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 7.5px;
+  color: #6b2c91;
+  font-weight: 700;
+}
+.tartanStyle .thistle {
+  width: 22px;
+  height: 22px;
+}
+.tartanStyle .foot {
+  margin-top: auto;
+  background: #0e1b3d;
+  color: #fff;
+  font-size: 7px;
+  text-align: center;
+  padding: 7px;
+}

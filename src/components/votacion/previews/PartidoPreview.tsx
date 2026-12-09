@@ -96,6 +96,13 @@ export default function PartidoPreview() {
               La tabla
             </h2>
             <table className="mt-3 w-full text-sm">
+              <thead className="sr-only">
+                <tr>
+                  <th scope="col">Posición</th>
+                  <th scope="col">Equipo</th>
+                  <th scope="col">Puntos</th>
+                </tr>
+              </thead>
               <tbody>
                 {SAMPLE_STANDINGS.map((r) => (
                   <tr

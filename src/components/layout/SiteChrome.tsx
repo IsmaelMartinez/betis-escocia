@@ -2,19 +2,23 @@
 
 import { usePathname } from "next/navigation";
 
-/** Path prefix of pages that draw their own header and footer. */
-export const STANDALONE_PREFIX = "/votacion/estilos/";
-
 /**
- * Renders the site header or footer except on the redesign previews, which
- * show a whole proposed page and would otherwise get two headers.
+ * True for pages that draw their own header and footer: the voting page,
+ * which re-themes itself to whichever redesign a visitor tries, and the
+ * full-page previews of each redesign.
  */
+export function isStandalone(pathname: string | null): boolean {
+  return (
+    pathname === "/votacion" || (pathname?.startsWith("/votacion/") ?? false)
+  );
+}
+
+/** Renders the site header or footer except on standalone pages. */
 export default function SiteChrome({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const pathname = usePathname();
-  if (pathname?.startsWith(STANDALONE_PREFIX)) return null;
+  if (isStandalone(usePathname())) return null;
   return <>{children}</>;
 }

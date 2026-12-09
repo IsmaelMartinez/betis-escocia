@@ -28,6 +28,7 @@ describe("/votacion/estilos/[estilo]", () => {
     ["limpio", "Cómo unirte"],
     ["album", "Historias de la peña"],
     ["renovada", "Únete en tres pasos"],
+    ["tartan", "Béticos en Escocia"],
   ])("renders the %s preview with its banner", async (id, marker) => {
     render(await StylePreviewPage(params(id)));
     const style = STYLE_OPTIONS.find((o) => o.id === id)!;
@@ -36,9 +37,9 @@ describe("/votacion/estilos/[estilo]", () => {
     expect(
       screen.getByRole("link", { name: "← Volver a votar" }),
     ).toHaveAttribute("href", "/votacion");
-    // Links to the three other styles, not to itself.
+    // Links to the other styles, not to itself.
     const others = screen.getByRole("navigation", { name: "Otros estilos" });
-    expect(others.querySelectorAll("a")).toHaveLength(3);
+    expect(others.querySelectorAll("a")).toHaveLength(STYLE_OPTIONS.length - 1);
     expect(
       others.querySelector(`a[href="/votacion/estilos/${id}"]`),
     ).toBeNull();

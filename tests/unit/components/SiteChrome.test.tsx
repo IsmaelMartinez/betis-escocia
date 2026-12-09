@@ -6,7 +6,7 @@ import SiteChrome from "@/components/layout/SiteChrome";
 vi.mock("next/navigation", () => ({ usePathname: vi.fn() }));
 
 describe("SiteChrome", () => {
-  it.each(["/", "/partidos", "/votacion", null])(
+  it.each(["/", "/partidos", "/votacionx", null])(
     "shows the header on %s",
     (path) => {
       vi.mocked(usePathname).mockReturnValue(path as string);
@@ -15,9 +15,12 @@ describe("SiteChrome", () => {
     },
   );
 
-  it("hides it on the full-page style previews", () => {
-    vi.mocked(usePathname).mockReturnValue("/votacion/estilos/limpio");
-    const { container } = render(<SiteChrome>cabecera</SiteChrome>);
-    expect(container).toBeEmptyDOMElement();
-  });
+  it.each(["/votacion", "/votacion/estilos/limpio"])(
+    "hides it on %s, which draws its own",
+    (path) => {
+      vi.mocked(usePathname).mockReturnValue(path);
+      const { container } = render(<SiteChrome>cabecera</SiteChrome>);
+      expect(container).toBeEmptyDOMElement();
+    },
+  );
 });
