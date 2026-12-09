@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { useState, useEffect } from 'react';
-import Link from 'next/link';
+import { useState, useEffect } from "react";
+import Link from "next/link";
 
 interface BetisPosition {
   position: number;
@@ -22,32 +22,34 @@ export default function BetisPositionWidget() {
   useEffect(() => {
     const fetchBetisPosition = async () => {
       try {
-        const response = await fetch('/api/standings');
+        const response = await fetch("/api/standings");
         if (!response.ok) {
-          throw new Error('Error al obtener la clasificación');
+          throw new Error("Error al obtener la clasificación");
         }
-        
+
         const apiResponse = await response.json();
         const data = apiResponse.success ? apiResponse.data : apiResponse;
         const standings = data.standings;
-        
+
         if (standings && standings.table) {
-          const betisEntry = standings.table.find((team: { team: { id: number } }) => team.team.id === 90);
+          const betisEntry = standings.table.find(
+            (team: { team: { id: number } }) => team.team.id === 90,
+          );
           if (betisEntry) {
             setBetisData({
               position: betisEntry.position,
               points: betisEntry.points,
-              form: betisEntry.form || '',
+              form: betisEntry.form || "",
               playedGames: betisEntry.playedGames,
               won: betisEntry.won,
               draw: betisEntry.draw,
               lost: betisEntry.lost,
-              goalDifference: betisEntry.goalDifference
+              goalDifference: betisEntry.goalDifference,
             });
           }
         }
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'Error desconocido');
+        setError(err instanceof Error ? err.message : "Error desconocido");
       } finally {
         setIsLoading(false);
       }
@@ -71,9 +73,13 @@ export default function BetisPositionWidget() {
   if (error) {
     return (
       <div className="bg-gray-50 border border-gray-200 rounded-lg p-6">
-        <h3 className="font-semibold text-gray-900 mb-2">Clasificación del Betis</h3>
-        <p className="text-sm text-gray-600">No se pudo cargar la información</p>
-        <Link 
+        <h3 className="font-semibold text-gray-900 mb-2">
+          Clasificación del Betis
+        </h3>
+        <p className="text-sm text-gray-600">
+          No se pudo cargar la información
+        </p>
+        <Link
           href="/clasificacion"
           className="text-betis-verde hover:text-betis-verde-dark text-sm font-medium"
         >
@@ -90,40 +96,53 @@ export default function BetisPositionWidget() {
   // Helper function to get form result style
   const getFormResultStyle = (result: string): string => {
     switch (result) {
-      case 'W': return 'bg-betis-verde text-white';
-      case 'D': return 'bg-betis-oro text-white';
-      case 'L': return 'bg-red-500 text-white';
-      default: return 'bg-gray-300 text-gray-700';
+      case "W":
+        return "bg-betis-verde text-white";
+      case "D":
+        return "bg-betis-oro text-white";
+      case "L":
+        return "bg-red-500 text-white";
+      default:
+        return "bg-gray-300 text-gray-700";
     }
   };
 
   // Helper function to get position context
-  const getPositionContext = (position: number): { text: string; color: string } => {
-    if (position <= 4) return { text: 'Champions League', color: 'text-betis-verde' };
-    if (position <= 6) return { text: 'Europa League', color: 'text-scotland-blue' };
-    if (position <= 7) return { text: 'Conference League', color: 'text-orange-600' };
-    if (position >= 18) return { text: 'Zona de descenso', color: 'text-red-600' };
-    return { text: 'Zona media', color: 'text-gray-600' };
+  const getPositionContext = (
+    position: number,
+  ): { text: string; color: string } => {
+    if (position <= 4)
+      return { text: "Champions League", color: "text-betis-verde" };
+    if (position <= 6)
+      return { text: "Europa League", color: "text-scotland-blue" };
+    if (position <= 7)
+      return { text: "Conference League", color: "text-orange-600" };
+    if (position >= 18)
+      return { text: "Zona de descenso", color: "text-red-600" };
+    return { text: "Zona media", color: "text-gray-600" };
   };
 
   // Form can be "W,D,L,W,D" or "WDLWD" - handle both formats
-  const formResults = betisData.form.includes(',') 
-    ? betisData.form.split(',').filter(r => r.trim()).slice(-5)
-    : betisData.form.split('').slice(-5);
+  const formResults = betisData.form.includes(",")
+    ? betisData.form
+        .split(",")
+        .filter((r) => r.trim())
+        .slice(-5)
+    : betisData.form.split("").slice(-5);
   const positionContext = getPositionContext(betisData.position);
 
   return (
     <div className="bg-betis-verde-pale border border-betis-verde/20 rounded-lg p-6">
       <div className="flex items-center justify-between mb-4">
         <h3 className="font-semibold text-gray-900">Posición en La Liga</h3>
-        <Link 
+        <Link
           href="/clasificacion"
           className="text-betis-verde hover:text-betis-verde-dark text-sm font-medium"
         >
           Ver tabla completa →
         </Link>
       </div>
-      
+
       <div className="grid grid-cols-2 gap-4 mb-4">
         <div className="text-center">
           <div className="text-3xl font-bold text-betis-verde-dark">
@@ -134,7 +153,7 @@ export default function BetisPositionWidget() {
             {positionContext.text}
           </div>
         </div>
-        
+
         <div className="text-center">
           <div className="text-3xl font-bold text-betis-verde-dark">
             {betisData.points}

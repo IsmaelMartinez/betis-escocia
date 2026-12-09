@@ -9,7 +9,10 @@ import {
 } from "@/data/efemerides";
 
 function formatDateSpanish(date: Date): string {
-  return new Intl.DateTimeFormat("es-ES", { day: "numeric", month: "long" }).format(date);
+  return new Intl.DateTimeFormat("es-ES", {
+    day: "numeric",
+    month: "long",
+  }).format(date);
 }
 
 function EfemerideCard({ efemeride }: { efemeride: Efemeride }) {
@@ -92,7 +95,10 @@ export default function BetisEfemerides() {
       <div className="relative px-6 py-5">
         <div className="space-y-6">
           {efemerides.map((efemeride, index) => (
-            <EfemerideCard key={`${efemeride.year}-${efemeride.title}`} efemeride={efemeride} />
+            <EfemerideCard
+              key={`${efemeride.year}-${efemeride.title}`}
+              efemeride={efemeride}
+            />
           ))}
         </div>
 

@@ -439,31 +439,14 @@
   padding: 8px;
 }
 
-/* Escocia en pastel */
-.pastel {
-  background: #f7f9fb;
-  color: #1d2a44;
+/* Tartán bético */
+.tartanStyle {
+  background: #f2f5fb;
+  color: #0e1b3d;
   display: flex;
   flex-direction: column;
 }
-.pastel .tartan {
-  height: 22px;
-  background:
-    repeating-linear-gradient(
-      90deg,
-      rgba(140, 200, 165, 0.55) 0 6px,
-      transparent 6px 14px,
-      rgba(186, 166, 214, 0.5) 14px 18px,
-      transparent 18px 26px
-    ),
-    repeating-linear-gradient(
-      0deg,
-      rgba(160, 196, 232, 0.55) 0 5px,
-      transparent 5px 11px
-    ),
-    #eef6f1;
-}
-.pastel .nav {
+.tartanStyle .nav {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -471,87 +454,99 @@
   font-weight: 600;
   font-size: 8px;
   letter-spacing: 0.08em;
-  color: #2f6b4f;
+  color: #fff;
+  background: #0065bd;
 }
-.pastel .body {
-  padding: 4px 10px 10px;
-  display: grid;
-  gap: 8px;
+.tartanStyle .hero {
+  padding: 12px 10px;
 }
-.pastel .h {
+.tartanStyle .heroCard {
+  background: #fff;
+  border-radius: 6px;
+  padding: 8px;
+  box-shadow: 0 3px 10px rgba(14, 27, 61, 0.25);
+}
+.tartanStyle .h {
   font-weight: 700;
-  font-size: 18px;
+  font-size: 17px;
   line-height: 1;
   text-transform: uppercase;
-  color: #1d2a44;
+  color: #0e1b3d;
 }
-.pastel .tag2 {
-  justify-self: start;
-  background: #e8def3;
-  color: #5d4580;
-  font-size: 7px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  padding: 3px 7px;
-  border-radius: 99px;
-  text-transform: uppercase;
+.tartanStyle .tagline {
+  font-family: var(--font-accent-stack, serif);
+  font-style: italic;
+  font-size: 9px;
+  color: #6b2c91;
+  margin-top: 3px;
 }
-.pastel .card {
+.tartanStyle .body {
+  padding: 8px 10px 10px;
+  display: grid;
+  gap: 7px;
+}
+.tartanStyle .card {
   background: #fff;
-  border-radius: 10px;
-  border-left: 4px solid #8cc8a5;
+  border-radius: 6px;
+  border-left: 4px solid #00954c;
   padding: 7px 8px;
   display: grid;
   gap: 2px;
-  box-shadow: 0 1px 4px rgba(29, 42, 68, 0.08);
 }
-.pastel .b {
-  font-weight: 600;
+.tartanStyle .label {
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #0065bd;
+}
+.tartanStyle .b {
+  font-weight: 700;
   font-size: 11px;
   text-transform: uppercase;
 }
-.pastel .small {
+.tartanStyle .small {
   font-size: 7.5px;
-  color: #5b667a;
+  color: #4b5a7a;
 }
-.pastel .chips {
+.tartanStyle .chips {
   display: flex;
   gap: 4px;
 }
-.pastel .chip {
+.tartanStyle .chip {
   flex: 1;
-  border-radius: 8px;
+  border-radius: 5px;
   padding: 6px 4px;
   text-align: center;
   font-size: 7px;
   font-weight: 700;
+  color: #fff;
 }
-.pastel .mint {
-  background: #d8eee1;
-  color: #2f6b4f;
+.tartanStyle .green {
+  background: #00954c;
 }
-.pastel .lilac {
-  background: #e8def3;
-  color: #5d4580;
+.tartanStyle .blue {
+  background: #0065bd;
 }
-.pastel .sky {
-  background: #dbe8f6;
-  color: #2d5a8c;
+.tartanStyle .purple {
+  background: #6b2c91;
 }
-.pastel .thistle {
-  width: 26px;
-  height: 26px;
-  justify-self: end;
+.tartanStyle .thistleRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 7.5px;
+  color: #6b2c91;
+  font-weight: 700;
 }
-.pastel .foot {
+.tartanStyle .thistle {
+  width: 22px;
+  height: 22px;
+}
+.tartanStyle .foot {
   margin-top: auto;
-  background: #e8def3;
-  color: #5d4580;
+  background: #0e1b3d;
+  color: #fff;
   font-size: 7px;
   text-align: center;
   padding: 7px;
-}
-.pastel .join {
-  border-left-color: #ad8fd0;
-  background: #f4effa;
 }

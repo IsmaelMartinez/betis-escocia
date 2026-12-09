@@ -1,5 +1,6 @@
 import s from "./mockups.module.css";
 import Thistle from "./Thistle";
+import { TARTAN_BG } from "@/lib/votacion/tartan";
 
 /** Phone sketch of one proposed style, with sample fixtures. Decorative. */
 export default function StyleMockup({ id }: { id: string }) {
@@ -141,31 +142,34 @@ export default function StyleMockup({ id }: { id: string }) {
           <div className={s.foot}>Facebook · Instagram · X · YouTube</div>
         </div>
       );
-    case "pastel":
+    case "tartan":
       return (
-        <div className={`${s.phone} ${s.pastel}`} aria-hidden="true">
-          <div className={s.tartan} />
+        <div className={`${s.phone} ${s.tartanStyle}`} aria-hidden="true">
           <div className={`${s.nav} ${s.display}`}>
             <span className={s.logo} />
             <span>PEÑA BÉTICA ESCOCESA</span>
           </div>
+          <div className={s.hero} style={{ background: TARTAN_BG }}>
+            <div className={s.heroCard}>
+              <div className={`${s.h} ${s.display}`}>Béticos en Escocia</div>
+              <div className={s.tagline}>No busques más que no hay</div>
+            </div>
+          </div>
           <div className={s.body}>
-            <div className={`${s.h} ${s.display}`}>Béticos en Escocia</div>
-            <span className={s.tag2}>Próximo partido</span>
             <div className={s.card}>
+              <span className={`${s.label} ${s.display}`}>PRÓXIMO PARTIDO</span>
               <span className={`${s.b} ${s.display}`}>Betis – Sevilla</span>
               <span className={s.small}>Sáb 20:00 · Polwarth Tavern</span>
             </div>
-            <div className={s.chips}>
-              <span className={`${s.chip} ${s.mint}`}>Partidos</span>
-              <span className={`${s.chip} ${s.lilac}`}>La Peña</span>
-              <span className={`${s.chip} ${s.sky}`}>Historia</span>
+            <div className={`${s.chips} ${s.display}`}>
+              <span className={`${s.chip} ${s.green}`}>Partidos</span>
+              <span className={`${s.chip} ${s.blue}`}>La Peña</span>
+              <span className={`${s.chip} ${s.purple}`}>Historia</span>
             </div>
-            <div className={`${s.card} ${s.join}`}>
-              <span className={`${s.b} ${s.display}`}>Únete en tres pasos</span>
-              <span className={s.small}>Aparece · Conéctate · Disfruta</span>
+            <div className={s.thistleRow}>
+              <Thistle className={s.thistle} />
+              Desde 2010 en Edimburgo
             </div>
-            <Thistle className={s.thistle} />
           </div>
           <div className={s.foot}>No busques más que no hay</div>
         </div>

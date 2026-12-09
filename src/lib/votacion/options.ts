@@ -80,17 +80,17 @@ export const STYLE_OPTIONS: StyleOption[] = [
     ideal: "nos gusta lo que hay y solo queremos ordenarlo.",
   },
   {
-    id: "pastel",
-    name: "Escocia en pastel",
-    short: "Verdiblanco suave con cardo, brezo y tartán pastel.",
+    id: "tartan",
+    name: "Tartán bético",
+    short: "Betis y Escocia a todo color: verde, azul y cardo.",
     pitch:
-      "Más escocesa que ninguna: el verde del Betis en tono pastel junto al lila del brezo, el azul de la bandera y un tartán suave.",
+      "La más escocesa y la más viva: un tartán propio en verde Betis, azul de la bandera escocesa y morado del cardo.",
     changes: [
-      "Colores pastel: verde menta, lila brezo y azul cielo",
-      "Tartán suave y el cardo escocés como detalles",
-      "Tarjetas redondeadas y tranquilas, fáciles de leer",
+      "Tartán verdiblanco-escocés como seña de identidad",
+      "Colores vivos: verde Betis, azul saltire y morado cardo",
+      "Secciones con un color cada una, fáciles de encontrar",
     ],
-    ideal: "queremos que se note que somos béticos de Escocia.",
+    ideal: "queremos que se note a la primera que somos béticos de Escocia.",
   },
 ];
 

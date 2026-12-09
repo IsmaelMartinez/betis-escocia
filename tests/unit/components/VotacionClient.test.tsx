@@ -48,7 +48,7 @@ describe("VotacionClient", () => {
     expect(screen.getByText("Día de partido")).toBeInTheDocument();
     expect(screen.getByText("La de siempre, renovada")).toBeInTheDocument();
     expect(screen.getAllByText(".scot")).toHaveLength(2);
-    expect(screen.getByText("Escocia en pastel")).toBeInTheDocument();
+    expect(screen.getByText("Tartán bético")).toBeInTheDocument();
     const buttons = STYLE_OPTIONS.map((o) =>
       screen.getByRole("button", { name: `Votar ${o.name}` }),
     );
@@ -63,9 +63,64 @@ describe("VotacionClient", () => {
     // Previews stay reachable even before voting opens.
     expect(
       screen.getByRole("link", {
-        name: "Ver la portada completa: Escocia en pastel",
+        name: "Ver la portada completa: Tartán bético",
       }),
-    ).toHaveAttribute("href", "/votacion/estilos/pastel");
+    ).toHaveAttribute("href", "/votacion/estilos/tartan");
+  });
+
+  it("lets visitors try each design on the page before voting", async () => {
+    fetchMock.mockReturnValueOnce(
+      jsonResponse({ success: true, configured: false }),
+    );
+    const { container } = render(<VotacionClient />);
+    const root = container.querySelector("[data-vtheme]")!;
+    expect(root).toHaveAttribute("data-vtheme", "base");
+
+    const tryTartan = await screen.findByRole("button", {
+      name: "Probar el estilo Tartán bético en esta página",
+    });
+    // Trying works even while voting is not open yet.
+    expect(tryTartan).toBeEnabled();
+    fireEvent.click(tryTartan);
+    expect(root).toHaveAttribute("data-vtheme", "tartan");
+    expect(tryTartan).toHaveAttribute("aria-pressed", "true");
+    expect(
+      screen.getByText(/Estás viendo esta página con el estilo/),
+    ).toHaveTextContent("Tartán bético.");
+
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: "Probar el estilo Día de partido en esta página",
+      }),
+    );
+    expect(root).toHaveAttribute("data-vtheme", "partido");
+
+    fireEvent.click(
+      screen.getByRole("button", { name: "Ver la página original" }),
+    );
+    expect(root).toHaveAttribute("data-vtheme", "base");
+    expect(
+      screen.queryByText(/Estás viendo esta página con el estilo/),
+    ).not.toBeInTheDocument();
+  });
+
+  it("wears the design the visitor voted for", async () => {
+    fetchMock.mockReturnValueOnce(
+      jsonResponse(
+        readyReply({
+          mine: { name: "", style: "limpio", domain: null, items: {} },
+        }),
+      ),
+    );
+    const { container } = render(<VotacionClient />);
+    await screen.findByRole("button", { name: "Tu voto: Verdiblanco limpio" });
+    expect(container.querySelector("[data-vtheme]")).toHaveAttribute(
+      "data-vtheme",
+      "limpio",
+    );
+    expect(
+      screen.getByText(/Estás viendo esta página con el estilo/),
+    ).toHaveTextContent("(tu voto).");
   });
 
   it("shows an error when results cannot load", async () => {

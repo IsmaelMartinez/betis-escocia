@@ -1,20 +1,20 @@
-'use client';
+"use client";
 
 interface LoadingSpinnerProps {
-  readonly size?: 'sm' | 'md' | 'lg';
+  readonly size?: "sm" | "md" | "lg";
   readonly className?: string;
   readonly label?: string;
 }
 
-export default function LoadingSpinner({ 
-  size = 'md', 
-  className = '', 
-  label = 'Cargando...' 
+export default function LoadingSpinner({
+  size = "md",
+  className = "",
+  label = "Cargando...",
 }: LoadingSpinnerProps) {
   const sizeClasses = {
-    sm: 'h-4 w-4',
-    md: 'h-8 w-8',
-    lg: 'h-12 w-12'
+    sm: "h-4 w-4",
+    md: "h-8 w-8",
+    lg: "h-12 w-12",
   };
 
   return (
@@ -23,9 +23,7 @@ export default function LoadingSpinner({
         className={`${sizeClasses[size]} animate-spin rounded-full border-4 border-gray-300 border-t-betis-green`}
         aria-label={label}
       />
-      {label && (
-        <p className="mt-2 text-sm text-gray-600">{label}</p>
-      )}
+      {label && <p className="mt-2 text-sm text-gray-600">{label}</p>}
     </div>
   );
 }
@@ -48,9 +46,9 @@ export function MatchCardSkeleton() {
               </div>
               <div className="h-4 bg-gray-200 rounded w-16 ml-auto" />
             </div>
-            
+
             <div className="h-8 bg-gray-300 rounded w-12" />
-            
+
             <div className="text-left flex-1">
               <div className="flex items-center justify-start space-x-2 mb-1">
                 <div className="w-8 h-8 bg-gray-300 rounded-full" />
@@ -67,7 +65,7 @@ export function MatchCardSkeleton() {
             <div className="h-4 w-4 bg-gray-300 rounded" />
             <div className="h-4 bg-gray-300 rounded w-32" />
           </div>
-          
+
           <div className="flex items-center justify-center space-x-2">
             <div className="h-4 w-4 bg-gray-300 rounded" />
             <div className="h-4 bg-gray-300 rounded w-40" />
@@ -93,7 +91,11 @@ export function PageLoadingSpinner() {
 }
 
 // Loading grid for multiple match cards
-export function MatchCardSkeletonGrid({ count = 6 }: { readonly count?: number }) {
+export function MatchCardSkeletonGrid({
+  count = 6,
+}: {
+  readonly count?: number;
+}) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       {Array.from({ length: count }, (_, i) => (

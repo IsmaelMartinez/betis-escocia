@@ -28,7 +28,7 @@ describe("/votacion/estilos/[estilo]", () => {
     ["limpio", "Cómo unirte"],
     ["album", "Historias de la peña"],
     ["renovada", "Únete en tres pasos"],
-    ["pastel", "Béticos en Escocia"],
+    ["tartan", "Béticos en Escocia"],
   ])("renders the %s preview with its banner", async (id, marker) => {
     render(await StylePreviewPage(params(id)));
     const style = STYLE_OPTIONS.find((o) => o.id === id)!;

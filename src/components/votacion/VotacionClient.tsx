@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import StyleMockup from "@/components/votacion/StyleMockup";
+import t from "@/components/votacion/theme.module.css";
 import {
   COMMENT_TARGETS,
   DOMAIN_OPTIONS,
@@ -57,6 +58,8 @@ export default function VotacionClient() {
   const [text, setText] = useState("");
   const [website, setWebsite] = useState("");
   const [sendingComment, setSendingComment] = useState(false);
+  // A design the visitor is trying on this page without voting for it.
+  const [tryStyle, setTryStyle] = useState<string | null>(null);
 
   const pending = useRef<Ballot | null>(null);
   // The last ballot the server confirmed; the UI falls back to it when a
@@ -228,66 +231,80 @@ export default function VotacionClient() {
     return "No hace falta registrarse. Tu voto se guarda en este navegador y puedes cambiarlo cuando quieras.";
   })();
 
+  // The page wears the design the visitor is trying, else the one they voted
+  // for, else the current site's look ("base").
+  const themeId =
+    tryStyle === "base" ? "base" : (tryStyle ?? ballot.style ?? "base");
+  const themeName = STYLE_OPTIONS.find((o) => o.id === themeId)?.name;
+
   const step = (n: string, title: string, hint?: string, id?: string) => (
     <div className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-betis-verde font-display text-xs font-bold text-white">
+      <span
+        className={`${t.badge} flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold`}
+      >
         {n}
       </span>
-      <h2
-        id={id}
-        className="font-display text-xl font-black uppercase text-scotland-navy"
-      >
+      <h2 id={id} className={`${t.h} text-xl`}>
         {title}
       </h2>
-      {hint && <p className="text-xs text-gray-500">{hint}</p>}
+      {hint && <p className={`${t.muted} text-xs`}>{hint}</p>}
     </div>
   );
 
-  const card = "rounded-xl border border-gray-200 bg-white p-4 sm:p-5";
+  const card = `${t.card} p-4 sm:p-5`;
   const leadChip = (
-    <span className="rounded-full bg-betis-oro/25 px-1.5 py-0.5 text-[10px] font-bold uppercase text-scotland-navy">
+    <span
+      className={`${t.badge} rounded-full px-1.5 py-0.5 text-[10px] font-bold uppercase not-italic`}
+    >
       Va ganando
     </span>
   );
-  const smallPick = (active: boolean) =>
-    `rounded-md border px-2.5 py-1 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
-      active
-        ? "border-betis-verde bg-betis-verde text-white"
-        : "border-betis-verde/50 text-betis-verde-dark hover:bg-betis-verde-pale"
-    }`;
+  const smallPick = `${t.btn} px-2.5 py-1 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50`;
 
   return (
-    <div className="min-h-screen bg-betis-verde-pale/40">
-      <section className="relative bg-scotland-navy pb-7 pt-7 text-white">
+    <div className={`${t.root} min-h-screen`} data-vtheme={themeId}>
+      <section className={`${t.header} pb-8 pt-7`}>
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
-          <p className="font-display text-xs uppercase tracking-[0.14em] text-betis-oro">
+          <p
+            className={`${t.eyebrow} font-display text-xs uppercase tracking-[0.14em]`}
+          >
             Peña Bética Escocesa · Votación
           </p>
-          <h1 className="mt-1 font-display text-3xl font-black uppercase leading-none tracking-tight sm:text-4xl">
+          <h1
+            className={`${t.h} mt-1 text-3xl leading-none tracking-tight sm:text-4xl`}
+          >
             ¿Cómo queremos la nueva web?
           </h1>
-          <p className="mt-2 text-sm text-white/80">
+          <p className={`${t.lede} mt-2 text-sm`}>
             Dos minutos y sin cuentas. Puedes cambiar tu voto cuando quieras.
           </p>
         </div>
-        <div
-          className="absolute inset-x-0 bottom-0 h-2"
-          style={{
-            background:
-              "repeating-linear-gradient(90deg, #048d47 0 22px, #ffffff 22px 44px)",
-          }}
-          aria-hidden="true"
-        />
+        <div className={t.stripe} aria-hidden="true" />
       </section>
 
       <div className="mx-auto max-w-5xl space-y-4 px-4 py-5 sm:px-6">
         {!(status === "ready" && !closed) && (
-          <p
-            className="rounded-md bg-betis-oro/20 px-3 py-2 text-sm text-scotland-navy"
-            role="status"
-          >
+          <p className={`${t.notice} px-3 py-2 text-sm`} role="status">
             {statusText}
           </p>
+        )}
+
+        {themeId !== "base" && (
+          <div
+            className={`${t.notice} flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2 text-sm`}
+          >
+            <span>
+              Estás viendo esta página con el estilo <b>{themeName}</b>
+              {ballot.style === themeId ? " (tu voto)." : "."}
+            </span>
+            <button
+              type="button"
+              onClick={() => setTryStyle("base")}
+              className={`${t.accentText} text-xs font-semibold underline underline-offset-2`}
+            >
+              Ver la página original
+            </button>
+          </div>
         )}
 
         {/* 1. Nombre */}
@@ -304,10 +321,10 @@ export default function VotacionClient() {
                 if (canVote && results) changeBallot(ballot);
               }}
               placeholder="Para saber quién ha votado"
-              className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-betis-verde focus:outline-none sm:max-w-xs"
+              className={`${t.input} w-full px-3 py-2 text-sm sm:max-w-xs`}
             />
             {results && (
-              <p className="text-xs text-gray-500">
+              <p className={`${t.muted} text-xs`}>
                 {results.voters === 0
                   ? "Nadie ha votado todavía. Empieza tú."
                   : `${plural(results.voters, "persona ha", "personas han")} votado.`}
@@ -321,7 +338,7 @@ export default function VotacionClient() {
           {step(
             "2",
             "Elige el diseño",
-            "Pulsa un boceto para verlo en grande",
+            "Toca un boceto y esta página se viste con ese estilo",
             "h-estilo",
           )}
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
@@ -331,33 +348,34 @@ export default function VotacionClient() {
               return (
                 <article
                   key={o.id}
-                  className={`flex min-w-0 flex-col rounded-lg border p-2 ${
-                    mine
-                      ? "border-betis-verde bg-betis-verde-pale ring-2 ring-betis-verde"
-                      : "border-gray-200"
-                  }`}
+                  className={`${t.tile} ${mine ? t.selected : ""} flex min-w-0 flex-col p-2`}
                 >
-                  <Link
-                    href={`/votacion/estilos/${o.id}`}
-                    className="flex justify-center overflow-hidden rounded-md bg-betis-verde-light py-2 transition-opacity hover:opacity-90"
-                    aria-label={`Ver la portada completa: ${o.name}`}
+                  <button
+                    type="button"
+                    onClick={() => setTryStyle(o.id)}
+                    aria-pressed={themeId === o.id}
+                    aria-label={`Probar el estilo ${o.name} en esta página`}
+                    className={`${t.sketch} flex justify-center overflow-hidden py-2 transition-opacity hover:opacity-90`}
                   >
                     <div className="[zoom:0.62]">
                       <div className="w-[210px]">
                         <StyleMockup id={o.id} />
                       </div>
                     </div>
-                  </Link>
-                  <h3 className="mt-2 flex flex-wrap items-center gap-1 font-display text-sm font-bold uppercase leading-tight text-scotland-navy">
+                  </button>
+                  <h3
+                    className={`${t.h} mt-2 flex flex-wrap items-center gap-1 text-sm leading-tight`}
+                  >
                     {o.name}
                     {styleLeader === o.id && leadChip}
                   </h3>
-                  <p className="mt-0.5 text-xs leading-snug text-gray-600">
+                  <p className={`${t.muted} mt-0.5 text-xs leading-snug`}>
                     {o.short}
                   </p>
                   <Link
                     href={`/votacion/estilos/${o.id}`}
-                    className="mt-1 text-xs font-semibold text-betis-verde-dark underline underline-offset-2"
+                    aria-label={`Ver la portada completa: ${o.name}`}
+                    className={`${t.accentText} mt-1 text-xs font-semibold underline underline-offset-2`}
                   >
                     Ver completa →
                   </Link>
@@ -369,12 +387,15 @@ export default function VotacionClient() {
                         mine ? `Tu voto: ${o.name}` : `Votar ${o.name}`
                       }
                       disabled={!canVote}
-                      onClick={() => pickStyle(o.id)}
-                      className={smallPick(mine)}
+                      onClick={() => {
+                        setTryStyle(null);
+                        pickStyle(o.id);
+                      }}
+                      className={smallPick}
                     >
                       {mine ? "✓ Tu voto" : "Votar"}
                     </button>
-                    <span className="text-xs tabular-nums text-gray-500">
+                    <span className={`${t.muted} text-xs tabular-nums`}>
                       {count} {count === 1 ? "voto" : "votos"}
                     </span>
                   </div>
@@ -392,7 +413,7 @@ export default function VotacionClient() {
             "Hoy: betis-escocia.vercel.app",
             "h-dominio",
           )}
-          <ul className="divide-y divide-gray-100">
+          <ul>
             {DOMAIN_OPTIONS.map((o) => {
               const mine = ballot.domain === o.id;
               const count = results?.domains[o.id] ?? 0;
@@ -400,25 +421,21 @@ export default function VotacionClient() {
               return (
                 <li
                   key={o.id}
-                  className={`-mx-2 flex items-center gap-3 rounded-md px-2 py-2 ${
-                    mine ? "bg-betis-verde-pale" : ""
-                  }`}
+                  className={`${mine ? t.rowOn : ""} -mx-2 flex items-center gap-3 rounded-md px-2 py-2`}
                 >
                   <div className="min-w-0 flex-1">
-                    <p className="flex flex-wrap items-center gap-1.5 font-mono text-sm font-bold text-scotland-navy">
+                    <p className="flex flex-wrap items-center gap-1.5 font-mono text-sm font-bold">
                       <span className="break-all">
                         {o.id.slice(0, dot)}
-                        <span className="text-betis-verde-dark">
-                          {o.id.slice(dot)}
-                        </span>
+                        <span className={t.accentText}>{o.id.slice(dot)}</span>
                       </span>
                       {domainLeader === o.id && leadChip}
                     </p>
-                    <p className="text-xs text-gray-500">
+                    <p className={`${t.muted} text-xs`}>
                       {o.why} {o.price}.
                     </p>
                   </div>
-                  <span className="shrink-0 text-xs tabular-nums text-gray-500">
+                  <span className={`${t.muted} shrink-0 text-xs tabular-nums`}>
                     {count}
                   </span>
                   <button
@@ -427,7 +444,7 @@ export default function VotacionClient() {
                     aria-label={mine ? `Tu voto: ${o.id}` : `Votar ${o.id}`}
                     disabled={!canVote}
                     onClick={() => pickDomain(o.id)}
-                    className={`shrink-0 ${smallPick(mine)}`}
+                    className={`shrink-0 ${smallPick}`}
                   >
                     {mine ? "✓ Tu voto" : "Votar"}
                   </button>
@@ -435,7 +452,7 @@ export default function VotacionClient() {
               );
             })}
           </ul>
-          <p className="mt-2 text-[11px] text-gray-400">
+          <p className={`${t.muted} mt-2 text-[11px]`}>
             Todos estaban libres el 2 de diciembre de 2026. Precios
             orientativos.
           </p>
@@ -449,23 +466,16 @@ export default function VotacionClient() {
             "Sí o No en las que quieras",
             "h-ideas",
           )}
-          <ul className="divide-y divide-gray-100">
+          <ul>
             {ITEM_OPTIONS.map((o) => {
               const v = ballot.items[o.id];
-              const t = results?.items[o.id] ?? { si: 0, no: 0 };
-              const pill = (on: boolean, tone: string) =>
-                `rounded-full border px-2 py-0.5 text-xs font-semibold disabled:opacity-50 ${
-                  on
-                    ? tone
-                    : "border-gray-200 text-gray-700 hover:border-betis-verde"
-                }`;
+              const n = results?.items[o.id] ?? { si: 0, no: 0 };
+              const pill = `${t.pill} px-2 py-0.5 text-xs font-semibold disabled:opacity-50`;
               return (
                 <li key={o.id} className="flex items-center gap-3 py-2">
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-semibold text-scotland-navy">
-                      {o.title}
-                    </p>
-                    <p className="text-xs text-gray-500">{o.text}</p>
+                    <p className="text-sm font-semibold">{o.title}</p>
+                    <p className={`${t.muted} text-xs`}>{o.text}</p>
                   </div>
                   <div className="flex shrink-0 gap-1">
                     <button
@@ -474,12 +484,9 @@ export default function VotacionClient() {
                       aria-label={`Sí: ${o.title}`}
                       disabled={!canVote}
                       onClick={() => voteItem(o.id, 1)}
-                      className={pill(
-                        v === 1,
-                        "border-betis-verde bg-betis-verde text-white",
-                      )}
+                      className={`${pill} ${t.yes}`}
                     >
-                      Sí {t.si}
+                      Sí {n.si}
                     </button>
                     <button
                       type="button"
@@ -487,12 +494,9 @@ export default function VotacionClient() {
                       aria-label={`No: ${o.title}`}
                       disabled={!canVote}
                       onClick={() => voteItem(o.id, -1)}
-                      className={pill(
-                        v === -1,
-                        "border-red-700 bg-red-700 text-white",
-                      )}
+                      className={`${pill} ${t.no}`}
                     >
-                      No {t.no}
+                      No {n.no}
                     </button>
                   </div>
                 </li>
@@ -518,11 +522,11 @@ export default function VotacionClient() {
                 id="votacion-sobre"
                 value={target}
                 onChange={(e) => setTarget(e.target.value)}
-                className="rounded-lg border border-gray-300 bg-white px-2 py-1.5 text-sm sm:w-56"
+                className={`${t.input} px-2 py-1.5 text-sm sm:w-56`}
               >
-                {COMMENT_TARGETS.map((t) => (
-                  <option key={t.id} value={t.id}>
-                    {t.label}
+                {COMMENT_TARGETS.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.label}
                   </option>
                 ))}
               </select>
@@ -536,12 +540,12 @@ export default function VotacionClient() {
                 rows={1}
                 placeholder="Otra idea, otro dominio, lo que quieras…"
                 onChange={(e) => setText(e.target.value)}
-                className="min-h-[2.25rem] flex-1 rounded-lg border border-gray-300 px-3 py-1.5 text-sm focus:border-betis-verde focus:outline-none"
+                className={`${t.input} min-h-[2.25rem] flex-1 px-3 py-1.5 text-sm`}
               />
               <button
                 type="submit"
                 disabled={!canVote || !text.trim() || sendingComment}
-                className="rounded-lg bg-betis-verde px-4 py-1.5 text-sm font-semibold text-white hover:bg-betis-verde-dark disabled:cursor-not-allowed disabled:opacity-50"
+                className={`${t.btn} ${t.solid} px-4 py-1.5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50`}
               >
                 {sendingComment ? "Enviando…" : "Publicar"}
               </button>
@@ -556,7 +560,7 @@ export default function VotacionClient() {
                 onChange={(e) => setWebsite(e.target.value)}
               />
             </div>
-            <p className="text-[11px] text-gray-400">
+            <p className={`${t.muted} text-[11px]`}>
               {name.trim()
                 ? `Se publicará como «${name.trim()}».`
                 : "Sin nombre se publicará como «Anónimo»."}
@@ -565,23 +569,23 @@ export default function VotacionClient() {
 
           <div className="mt-3 space-y-2">
             {results && results.comments.length === 0 && (
-              <p className="text-xs italic text-gray-500">
+              <p className={`${t.muted} text-xs italic`}>
                 Nadie ha comentado todavía.
               </p>
             )}
             {results?.comments.map((c) => (
               <article
                 key={c.id}
-                className="rounded-lg bg-gray-50 px-3 py-2 text-sm"
+                className={`${t.rowOn} rounded-lg px-3 py-2 text-sm`}
               >
-                <p className="flex flex-wrap items-baseline gap-x-2 text-[11px] text-gray-500">
-                  <b className="text-xs text-scotland-navy">
-                    {c.name || "Anónimo"}
-                  </b>
+                <p
+                  className={`${t.muted} flex flex-wrap items-baseline gap-x-2 text-[11px]`}
+                >
+                  <b className="text-xs">{c.name || "Anónimo"}</b>
                   <span>{targetLabel(c.target)}</span>
                   <span>{dateFmt.format(new Date(c.at))}</span>
                 </p>
-                <p className="mt-0.5 whitespace-pre-wrap break-words text-gray-800">
+                <p className="mt-0.5 whitespace-pre-wrap break-words">
                   {c.text}
                 </p>
               </article>

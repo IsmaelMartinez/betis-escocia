@@ -18,19 +18,23 @@ interface FootballDataConfig {
  */
 export function getFootballDataConfig(): FootballDataConfig {
   const apiKey = process.env.FOOTBALL_DATA_API_KEY;
-  if (!apiKey || apiKey === 'your_api_key_here') {
+  if (!apiKey || apiKey === "your_api_key_here") {
     throw new Error(
-      'FOOTBALL_DATA_API_KEY is required. Please register at https://www.football-data.org/client/register and add your API key to .env.local'
+      "FOOTBALL_DATA_API_KEY is required. Please register at https://www.football-data.org/client/register and add your API key to .env.local",
     );
   }
 
   return {
     apiKey,
-    apiUrl: process.env.FOOTBALL_DATA_API_URL || 'https://api.football-data.org/v4',
+    apiUrl:
+      process.env.FOOTBALL_DATA_API_URL || "https://api.football-data.org/v4",
     rateLimit: {
-      perMinute: parseInt(process.env.API_RATE_LIMIT_PER_MINUTE || '10', 10),
-      cacheTtlHours: parseInt(process.env.API_CACHE_TTL_HOURS || '24', 10),
-      liveCacheTtlHours: parseInt(process.env.API_CACHE_TTL_LIVE_HOURS || '1', 10),
+      perMinute: parseInt(process.env.API_RATE_LIMIT_PER_MINUTE || "10", 10),
+      cacheTtlHours: parseInt(process.env.API_CACHE_TTL_HOURS || "24", 10),
+      liveCacheTtlHours: parseInt(
+        process.env.API_CACHE_TTL_LIVE_HOURS || "1",
+        10,
+      ),
     },
   };
 }
@@ -39,14 +43,14 @@ export function getFootballDataConfig(): FootballDataConfig {
  * Check if we're in development mode
  */
 export function isDevelopment(): boolean {
-  return process.env.NODE_ENV === 'development';
+  return process.env.NODE_ENV === "development";
 }
 
 /**
  * Check if we're in production mode
  */
 export function isProduction(): boolean {
-  return process.env.NODE_ENV === 'production';
+  return process.env.NODE_ENV === "production";
 }
 
 /**
@@ -59,5 +63,5 @@ export function getBaseUrl(): string {
   if (process.env.VERCEL_URL) {
     return `https://${process.env.VERCEL_URL}`;
   }
-  return isDevelopment() ? 'http://localhost:3000' : 'https://your-domain.com';
+  return isDevelopment() ? "http://localhost:3000" : "https://your-domain.com";
 }
