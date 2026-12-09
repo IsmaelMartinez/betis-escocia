@@ -8,9 +8,11 @@ import {
   commentInputSchema,
   getResults,
   getStoreConfig,
+  hasBallot,
   isVotingClosed,
   saveBallot,
   StoreUnavailableError,
+  storeKeys,
   withinRateLimit,
 } from "@/lib/votacion/store";
 
@@ -25,6 +27,9 @@ export const dynamic = "force-dynamic";
 
 const COOKIE = "votacion_id";
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
+const DAY = 60 * 60 * 24;
+/** New voters (first ballot from a browser) allowed per connection per day. */
+const NEW_VOTERS_PER_DAY = 20;
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -113,6 +118,25 @@ export async function POST(request: NextRequest) {
     if (body.type === "ballot") {
       if (!(await withinRateLimit("ballot", address, 40, 60))) {
         return error("Demasiados votos seguidos. Espera un minuto.", 429);
+      }
+      // Changing your own vote is never limited. A browser voting for the
+      // first time counts against a daily cap per connection, so clearing
+      // cookies or switching browsers over and over can't stuff the vote.
+      // The cap is generous because a whole pub can share one wifi, and each
+      // round has its own allowance so a reset doesn't lock anyone out.
+      if (
+        !(await hasBallot(voterId)) &&
+        !(await withinRateLimit(
+          `newvoter-r${storeKeys().round}`,
+          address,
+          NEW_VOTERS_PER_DAY,
+          DAY,
+        ))
+      ) {
+        return error(
+          "Ya se han registrado muchos votos nuevos desde esta conexión hoy. Si ya votaste, puedes cambiar tu voto desde el mismo navegador.",
+          429,
+        );
       }
       await saveBallot(voterId, body.ballot);
     } else {

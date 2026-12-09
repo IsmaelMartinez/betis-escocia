@@ -13,14 +13,32 @@ import {
  * "Upstash for Redis" marketplace integration provisions). Plain fetch, no
  * client library.
  *
- * Keys:
+ * Keys (round 1; later rounds use votacion:r<n>:..., see storeKeys):
  *   votacion:ballots   hash  voterId -> Ballot JSON (one per browser)
  *   votacion:comments  list  newest first, capped at MAX_COMMENTS
  *   votacion:rl:<kind>:<ip hash>  counters for rate limiting
  */
 
-export const BALLOTS_KEY = "votacion:ballots";
-export const COMMENTS_KEY = "votacion:comments";
+/**
+ * Votes are kept per round. Setting VOTACION_RONDA (2, 3, ...) in Vercel
+ * starts a fresh vote under new keys; earlier rounds stay in Redis untouched.
+ * Round 1 keeps the original key names so the first round's data is the same.
+ */
+export function storeKeys(env: NodeJS.ProcessEnv = process.env): {
+  round: string;
+  ballots: string;
+  comments: string;
+} {
+  const raw = (env.VOTACION_RONDA ?? "").trim();
+  const round = /^[1-9]\d{0,2}$/.test(raw) ? raw : "1";
+  const prefix = round === "1" ? "votacion" : `votacion:r${round}`;
+  return {
+    round,
+    ballots: `${prefix}:ballots`,
+    comments: `${prefix}:comments`,
+  };
+}
+
 export const MAX_COMMENTS = 300;
 export const COMMENTS_SHOWN = 150;
 
@@ -192,8 +210,8 @@ export async function getResults(
 ): Promise<{ results: Results; mine: Ballot | null }> {
   const config = requireConfig();
   const [ballots, comments] = await pipeline(config, [
-    ["HGETALL", BALLOTS_KEY],
-    ["LRANGE", COMMENTS_KEY, 0, COMMENTS_SHOWN - 1],
+    ["HGETALL", storeKeys().ballots],
+    ["LRANGE", storeKeys().comments, 0, COMMENTS_SHOWN - 1],
   ]);
   return tally(ballots, comments, voterId);
 }
@@ -201,15 +219,24 @@ export async function getResults(
 export async function saveBallot(voterId: string, ballot: Ballot) {
   const config = requireConfig();
   await pipeline(config, [
-    ["HSET", BALLOTS_KEY, voterId, JSON.stringify(ballot)],
+    ["HSET", storeKeys().ballots, voterId, JSON.stringify(ballot)],
   ]);
+}
+
+/** Whether this browser already has a ballot in the current round. */
+export async function hasBallot(voterId: string): Promise<boolean> {
+  const config = requireConfig();
+  const [exists] = await pipeline(config, [
+    ["HEXISTS", storeKeys().ballots, voterId],
+  ]);
+  return exists === 1;
 }
 
 export async function addComment(comment: StoredComment) {
   const config = requireConfig();
   await pipeline(config, [
-    ["LPUSH", COMMENTS_KEY, JSON.stringify(comment)],
-    ["LTRIM", COMMENTS_KEY, 0, MAX_COMMENTS - 1],
+    ["LPUSH", storeKeys().comments, JSON.stringify(comment)],
+    ["LTRIM", storeKeys().comments, 0, MAX_COMMENTS - 1],
   ]);
 }
 

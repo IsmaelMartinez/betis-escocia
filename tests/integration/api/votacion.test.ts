@@ -7,6 +7,7 @@ const store = vi.hoisted(() => ({
   saveBallot: vi.fn(),
   addComment: vi.fn(),
   withinRateLimit: vi.fn(),
+  hasBallot: vi.fn(),
 }));
 
 vi.mock("@/lib/votacion/store", async (importOriginal) => {
@@ -39,6 +40,7 @@ describe("/api/votacion", () => {
     store.saveBallot.mockResolvedValue(undefined);
     store.addComment.mockResolvedValue(undefined);
     store.withinRateLimit.mockResolvedValue(true);
+    store.hasBallot.mockResolvedValue(false);
   });
 
   afterEach(() => {
@@ -156,6 +158,60 @@ describe("/api/votacion", () => {
       );
       expect(store.saveBallot.mock.calls[0][0]).toBe(VOTER);
       expect(res.cookies.get("votacion_id")).toBeUndefined();
+    });
+
+    it("caps first-time voters per connection per day", async () => {
+      store.withinRateLimit
+        .mockResolvedValueOnce(true) // per-minute limit
+        .mockResolvedValueOnce(false); // daily new-voter cap
+      const res = await POST(
+        req("POST", { type: "ballot", ballot: { style: "tartan" } }),
+      );
+      expect(res.status).toBe(429);
+      expect((await res.json()).error).toMatch(
+        /votos nuevos desde esta conexión/,
+      );
+      expect(store.withinRateLimit).toHaveBeenLastCalledWith(
+        "newvoter-r1",
+        "9.9.9.9",
+        20,
+        86400,
+      );
+      expect(store.saveBallot).not.toHaveBeenCalled();
+    });
+
+    it("gives each round its own new-voter allowance", async () => {
+      vi.stubEnv("VOTACION_RONDA", "2");
+      await POST(req("POST", { type: "ballot", ballot: { style: "tartan" } }));
+      expect(store.withinRateLimit).toHaveBeenLastCalledWith(
+        "newvoter-r2",
+        "9.9.9.9",
+        20,
+        86400,
+      );
+    });
+
+    it("never caps a browser changing its own vote", async () => {
+      store.hasBallot.mockResolvedValueOnce(true);
+      const res = await POST(
+        req(
+          "POST",
+          { type: "ballot", ballot: { style: "limpio" } },
+          `votacion_id=${VOTER}`,
+        ),
+      );
+      expect(res.status).toBe(200);
+      expect(store.withinRateLimit).toHaveBeenCalledTimes(1);
+      expect(store.withinRateLimit).not.toHaveBeenCalledWith(
+        "newvoter-r1",
+        expect.anything(),
+        expect.anything(),
+        expect.anything(),
+      );
+      expect(store.saveBallot).toHaveBeenCalledWith(
+        VOTER,
+        expect.objectContaining({ style: "limpio" }),
+      );
     });
 
     it("returns 429 when rate-limited", async () => {
