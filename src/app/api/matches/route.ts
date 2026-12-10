@@ -1,6 +1,8 @@
 import { createApiHandler } from "@/lib/api/apiUtils";
-import { FootballDataService } from "@/services/footballDataService";
-import axios from "axios";
+import {
+  getCachedRecentMatches,
+  getCachedUpcomingMatches,
+} from "@/lib/matches/cachedMatches";
 import type { Match, MatchCardProps } from "@/types/match";
 import { z } from "zod";
 import { log } from "@/lib/utils/logger";
@@ -33,20 +35,18 @@ async function getMatches(
   if (useLive) {
     // Use live Football-Data.org API
     try {
-      const service = new FootballDataService(axios.create());
-
+      // Both lists come from a shared cache, so a burst of requests costs
+      // the upstream API at most one refresh per cache window.
       switch (type) {
         case "upcoming":
-          matches = (await service.getUpcomingBetisMatchesForCards(10)) || [];
+          matches = await getCachedUpcomingMatches(10);
           break;
         case "recent":
-          matches = (await service.getRecentBetisResultsForCards(10)) || [];
+          matches = await getCachedRecentMatches(10);
           break;
         case "all": {
-          const upcoming =
-            (await service.getUpcomingBetisMatchesForCards(50)) || [];
-          const recent =
-            (await service.getRecentBetisResultsForCards(50)) || [];
+          const upcoming = await getCachedUpcomingMatches(50);
+          const recent = await getCachedRecentMatches(50);
           matches = [...upcoming, ...recent];
           break;
         }
@@ -87,5 +87,6 @@ export const GET = createApiHandler({
   },
 });
 
-export const revalidate = 1800; // 30 minutes cache
-export const dynamic = "force-dynamic"; // This route requires dynamic rendering
+// The route reads the query string, so it is always dynamic; the upstream
+// calls themselves are cached in @/lib/matches/cachedMatches.
+export const dynamic = "force-dynamic";

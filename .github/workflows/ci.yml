@@ -14,12 +14,10 @@ jobs:
     permissions:
       contents: read        # Read repository contents
       checks: write         # Write check results
-    env:
-      FOOTBALL_DATA_API_KEY: ${{ secrets.FOOTBALL_DATA_API_KEY }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22"
           cache: "npm"
@@ -32,6 +30,10 @@ jobs:
       - name: Run unit and integration tests
         run: npm test
       - name: Build project
+        # The key is given to the build alone. Installing dependencies,
+        # linting and the tests (which mock the API) never see it.
+        env:
+          FOOTBALL_DATA_API_KEY: ${{ secrets.FOOTBALL_DATA_API_KEY }}
         run: npm run build
 
   # Non-blocking checks that provide feedback but don't block merge
@@ -41,12 +43,10 @@ jobs:
     permissions:
       contents: read        # Read repository contents
     continue-on-error: true
-    env:
-      FOOTBALL_DATA_API_KEY: ${{ secrets.FOOTBALL_DATA_API_KEY }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22"
           cache: "npm"
@@ -55,7 +55,7 @@ jobs:
       - name: Generate test coverage
         run: npm run test:coverage
       - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@v7
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
           file: ./coverage/lcov.info
           fail_ci_if_error: false

@@ -104,9 +104,9 @@ export function createApiHandler<TInput = unknown, TOutput = unknown>(
       if (error instanceof ZodError) {
         return handleZodError(error);
       }
-      if (error instanceof Error) {
-        return createErrorResponse(error.message, 400);
-      }
+      // Anything else is a failure on our side (an upstream API, a bug).
+      // The detail is logged above; callers only get a generic message, so
+      // internal error text never reaches the browser.
       return createErrorResponse("Error interno del servidor", 500);
     }
   };
