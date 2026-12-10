@@ -15,7 +15,7 @@ export const LALIGA_COMPETITION_ID = "PD";
 // Helper function to determine current football season
 // Football seasons run from August to May/June
 // The API expects the START year of the season (e.g., 2025 for 2025-2026 season)
-function getCurrentFootballSeason(): number {
+export function getCurrentFootballSeason(): number {
   const now = new Date();
   const currentYear = getYear(now);
   const currentMonth = now.getMonth(); // 0-indexed: 0=Jan, 7=Aug

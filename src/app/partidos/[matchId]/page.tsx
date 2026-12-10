@@ -2,8 +2,7 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { FootballDataService } from "@/services/footballDataService";
-import axios from "axios";
+import { getCachedMatchById, parseMatchId } from "@/lib/matches/cachedMatches";
 import { Match } from "@/types/match";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import LoadingSpinner from "@/components/LoadingSpinner";
@@ -23,17 +22,16 @@ export async function generateMetadata({
   params,
 }: MatchDetailPageProps): Promise<Metadata> {
   const { matchId: matchIdString } = await params;
-  const matchId = parseInt(matchIdString);
+  const matchId = parseMatchId(matchIdString);
 
-  if (isNaN(matchId)) {
+  if (matchId === null) {
     return {
       title: "Partido no encontrado - Peña Bética Escocesa",
     };
   }
 
   try {
-    const service = new FootballDataService(axios.create());
-    const match = await service.getMatchById(matchId);
+    const match = await getCachedMatchById(matchId);
 
     if (!match) {
       return {
@@ -126,8 +124,7 @@ function getOpponent(match: Match): { name: string; crest: string } {
 
 // Main component for rendering match details
 async function MatchDetailContent({ matchId }: { matchId: number }) {
-  const service = new FootballDataService(axios.create());
-  const match = await service.getMatchById(matchId);
+  const match = await getCachedMatchById(matchId);
 
   if (!match) {
     notFound();
@@ -500,9 +497,9 @@ export default async function MatchDetailPage({
   params,
 }: MatchDetailPageProps) {
   const { matchId: matchIdString } = await params;
-  const matchId = parseInt(matchIdString);
+  const matchId = parseMatchId(matchIdString);
 
-  if (isNaN(matchId)) {
+  if (matchId === null) {
     notFound();
   }
 

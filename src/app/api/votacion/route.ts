@@ -1,4 +1,4 @@
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID, timingSafeEqual } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { log } from "@/lib/utils/logger";
@@ -10,6 +10,7 @@ import {
   getStoreConfig,
   hasBallot,
   isVotingClosed,
+  removeComment,
   saveBallot,
   StoreUnavailableError,
   storeKeys,
@@ -30,6 +31,10 @@ const COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 const DAY = 60 * 60 * 24;
 /** New voters (first ballot from a browser) allowed per connection per day. */
 const NEW_VOTERS_PER_DAY = 20;
+/** Comments allowed per connection per day, on top of the 5-minute burst limit. */
+const COMMENTS_PER_DAY = 20;
+/** Shortest owner token accepted; anything shorter leaves deletion disabled. */
+const MIN_ADMIN_TOKEN_LENGTH = 24;
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -64,6 +69,59 @@ function setVoterCookie(response: NextResponse, voterId: string) {
 
 function error(message: string, status: number) {
   return NextResponse.json({ success: false, error: message }, { status });
+}
+
+function originOf(value: string | undefined | null): string | null {
+  if (!value) return null;
+  try {
+    return new URL(value).origin;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Whether a write comes from this site's own pages.
+ *
+ *  - "same": a browser told us so (Sec-Fetch-Site, or an Origin that matches
+ *    the host it is talking to or the configured site URL).
+ *  - "cross": a browser told us another site sent it. Rejected: without this,
+ *    any page could cast votes and post comments from its visitors' addresses.
+ *  - "unknown": neither header is present. Every current browser sends at
+ *    least Origin on a cross-site POST, so this is a non-browser client
+ *    (curl, a script, a test). There is no victim's browser to ride on, so
+ *    it is allowed, but it is never handed a voter cookie.
+ */
+function requestSource(request: NextRequest): "same" | "cross" | "unknown" {
+  const fetchSite = request.headers.get("sec-fetch-site");
+  if (fetchSite) {
+    return fetchSite === "same-origin" || fetchSite === "none"
+      ? "same"
+      : "cross";
+  }
+  const origin = request.headers.get("origin");
+  if (!origin) return "unknown";
+  const sent = originOf(origin);
+  if (!sent) return "cross";
+  const host =
+    request.headers.get("x-forwarded-host") ?? request.headers.get("host");
+  const allowed = [
+    host ? new URL(sent).host === host : false,
+    sent === originOf(process.env.NEXT_PUBLIC_SITE_URL),
+  ];
+  return allowed.some(Boolean) ? "same" : "cross";
+}
+
+function isJsonRequest(request: NextRequest): boolean {
+  const type = request.headers.get("content-type") ?? "";
+  return type.split(";")[0].trim().toLowerCase() === "application/json";
+}
+
+/** Constant-time comparison that does not leak the expected length. */
+function tokensMatch(given: string, expected: string): boolean {
+  const a = createHash("sha256").update(given).digest();
+  const b = createHash("sha256").update(expected).digest();
+  return timingSafeEqual(a, b);
 }
 
 export async function GET(request: NextRequest) {
@@ -101,6 +159,16 @@ export async function POST(request: NextRequest) {
   }
   if (isVotingClosed()) {
     return error("La votación está cerrada", 403);
+  }
+  // Only JSON sent by this site's own pages. A form or a "no-cors" fetch on
+  // another site cannot set this content type, and a browser labels where
+  // the request came from.
+  if (!isJsonRequest(request)) {
+    return error("Datos de voto no válidos", 415);
+  }
+  const source = requestSource(request);
+  if (source === "cross") {
+    return error("Petición no permitida", 403);
   }
 
   let body: z.infer<typeof postSchema>;
@@ -149,6 +217,22 @@ export async function POST(request: NextRequest) {
             429,
           );
         }
+        // The burst limit alone lets one connection post all day long and
+        // bury everyone else's comments, so there is a daily cap too. Like
+        // the new-voter cap, each round has its own allowance.
+        if (
+          !(await withinRateLimit(
+            `comment-day-r${storeKeys().round}`,
+            address,
+            COMMENTS_PER_DAY,
+            DAY,
+          ))
+        ) {
+          return error(
+            "Ya se han enviado muchos comentarios desde esta conexión hoy. Vuelve mañana.",
+            429,
+          );
+        }
         await addComment({ id: randomUUID(), at: Date.now(), ...comment });
       }
     }
@@ -172,6 +256,44 @@ export async function POST(request: NextRequest) {
     closed: false,
     ...(refreshed && { results: refreshed.results, mine: refreshed.mine }),
   });
-  if (!existingId) setVoterCookie(response, voterId);
+  // Only a request known to come from this site's own pages gets a cookie.
+  // Anything else could be used to swap a visitor's voter id for a new one,
+  // which would lock them out of changing their real vote.
+  if (!existingId && source === "same") setVoterCookie(response, voterId);
   return response;
+}
+
+/**
+ * Owner-only removal of one comment, for abuse on the public wall. There is
+ * no screen for it: send `DELETE /api/votacion?id=<comment id>` with the
+ * header `x-votacion-admin: <VOTACION_ADMIN_TOKEN>`. Without that variable
+ * set (to at least 24 characters) the route does not exist.
+ */
+export async function DELETE(request: NextRequest) {
+  const expected = process.env.VOTACION_ADMIN_TOKEN ?? "";
+  if (expected.length < MIN_ADMIN_TOKEN_LENGTH || !getStoreConfig()) {
+    return error("No encontrado", 404);
+  }
+  try {
+    if (
+      !(await withinRateLimit("admin", clientAddress(request), 10, 60 * 60))
+    ) {
+      return error("Demasiados intentos. Espera un rato.", 429);
+    }
+    const given = request.headers.get("x-votacion-admin") ?? "";
+    if (!tokensMatch(given, expected)) {
+      return error("No autorizado", 401);
+    }
+    const id = request.nextUrl.searchParams.get("id") ?? "";
+    if (!UUID_RE.test(id)) {
+      return error("Identificador de comentario no válido", 400);
+    }
+    const removed = await removeComment(id);
+    if (!removed) return error("Comentario no encontrado", 404);
+    log.info("votacion comment removed by owner", undefined, { id });
+    return NextResponse.json({ success: true });
+  } catch (e) {
+    if (!(e instanceof StoreUnavailableError)) log.error("votacion DELETE", e);
+    return error("No se ha podido borrar. Inténtalo de nuevo.", 503);
+  }
 }

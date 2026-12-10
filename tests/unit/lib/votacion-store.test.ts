@@ -2,6 +2,9 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import {
   addComment,
+  COMMENTS_SHOWN,
+  MAX_COMMENTS,
+  removeComment,
   ballotSchema,
   commentInputSchema,
   emptyResults,
@@ -244,14 +247,48 @@ describe("store calls", () => {
     ]);
   });
 
-  it("adds a comment and caps the list", async () => {
+  it("adds a comment under a storage ceiling far above what is shown", async () => {
     fetchMock.mockReturnValue(reply([{ result: 1 }, { result: "OK" }]));
     const c = { id: "x", target: "general", name: "", text: "hola", at: 1 };
     await addComment(c);
     expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual([
       ["LPUSH", "votacion:comments", JSON.stringify(c)],
-      ["LTRIM", "votacion:comments", 0, 299],
+      ["LTRIM", "votacion:comments", 0, 4999],
     ]);
+    // New comments must not be able to push genuine ones out of storage:
+    // the ceiling has to stay well clear of the page size.
+    expect(MAX_COMMENTS).toBeGreaterThanOrEqual(COMMENTS_SHOWN * 20);
+  });
+
+  it("removes one comment by id", async () => {
+    const keep = JSON.stringify({
+      id: "a",
+      target: "general",
+      text: "sí",
+      at: 1,
+    });
+    const drop = JSON.stringify({
+      id: "b",
+      target: "general",
+      text: "no",
+      at: 2,
+    });
+    fetchMock
+      .mockReturnValueOnce(reply([{ result: [keep, "not json", drop] }]))
+      .mockReturnValueOnce(reply([{ result: 1 }]));
+    expect(await removeComment("b")).toBe(true);
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual([
+      ["LRANGE", "votacion:comments", 0, -1],
+    ]);
+    expect(JSON.parse(fetchMock.mock.calls[1][1].body)).toEqual([
+      ["LREM", "votacion:comments", 1, drop],
+    ]);
+  });
+
+  it("reports an unknown comment id without deleting anything", async () => {
+    fetchMock.mockReturnValueOnce(reply([{ result: [] }]));
+    expect(await removeComment("missing")).toBe(false);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
   it("uses the current round's keys", async () => {

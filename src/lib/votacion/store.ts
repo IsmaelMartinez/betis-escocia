@@ -15,7 +15,8 @@ import {
  *
  * Keys (round 1; later rounds use votacion:r<n>:..., see storeKeys):
  *   votacion:ballots   hash  voterId -> Ballot JSON (one per browser)
- *   votacion:comments  list  newest first, capped at MAX_COMMENTS
+ *   votacion:comments  list  newest first; only the newest COMMENTS_SHOWN are
+ *                            read, and MAX_COMMENTS is a storage ceiling
  *   votacion:rl:<kind>:<ip hash>  counters for rate limiting
  */
 
@@ -39,7 +40,14 @@ export function storeKeys(env: NodeJS.ProcessEnv = process.env): {
   };
 }
 
-export const MAX_COMMENTS = 300;
+/**
+ * Storage ceiling for one round's comments, not a display limit. It used to
+ * be 300, which let a single connection posting at the rate limit push every
+ * genuine comment out of Redis for good within hours. It is now far above
+ * what the per-connection daily cap allows anyone to reach, and exists only
+ * so the database cannot grow without bound (worst case about 5 MB).
+ */
+export const MAX_COMMENTS = 5000;
 export const COMMENTS_SHOWN = 150;
 
 export const ballotSchema = z.object({
@@ -249,6 +257,25 @@ export async function addComment(comment: StoredComment) {
     ["LPUSH", storeKeys().comments, JSON.stringify(comment)],
     ["LTRIM", storeKeys().comments, 0, MAX_COMMENTS - 1],
   ]);
+}
+
+/**
+ * Removes one comment from the current round by id. Returns whether a
+ * comment was removed. LREM needs the stored value itself, so the list is
+ * read first; it is small and this runs only on the owner's request.
+ */
+export async function removeComment(id: string): Promise<boolean> {
+  const config = requireConfig();
+  const key = storeKeys().comments;
+  const [raw] = await pipeline(config, [["LRANGE", key, 0, -1]]);
+  const list = Array.isArray(raw) ? raw : [];
+  const stored = list.find((entry) => {
+    const parsed = parseJson(entry) as Partial<StoredComment> | null;
+    return parsed?.id === id;
+  });
+  if (typeof stored !== "string") return false;
+  const [count] = await pipeline(config, [["LREM", key, 1, stored]]);
+  return typeof count === "number" && count > 0;
 }
 
 /**

@@ -13,12 +13,19 @@ jobs:
     steps:
       - name: Fetch Dependabot metadata
         id: metadata
-        uses: dependabot/fetch-metadata@v3
+        uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Enable auto-merge on non-major updates
-        if: steps.metadata.outputs.update-type != 'version-update:semver-major'
+      # Only development dependencies, and only patch or minor bumps, merge
+      # on their own. Anything that ships to the site (runtime dependencies)
+      # or runs with repository permissions (GitHub Actions) waits for a
+      # person. The update type is matched against an allow-list so that an
+      # update Dependabot could not classify is not merged by default.
+      - name: Enable auto-merge on dev-dependency patch and minor updates
+        if: >-
+          steps.metadata.outputs.dependency-type == 'direct:development' &&
+          contains(fromJSON('["version-update:semver-patch","version-update:semver-minor"]'), steps.metadata.outputs.update-type)
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

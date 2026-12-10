@@ -110,15 +110,21 @@ describe("Standings API", () => {
       expect(typeof data.data.lastUpdated).toBe("string");
     });
 
-    it("returns 400 when the upstream API returns no standings", async () => {
+    it("returns a generic 500 when the upstream API returns no standings", async () => {
       getLaLigaStandingsMock.mockResolvedValue(null as never);
 
       const { GET } = await import("@/app/api/standings/route");
       const request = new NextRequest("http://localhost:3000/api/standings");
 
       const response = await GET(request);
+      const data = await response.json();
 
-      expect(response.status).toBe(400);
+      expect(response.status).toBe(500);
+      // The internal reason is logged, not sent to the browser.
+      expect(data).toEqual({
+        success: false,
+        error: "Error interno del servidor",
+      });
     });
 
     it("completes within a reasonable time", async () => {

@@ -5,6 +5,11 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
+    # Wait a week after a release before proposing it, so a compromised
+    # version has time to be noticed and pulled. Security updates are not
+    # delayed by this.
+    cooldown:
+      default-days: 7
     # Hold TypeScript majors: typescript-eslint's peer range is
     # typescript >=4.8.4 <6.1.0, so 7.x cannot install (#470 sat 63 days
     # red). Remove this ignore once that peer range admits 7.x; upstream
@@ -20,8 +25,20 @@ updates:
         patterns:
           - "vitest"
           - "@vitest/*"
-      all-minor-and-patch:
+      # Development and runtime dependencies are grouped apart: the dev
+      # group can merge on its own (see dependabot-auto-merge.yml), the
+      # runtime group always waits for review.
+      dev-minor-and-patch:
         applies-to: version-updates
+        dependency-type: "development"
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+      runtime-minor-and-patch:
+        applies-to: version-updates
+        dependency-type: "production"
         patterns:
           - "*"
         exclude-patterns:
@@ -37,6 +54,8 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
     groups:
       all-minor-and-patch:
         applies-to: version-updates

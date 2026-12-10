@@ -16,6 +16,13 @@ vi.mock("@/services/footballDataService", () => ({
   FootballDataService: MockFootballDataService,
 }));
 
+// The route reads matches through unstable_cache, which only works inside a
+// running Next.js server. Pass the function through so each request reaches
+// the mocked service.
+vi.mock("next/cache", () => ({
+  unstable_cache: (fn: (...args: unknown[]) => unknown) => fn,
+}));
+
 vi.mock("axios", () => ({
   default: {
     create: vi.fn(() => ({})),
@@ -144,7 +151,8 @@ describe("Matches API - Comprehensive Tests", () => {
       expect(data.matches).toHaveLength(2);
       expect(data.count).toBe(2);
       expect(data.source).toBe("live-api");
-      expect(mockGetUpcomingBetisMatchesForCards).toHaveBeenCalledWith(10);
+      // One shared list of 50 is cached and cut down per request.
+      expect(mockGetUpcomingBetisMatchesForCards).toHaveBeenCalledWith(50);
       expect(mockGetRecentBetisResultsForCards).not.toHaveBeenCalled();
     });
 
@@ -161,7 +169,7 @@ describe("Matches API - Comprehensive Tests", () => {
       expect(data.matches).toHaveLength(2);
       expect(data.count).toBe(2);
       expect(data.source).toBe("live-api");
-      expect(mockGetRecentBetisResultsForCards).toHaveBeenCalledWith(10);
+      expect(mockGetRecentBetisResultsForCards).toHaveBeenCalledWith(50);
       expect(mockGetUpcomingBetisMatchesForCards).not.toHaveBeenCalled();
     });
 
@@ -456,8 +464,9 @@ describe("Matches API - Comprehensive Tests", () => {
       const data = await response.json();
 
       expect(response.status).toBe(200);
-      expect(data.matches).toHaveLength(50);
-      expect(data.count).toBe(50);
+      // type=upcoming returns at most ten, however many the cache holds.
+      expect(data.matches).toHaveLength(10);
+      expect(data.count).toBe(10);
       expect(endTime - startTime).toBeLessThan(1000); // Should complete within 1 second
     });
 
