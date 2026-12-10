@@ -30,7 +30,13 @@ class EmptyUpstreamError extends Error {}
 const fetchUpcoming = unstable_cache(
   async (): Promise<Match[]> => {
     const service = new FootballDataService(axios.create());
-    return (await service.getUpcomingBetisMatchesForCards(50)) || [];
+    const matches = (await service.getUpcomingBetisMatchesForCards(50)) || [];
+    // The service turns an upstream failure into an empty list. Throwing
+    // keeps that out of the cache, so a brief outage is not shown as "no
+    // upcoming matches" for the whole window. A genuinely empty fixture
+    // list (off-season) just asks upstream again on the next request.
+    if (matches.length === 0) throw new EmptyUpstreamError();
+    return matches;
   },
   ["betis-upcoming-matches"],
   { revalidate: MATCHES_CACHE_SECONDS, tags: ["betis-matches"] },
@@ -67,7 +73,12 @@ const fetchKnownMatches = unstable_cache(
 export async function getCachedUpcomingMatches(
   limit: number,
 ): Promise<Match[]> {
-  return (await fetchUpcoming()).slice(0, limit);
+  try {
+    return (await fetchUpcoming()).slice(0, limit);
+  } catch (error) {
+    if (error instanceof EmptyUpstreamError) return [];
+    throw error;
+  }
 }
 
 export async function getCachedRecentMatches(limit: number): Promise<Match[]> {
