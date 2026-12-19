@@ -1,6 +1,9 @@
 import { defineConfig, devices } from "@playwright/test";
 
-require("dotenv").config({ path: ".env.local" });
+// .env.local is optional: CI and fresh clones run without it.
+try {
+  process.loadEnvFile(".env.local");
+} catch {}
 
 const OPTIONAL_ENV_VARS = ["FOOTBALL_DATA_API_KEY"] as const;
 
