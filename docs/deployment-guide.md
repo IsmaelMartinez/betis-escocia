@@ -8,7 +8,7 @@ The site deploys to Vercel through its GitHub integration. Merging to `main` tri
 2. Set the environment variables (see below).
 3. `main` is protected by a repository ruleset: changes go through a PR, and the `Tests (Required)` check must pass before merge.
 
-`vercel.json` pins the region to `lhr1` (London) and limits API functions to 10 seconds.
+`vercel.json` installs with `npm ci`, pins the region to `lhr1` (London) and limits API functions to 10 seconds.
 
 ## Environment variables
 
