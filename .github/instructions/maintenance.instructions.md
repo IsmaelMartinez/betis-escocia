@@ -38,17 +38,13 @@ This document outlines the guidelines and patterns for code maintenance, refacto
 #### Performance Optimization
 
 - **Image Optimization**: Ensure Next.js `Image` component is used effectively with proper `priority` and `sizes` for LCP.
-- **Data Fetching**: Tune the cache windows if the freshness/cost trade-off changes — `/api/matches` uses route-segment `revalidate = 1800` (30 min); `/api/standings` wraps the fetch in `unstable_cache` (24 h, tag `"la-liga-standings"`).
+- **Data Fetching**: Tune the cache windows if the freshness/cost trade-off changes. Match lists are cached for 30 min in `src/lib/matches/cachedMatches.ts`; standings are cached for 24 h in `/api/standings` (tag `"la-liga-standings"`). Both use `unstable_cache`.
 - **Bundle Size**: Analyze and reduce JavaScript bundle size via `@next/bundle-analyzer`.
 
 #### Scalability
 
-- **football-data.org rate limit**: `axios-rate-limit` caps at 10 req/min via `API_RATE_LIMIT_PER_MINUTE`. The `unstable_cache` layer keeps real outbound traffic far below this.
+- **football-data.org rate limit**: `axios-rate-limit` caps each instance at 10 requests per minute (a constant in `src/services/footballDataService.ts`). The `unstable_cache` layer keeps real outbound traffic far below this.
 
 #### Robust Error Handling & Logging
 
 - Review error boundaries (`src/app/error.tsx`, `src/app/global-error.tsx`, `src/components/ErrorBoundary.tsx`) and ensure errors are surfaced clearly to users; the site has no external error monitoring, so Vercel deployment logs are the only post-deploy signal.
-
-#### Centralized State Management
-
-- For more complex UIs, consider a state management library (e.g., Zustand, Jotai, React Context API) if not already implicitly handled by Next.js/React Query patterns.

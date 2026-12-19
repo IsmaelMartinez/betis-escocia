@@ -7,7 +7,7 @@ The site uses Vitest for unit and integration tests, and Playwright for end-to-e
 ```bash
 npm test                 # Full Vitest run
 npm run test:watch       # Watch mode
-npm run test:coverage    # v8 coverage with 80% thresholds
+npm run test:coverage    # Vitest run with v8 coverage
 npm run test:e2e         # Playwright (headless)
 npm run test:e2e:headed  # Playwright with browser UI
 ```
@@ -16,19 +16,20 @@ npm run test:e2e:headed  # Playwright with browser UI
 
 ```
 tests/
-├── unit/                # Vitest unit tests for components and pure functions
-├── integration/         # Vitest integration tests for API routes
-├── helpers/             # Test utilities
-└── setup.ts             # jsdom + jest-dom matchers + fetch polyfill
+├── unit/                # Components, pages, hooks, data and library functions
+├── integration/         # API routes and the football-data.org client
+└── setup.ts             # jest-dom matchers and polyfills for jsdom
 
 e2e/                     # Playwright specs (public routes only)
 ```
+
+`tests/canary/` is excluded in `vitest.config.ts` and does not run.
 
 ## Patterns
 
 ### Component tests
 
-Use `@testing-library/react` plus the `jest-dom` matchers wired up in `tests/setup.ts`. Mock heavy children with `vi.mock(...)`:
+Use `@testing-library/react` with the `jest-dom` matchers loaded in `tests/setup.ts`. Mock heavy children with `vi.mock(...)`:
 
 ```typescript
 vi.mock("@/components/match/MatchCard", () => ({
@@ -40,7 +41,7 @@ vi.mock("@/components/match/MatchCard", () => ({
 
 ### Mocking `fetch` for client components
 
-`AllMatches` and `UpcomingMatchesWidget` fetch directly from `/api/matches`. Stub `fetch` per test:
+`AllMatches` and `UpcomingMatchesWidget` fetch from `/api/matches`. Stub `fetch` per test:
 
 ```typescript
 beforeEach(() => {
@@ -58,7 +59,7 @@ afterEach(() => {
 
 ### API route tests
 
-Test the route handler directly through the `createApiHandler` wrapper. The wrapper validates query params via Zod and shapes responses; assert against the parsed JSON.
+Call the route handler directly. `createApiHandler` validates query parameters with Zod and shapes the response, so assert against the parsed JSON.
 
 ```typescript
 import { NextRequest } from "next/server";
@@ -74,14 +75,16 @@ expect(response.status).toBe(200);
 expect(data.matches).toBeInstanceOf(Array);
 ```
 
-`FootballDataService` should be mocked so tests don't hit the live API; see `tests/integration/api/matches-comprehensive.test.ts` for a working example.
+Mock `FootballDataService` and `next/cache` so tests do not hit the live API or the Next.js cache. See `tests/integration/api/matches-comprehensive.test.ts` for a working example. `tests/integration/api/votacion.test.ts` and `tests/unit/lib/votacion-store.test.ts` show how the voting route and its Redis store are tested without a real Redis.
 
 ## E2E
 
-All Playwright specs target public routes (`/`, `/partidos`, `/clasificacion`, etc.). There is no auth setup; `playwright.config.ts` only requires `FOOTBALL_DATA_API_KEY` in CI for the matches/standings pages to render real data. Tests can run against the bundled `npm run dev` server (configured automatically) or any environment via `PLAYWRIGHT_BASE_URL`.
+All Playwright specs target public routes (`/`, `/partidos`, `/clasificacion` and so on), in Chromium only. There is no auth setup. `playwright.config.ts` starts `npm run dev` for you and loads `.env.local`, so the matches and standings pages need `FOOTBALL_DATA_API_KEY` there to show real data. Set `PLAYWRIGHT_BASE_URL` to run against another environment.
 
-Use the `fixtures.ts` helpers in `e2e/` for shared selectors and navigation utilities.
+Import `test` and `expect` from `e2e/fixtures.ts` rather than from `@playwright/test`.
+
+CI does not run the E2E suite. Run it locally before changing navigation or page structure.
 
 ## Coverage
 
-`vitest.config.ts` enforces 80% thresholds for lines, functions, branches, and statements. CI fails if coverage drops below those numbers.
+`npm run test:coverage` writes text, HTML, JSON and lcov reports to `coverage/`. Thresholds are set in `vitest.config.ts`. In CI, coverage runs in the non-blocking `Quality Checks` job, which uploads the result to Codecov. It does not gate merges.

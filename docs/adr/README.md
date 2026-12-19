@@ -12,13 +12,15 @@ Concise documentation of key architectural decisions.
 | [012](./012-libraries.md)        | Core Libraries                | ✅ Accepted                        |
 | [013](./013-security.md)         | Security Architecture         | ✅ Accepted                        |
 
-ADRs 001 (Clerk), 003 (Supabase), 005 (Classification Cache), 006 (Clerk-Supabase JWT), 007 (Trivia System), 009 (Storybook), 010 (Sentry Error Monitoring), 011 (Admin Notifications), and 014 (Database Migrations) were removed during the 2026-05 static-site simplification. The site no longer has a database, authentication, user-submitted content, or error monitoring. Match and standings data come directly from football-data.org; `/api/standings` caches with `unstable_cache` (24 h) and `/api/matches` uses route-segment `revalidate` (30 min).
+ADRs 001 (Clerk), 003 (Supabase), 005 (Classification Cache), 006 (Clerk-Supabase JWT), 007 (Trivia System), 009 (Storybook), 010 (Sentry Error Monitoring), 011 (Admin Notifications), and 014 (Database Migrations) were removed during the 2026-05 static-site simplification. The site no longer has a database, authentication, or error monitoring. Match and standings data come directly from football-data.org and are cached with `unstable_cache`.
+
+The anonymous redesign vote at `/votacion` (December 2026) stores ballots and comments in Upstash Redis. It has no ADR; `AGENTS.md` and `docs/security/SECURITY.md` describe it.
 
 ## Creating New ADRs
 
 1. Use the next sequential number (015, 016, etc.)
 2. Follow naming: `NNN-kebab-case-title.md`
-3. Keep it concise — focus on **decision** and **why**
+3. Keep it concise: focus on the **decision** and **why**
 4. Update this index
 
 ## Template
