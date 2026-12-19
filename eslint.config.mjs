@@ -53,7 +53,7 @@ const eslintConfig = [
       "build/**",
       "next-env.d.ts",
       "coverage/**",
-      "html/**",
+      ".vitest/**",
     ],
   },
   ...nextConfig,

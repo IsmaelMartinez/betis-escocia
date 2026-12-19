@@ -401,7 +401,7 @@ describe("VotacionClient", () => {
       name: "Votar Día de partido",
     });
 
-    fetchMock.mockReturnValueOnce(Promise.reject(new Error("offline")));
+    fetchMock.mockRejectedValueOnce(new Error("offline"));
     fireEvent.click(partido);
     expect(partido).toHaveAttribute("aria-pressed", "true");
 
