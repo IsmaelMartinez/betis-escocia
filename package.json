@@ -6,17 +6,7 @@
     "node": "^22.13.0 || >=24"
   },
   "overrides": {
-    "@babel/plugin-transform-modules-systemjs": "^7.29.4",
-    "eslint": "$eslint",
-    "glob": "^10.4.5",
-    "lighthouse": {
-      "@sentry/node": "^10.54.0"
-    },
-    "next": {
-      "sharp": "^0.35.0"
-    },
-    "postcss": "^8.5.10",
-    "rimraf": "^5.0.10"
+    "eslint": "$eslint"
   },
   "scripts": {
     "dev": "next dev --turbopack",
@@ -30,50 +20,39 @@
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
     "test:e2e:headed": "playwright test --headed",
-    "lighthouse:accessibility": "npx lighthouse http://localhost:3000 --output=json --output-path=./lighthouse-report.json --headless",
     "prepare": "lefthook install"
   },
   "dependencies": {
-    "@hookform/resolvers": "^7.0.12",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.1.1",
     "axios": "^1.22.0",
     "axios-rate-limit": "^1.9.0",
-    "clsx": "^2.1.1",
     "date-fns": "^4.4.0",
-    "dotenv": "^18.0.10",
     "lucide-react": "^1.91.0",
     "next": "^16.5.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-hook-form": "^7.92.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3",
     "@next/bundle-analyzer": "^16.5.2",
     "@playwright/test": "^1.66.0",
     "@tailwindcss/postcss": "^4",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.15",
-    "@types/jsdom": "^30.0.0",
     "@types/node": "^26.6.12",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@vitejs/plugin-react": "^6.3.1",
     "@vitest/coverage-v8": "^5.1.2",
-    "@vitest/ui": "^5.0.0",
     "eslint": "^10.17.0",
     "eslint-config-next": "^16.5.2",
     "jsdom": "^31.2.0",
     "lefthook": "^2.3.2",
-    "lighthouse": "^13.7.0",
-    "playwright": "^1.66.0",
+    "prettier": "^3.10.2",
     "tailwindcss": "^4",
-    "tsx": "^4.23.15",
     "typescript": "^6.0.3",
-    "undici": "^8.14.1",
     "vitest": "^5.0.0"
   },
   "optionalDependencies": {
