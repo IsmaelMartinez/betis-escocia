@@ -16,7 +16,7 @@ npm run dev                       # http://localhost:3000
 FOOTBALL_DATA_API_KEY=your-key   # free at https://www.football-data.org/
 ```
 
-Optional: `NEXT_PUBLIC_SITE_URL`, `GOOGLE_SITE_VERIFICATION`. See `docs/developer-guide.md` for the full list.
+Everything else is optional. See `docs/developer-guide.md` for the full list.
 
 ## Commands
 
@@ -33,10 +33,10 @@ npm run type-check    # TypeScript
 
 - **Next.js 16** + React 19 + TypeScript
 - **Tailwind CSS 4** with custom Betis branding
-- **football-data.org** for match and standings data — `/api/standings` is wrapped with `unstable_cache` (24 h); `/api/matches` uses route-segment `revalidate` (30 min)
+- **football-data.org** for match and standings data, cached with `unstable_cache` (standings 24 h, matches 30 min)
 - **Vitest** + **Playwright**
 
-No database. No authentication. The site is a static public page; match data flows directly from football-data.org.
+No authentication and no admin surface. The site is a static public page; match data comes directly from football-data.org. The only stored data is the anonymous redesign vote at `/votacion`, kept in Upstash Redis.
 
 ## Features
 
@@ -47,13 +47,16 @@ No database. No authentication. The site is a static public page; match data flo
 - Historic Betis players (`/jugadores-historicos`)
 - Joaquín easter egg (`/joaquin`)
 - Daily Betis "efemérides" on the homepage
+- Anonymous vote on the redesign (`/votacion`, unlisted)
 
 ## Documentation
 
-- [Developer Guide](docs/developer-guide.md) — full setup and patterns
-- [Testing Guide](docs/testing-guide.md) — test strategies
-- [Deployment Guide](docs/deployment-guide.md) — Vercel deploy specifics
-- [ADRs](docs/adr/) — architecture decisions
+- [Developer Guide](docs/developer-guide.md): setup and code patterns
+- [Testing Guide](docs/testing-guide.md): how the test suites are organised
+- [Deployment Guide](docs/deployment-guide.md): Vercel, CI and caching
+- [Design System](docs/design-system.md): colours, typography, components
+- [ADRs](docs/adr/README.md): architecture decisions
+- [AGENTS.md](AGENTS.md): orientation for AI coding agents
 
 ## Social
 

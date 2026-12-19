@@ -1,12 +1,16 @@
 # Roadmap
 
-**Last updated:** 2026-05-18
+**Last updated:** 2026-12-19
 
-This document tracks planned and possible future work for the Peña Bética Escocesa site after the 2026-05 static-site simplification. The site is now a public static site with two football-data.org-backed API routes; the database, authentication, admin panel, trivia, RSVP/contact surface, feature-flag abstraction, Storybook, MSW, and Sentry observability have all been removed.
+This document tracks planned and possible future work for the Peña Bética Escocesa site. Since the 2026-05 simplification the site is a public static site with two football-data.org-backed API routes. The database, authentication, admin panel, trivia, RSVP/contact surface, feature-flag abstraction, Storybook, MSW and Sentry have all been removed. The only stored data is the redesign vote described below.
 
-## Recently completed
+## In progress: redesign vote
 
-The static-site simplification ran over twelve PRs in May 2026:
+The peña is voting on five design directions at `/votacion` (unlisted). Ballots and comments are anonymous and stored in Upstash Redis; results are at `/votacion/resultados`. Screenshots are in [`docs/redesign/`](redesign/README.md). When voting closes, the winning style is built into the real pages and the previews under `src/components/votacion/previews/` can be deleted.
+
+## Completed: static-site simplification
+
+The simplification ran over twelve PRs in May 2026:
 
 - **#427** — switched `/partidos` to the live football-data.org API, removed the admin panel and background sync.
 - **#428** — removed the Supabase dependency, SQL folder, and remaining DB helpers.
@@ -20,11 +24,11 @@ The static-site simplification ran over twelve PRs in May 2026:
 - **#437 / #438** — removed Storybook entirely; cleanup sweep removed dead schemas, MSW, stale `.vscode/` directory and Supabase env vars in `vitest.config.ts`, refreshed PWA shortcuts.
 - **#439** — removed Sentry error monitoring (never fully wired in Vercel) and the `@sentry/nextjs` dependency.
 
-End-state: a public static site with one external data source (football-data.org), no DB / auth / admin / trivia / RSVP/contact / feature flags / Storybook / MSW / Sentry.
+End state in May 2026: a public static site with one external data source (football-data.org), no DB / auth / admin / trivia / RSVP/contact / feature flags / Storybook / MSW / Sentry.
 
 ## Near-term: maintenance
 
-Dependabot is configured for weekly grouped minor/patch updates with `next`, `react`, `react-dom` excluded for isolated review. Major framework versions (Next.js, React, TypeScript) and the icon library (`lucide-react`) are all on current latest; revisit when the next major drops.
+Dependabot runs weekly with a seven-day cooldown. Minor and patch updates are grouped, with development and runtime dependencies in separate groups and `next`, `react`, `react-dom` excluded for isolated review. Development-dependency minor and patch updates merge automatically once CI passes. TypeScript major updates are held in `.github/dependabot.yml` until `typescript-eslint` supports TypeScript 7.
 
 ## Future: enhancement ideas
 
@@ -35,11 +39,11 @@ Dependabot is configured for weekly grouped minor/patch updates with `next`, `re
 
 ### Developer experience
 
-- **CI/CD Enhancement**: Add Lighthouse / accessibility audits to the pipeline.
+- **CI/CD Enhancement**: Add Lighthouse / accessibility audits to the pipeline, and run the Playwright suite in CI.
 
 ### Infrastructure
 
-- **E2E Test Coverage**: Expand Playwright tests for the public routes (currently smoke-only).
+- **E2E Test Coverage**: Expand Playwright tests for the public routes (currently smoke-only, and not run in CI).
 
 ## What's working well (preserve)
 
