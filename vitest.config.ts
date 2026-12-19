@@ -22,26 +22,11 @@ export default defineConfig({
     environmentOptions: {
       url: "http://localhost/",
     },
-    env: {
-      NEXT_PUBLIC_DEBUG_MODE: "false",
-      TELEGRAM_FEED_DELAY_MS: "0",
-    },
-    // Include all unit and integration tests, exclude E2E tests
+    // Unit and integration tests only; Playwright runs e2e/.
     include: [
       "tests/unit/**/*.test.{ts,tsx}",
       "tests/integration/**/*.test.{ts,tsx}",
       "tests/helpers/**/*.test.{ts,tsx}",
-    ],
-    // Explicitly exclude E2E tests and other non-Vitest files
-    exclude: [
-      "**/node_modules/**",
-      "**/dist/**",
-      "**/cypress/**",
-      "e2e/**",
-      "**/*.e2e-spec.ts",
-      "playwright/**",
-      "playwright.config.ts",
-      "tests/canary/**", // Exclude canary tests as they're placeholders
     ],
     setupFiles: ["tests/setup.ts"],
     // Coverage configuration
@@ -49,76 +34,22 @@ export default defineConfig({
       provider: "v8",
       reporter: ["text", "json", "html", "lcov"],
       reportsDirectory: "./coverage",
-      exclude: [
-        // Build and dependency directories
-        "coverage/**",
-        "dist/**",
-        "node_modules/**",
-        ".next/**",
-
-        // Configuration files
-        "**/{karma,rollup,webpack,vite,vitest,jest,ava,babel,nyc,cypress,tsup,build}.config.*",
-        "**/.{eslint,mocha,prettier}rc.{js,cjs,yml}",
-        "tailwind.config.js",
-        "postcss.config.mjs",
-        "next.config.js",
-
-        // Test files and directories
-        "playwright/**",
-        "e2e/**",
-        "tests/**", // Exclude all test files from coverage
-        "__mocks__/**",
-
-        // Development and documentation
-        "scripts/**",
-        "docs/**",
-        "public/**",
-
-        // TypeScript declaration files
-        "**/*.d.ts",
-
-        // Specific project exclusions
-        "src/middleware.ts", // Already well-tested, complex to mock
-      ],
+      // Every source file counts, including ones no test imports.
       include: ["src/**/*.{js,jsx,ts,tsx}"],
-      // @ts-expect-error - all is valid in vitest but types may be outdated
-      all: true, // Include all source files in coverage, not just tested ones
-      // Coverage thresholds - baseline with all: true enabled
-      // Note: With Vitest 4.x, thresholds are now properly enforced
-      // Target to increase these over time as coverage improves
+      exclude: ["**/*.d.ts"],
+      // Set a little under what the suite reaches today (about 86% lines,
+      // 79% branches), so a real drop fails the run. Raise them as coverage
+      // grows; do not lower them to get a change through.
       thresholds: {
-        global: {
-          lines: 60,
-          functions: 60,
-          branches: 60,
-          statements: 60,
-        },
+        lines: 80,
+        statements: 80,
+        functions: 80,
+        branches: 75,
       },
-      // Additional coverage options
-      clean: true,
-      cleanOnRerun: true, // Clear coverage data between reruns in watch mode
     },
     // Test execution settings
     testTimeout: 10000, // 10 seconds timeout for tests
     hookTimeout: 10000, // 10 seconds timeout for hooks
-    // Ignore unhandled errors from Vitest 4.x/Vite 7.x coverage module loading
-    // The 'deno' undefined error doesn't affect test results
-    // See: https://github.com/vitest-dev/vitest/issues/9092
-    dangerouslyIgnoreUnhandledErrors: true,
-    // Parallel execution configuration
-    pool: "forks",
-    poolOptions: {
-      forks: {
-        singleFork: false,
-        isolate: true,
-        minForks: 1,
-        maxForks: 10,
-      },
-    },
-    // Reporter configuration
-    reporters: [
-      ["default", { summary: false }], // Use default reporter (supersedes old 'basic')
-      "html",
-    ],
+    reporters: [["default", { summary: false }]],
   },
 });
