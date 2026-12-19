@@ -108,13 +108,13 @@ Our design system v2.0 implements a hybrid approach called "El Tercio Nuevo" tha
 
 ### Font Families (v2.0)
 
-| Family  | CSS Variable     | Fonts                         | Usage                       |
-| ------- | ---------------- | ----------------------------- | --------------------------- |
-| Display | `--font-display` | Big Shoulders Display, Oswald | Heroes, impact headlines    |
-| Heading | `--font-heading` | Source Sans 3                 | Section headers, navigation |
-| Body    | `--font-body`    | Source Sans 3                 | Body text, paragraphs       |
-| Mono    | `--font-mono`    | JetBrains Mono, Geist Mono    | Scores, data, code          |
-| Accent  | `--font-accent`  | Cinzel                        | Taglines, special headers   |
+| Family  | CSS Variable     | Fonts            | Usage                       |
+| ------- | ---------------- | ---------------- | --------------------------- |
+| Display | `--font-display` | Oswald           | Heroes, impact headlines    |
+| Heading | `--font-heading` | Source Sans 3    | Section headers, navigation |
+| Body    | `--font-body`    | Source Sans 3    | Body text, paragraphs       |
+| Mono    | `--font-mono`    | Geist Mono       | Scores, data, code          |
+| Accent  | `--font-accent`  | Playfair Display | Taglines, special headers   |
 
 ### Typography Classes
 

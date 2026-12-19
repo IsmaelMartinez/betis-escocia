@@ -1,6 +1,6 @@
 # Developer Guide
 
-This guide covers everything you need to develop on the Peña Bética Escocesa site.
+This guide covers what you need to develop on the Peña Bética Escocesa site.
 
 ## Quick Start
 
@@ -12,7 +12,7 @@ cp .env.local.example .env.local   # fill in FOOTBALL_DATA_API_KEY
 npm run dev
 ```
 
-The dev server runs on http://localhost:3000 with Turbopack. Match and standings data are fetched from football-data.org on demand; without a valid `FOOTBALL_DATA_API_KEY` the `/partidos` and `/clasificacion` pages will surface error states but the rest of the site renders fine.
+The dev server runs on http://localhost:3000 with Turbopack. Match and standings data are fetched from football-data.org on demand. Without a valid `FOOTBALL_DATA_API_KEY` the `/partidos` and `/clasificacion` pages show error states, but the rest of the site renders.
 
 ## Required Tools
 
@@ -26,22 +26,31 @@ Only `FOOTBALL_DATA_API_KEY` is required. Get a free key at https://www.football
 
 Optional:
 
-| Variable                    | Purpose                                                    |
-| --------------------------- | ---------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`      | Used by `sitemap.ts` and `metadataBase`. Defaults to prod. |
-| `GOOGLE_SITE_VERIFICATION`  | Google Search Console verification tag.                    |
-| `FOOTBALL_DATA_API_URL`     | Override the football-data.org base URL (rare).            |
-| `API_RATE_LIMIT_PER_MINUTE` | Override the default 10 req/min cap.                       |
+| Variable                               | Purpose                                                                                                            |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `NEXT_PUBLIC_SITE_URL`                 | Used by `sitemap.ts`, `metadataBase` and the same-origin check in `/api/votacion`. Defaults to the production URL. |
+| `GOOGLE_SITE_VERIFICATION`             | Google Search Console verification tag.                                                                            |
+| `FOOTBALL_DATA_API_URL`                | Overrides the football-data.org base URL (rare).                                                                   |
+| `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Upstash Redis REST credentials for `/votacion`. `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` also work. |
+| `VOTACION_CERRADA`                     | Set to `true` to close voting. Results stay visible.                                                               |
+| `VOTACION_RONDA`                       | Voting round, default 1. Raising it starts a fresh vote and keeps earlier rounds in Redis.                         |
+| `VOTACION_ADMIN_TOKEN`                 | Enables the owner-only `DELETE /api/votacion` for removing one comment. Must be at least 24 characters.            |
 
-Pre-commit hooks (lint, prettier, type-check) run via Lefthook; they install on `npm install` via the `prepare` script.
+Without the Redis credentials `/votacion` still renders the proposals, but voting is disabled.
+
+`.env.local.example` also lists `API_RATE_LIMIT_PER_MINUTE`, `API_CACHE_TTL_HOURS` and `API_CACHE_TTL_LIVE_HOURS`. They are read by `src/lib/utils/config.ts`, which nothing in the app imports, so they have no effect today. The rate limit (10 requests per minute) and the cache windows are constants in the code.
+
+Pre-commit hooks (ESLint, Prettier, type-check) run through Lefthook. They are installed by the `prepare` script on `npm install`.
 
 ## Architecture
 
 - **Next.js 16 App Router** with React 19 and TypeScript.
-- **Public pages** are statically rendered where possible: `/`, `/nosotros`, `/unete`, `/jugadores-historicos`, `/joaquin`, and `/partidos` are `○ (Static)`.
-- **Dynamic pages** that fetch from football-data.org on demand: `/clasificacion`, `/partidos/[matchId]`.
-- **API routes** at `/api/matches` and `/api/standings` both call `FootballDataService`. `/api/matches` caches via route-segment config (`export const revalidate = 1800`, 30 min). `/api/standings` wraps the fetch in `unstable_cache` (24 h).
-- **No database, no authentication, no admin surface.** All site content is either compile-time static (TypeScript constants in `src/data/`) or comes from football-data.org.
+- **Static pages**: `/`, `/nosotros`, `/unete`, `/jugadores-historicos`, `/joaquin` and `/partidos`. The match widgets on these pages are client components that fetch from `/api/matches` and `/api/standings`.
+- **Dynamic pages**: `/clasificacion` calls `FootballDataService` on every request. `/partidos/[matchId]` looks the match up through `src/lib/matches/cachedMatches.ts`.
+- **API routes**: `/api/matches` and `/api/standings` use the `createApiHandler` wrapper. Upstream calls are cached with `unstable_cache`: standings for 24 h in the route itself, match lists for 30 min and the match-page lookup for 10 min in `src/lib/matches/cachedMatches.ts`.
+- **Static content** lives in `src/data/` as TypeScript constants (`leyendas`, `efemerides`).
+- **Voting**: `/votacion`, `/votacion/resultados`, `/votacion/estilos/[estilo]` and `/api/votacion` are the only part of the site that stores data. Ballots and comments go to Upstash Redis over its REST API (`src/lib/votacion/store.ts`). `AGENTS.md` describes the rules in detail.
+- **No authentication and no admin surface.**
 
 ## Code Patterns
 
@@ -65,21 +74,21 @@ export const GET = createApiHandler({
 });
 ```
 
-The wrapper handles Zod validation, response shaping, error mapping, and `BusinessLogicError` → HTTP status. If the handler returns an object with `success`, it's passed through verbatim; otherwise it's wrapped in `createSuccessResponse(data)`.
+The wrapper validates the query string (or the JSON body for non-GET requests) with the Zod schema and returns HTTP 400 with Spanish messages when validation fails. If the handler returns an object with a `success` field, it is passed through as is. Otherwise the result is wrapped as `{ success: true, data }`. Any error thrown by the handler is logged and returned as a generic HTTP 500, so internal error text never reaches the browser.
 
 ### Adding a new page
 
-Create `src/app/<route>/page.tsx`. If the page depends on external data, wrap fetches in `unstable_cache` and choose an appropriate `revalidate` window. Public pages should be static-renderable; reach for `force-dynamic` only when the page truly needs to be re-fetched per request (e.g. `/clasificacion`).
+Create `src/app/<route>/page.tsx`. If the page depends on external data, wrap the fetch in `unstable_cache` and choose a `revalidate` window. Public pages should be static where possible. Use `force-dynamic` only when the page must be rendered per request.
 
 ### Adding a new component
 
-Create the component under `src/components/`. Mobile-first, use the Betis brand tokens (see `docs/design-system.md` and `AGENTS.md`). Cover behaviour with a unit test in `tests/unit/components/`.
+Create the component under `src/components/`. Build mobile-first and use the Betis brand tokens (see `docs/design-system.md` and `AGENTS.md`). Cover behaviour with a unit test in `tests/unit/components/`.
 
 ## Common Tasks
 
 ### Re-pull dependencies cleanly
 
-If your `node_modules` get into a bad state (e.g. after reverting a major version bump):
+If `node_modules` gets into a bad state (for example after reverting a major version bump):
 
 ```bash
 git checkout main -- package.json package-lock.json
@@ -87,7 +96,7 @@ rm -rf node_modules
 npm install
 ```
 
-Avoid `--legacy-peer-deps`; use the `overrides` field in `package.json` for genuine peer-dep conflicts.
+Avoid `--legacy-peer-deps`. Use the `overrides` field in `package.json` for real peer-dependency conflicts.
 
 ### Verify before a PR
 
@@ -98,12 +107,12 @@ npm test
 npm run build
 ```
 
-Lefthook runs the first three on commit, but `npm run build` only runs in CI; it catches issues that the dev server tolerates.
+Lefthook runs ESLint, Prettier and the type-check on commit. The tests and the build only run in CI unless you run them yourself.
 
 ## References
 
-- `AGENTS.md` — quick orientation aimed at AI coding agents
-- `docs/testing-guide.md` — how the test suites are structured
-- `docs/deployment-guide.md` — Vercel deploy specifics
-- `docs/design-system.md` — colour, typography, accessibility
-- `docs/adr/` — architecture decision records
+- `AGENTS.md`: orientation for AI coding agents, including the `/votacion` rules
+- `docs/testing-guide.md`: how the test suites are structured
+- `docs/deployment-guide.md`: Vercel, CI and caching
+- `docs/design-system.md`: colour, typography, accessibility
+- `docs/adr/`: architecture decision records

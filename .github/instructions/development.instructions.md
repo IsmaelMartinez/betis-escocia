@@ -12,7 +12,7 @@ alwaysApply: false
 
 ## Description
 
-Guidelines and patterns for the code development workflow on the Peña Bética Escocesa site. The site is a public static page with two football-data.org-backed API routes — no database, no authentication, no admin surface.
+Guidelines and patterns for the code development workflow on the Peña Bética Escocesa site. The site is a public static page with two football-data.org-backed API routes, no authentication and no admin surface. The anonymous redesign vote at `/votacion` is the only part that stores data (Upstash Redis).
 
 ## Relevant files
 
@@ -22,6 +22,7 @@ Key development files:
 
 - `src/lib/api/apiUtils.ts` — `createApiHandler` (Zod validation + response shaping)
 - `src/services/footballDataService.ts` — axios-rate-limited football-data.org client
+- `src/lib/matches/cachedMatches.ts` — cached match lists and match lookup
 - `src/lib/constants/team.ts` — `REAL_BETIS_TEAM_ID`
 - `src/data/` — static TypeScript data (`leyendas`, `efemerides`)
 
@@ -50,11 +51,11 @@ export const GET = createApiHandler({
 });
 ```
 
-The wrapper handles Zod validation, response shaping, error mapping, and `BusinessLogicError` → HTTP status mapping. Handlers that return an object with a `success` field have it passed through verbatim; otherwise the data is wrapped in `createSuccessResponse(...)`.
+The wrapper validates input with the Zod schema (HTTP 400 on failure) and shapes the response. Handlers that return an object with a `success` field have it passed through as is; otherwise the result is wrapped as `{ success: true, data }`. Errors thrown by the handler are logged and returned as a generic HTTP 500.
 
 ### External data fetching
 
-`FootballDataService` is the only external HTTP client. It's already rate-limited via `axios-rate-limit` and key-bound. Server-side fetches should wrap calls in `unstable_cache`:
+`FootballDataService` is the only client for football-data.org. It is rate-limited with `axios-rate-limit` and sends the API key. For match data, use the helpers in `src/lib/matches/cachedMatches.ts`. Any new server-side fetch should wrap the call in `unstable_cache`:
 
 ```typescript
 import { unstable_cache } from "next/cache";

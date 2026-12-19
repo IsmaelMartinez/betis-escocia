@@ -44,8 +44,8 @@ Pre-commit hooks run before each commit: ESLint, Prettier, TypeScript. They inst
 
 - **Frontend**: Next.js 16 App Router, React 19, TypeScript
 - **Styling**: Tailwind CSS 4 with custom Betis branding
-- **External data**: football-data.org for matches and La Liga standings — `/api/standings` uses `unstable_cache` (24 h); `/api/matches` uses route-segment `revalidate` (30 min)
-- **Testing**: Vitest 4 + Playwright
+- **External data**: football-data.org for matches and La Liga standings, cached with `unstable_cache`: standings for 24 h in `/api/standings`, match lists for 30 min and the match-page lookup for 10 min in `src/lib/matches/cachedMatches.ts`
+- **Testing**: Vitest 5 + Playwright
 
 ### Key Directories
 
@@ -53,6 +53,7 @@ Pre-commit hooks run before each commit: ESLint, Prettier, TypeScript. They inst
 src/
 ├── app/                 # Next.js App Router (pages & three API routes)
 ├── components/          # Reusable React components
+├── data/                # Static content (leyendas, efemérides)
 ├── lib/                 # Utilities, constants, the API handler wrapper
 ├── services/            # FootballDataService (axios-rate-limited client)
 └── types/               # TypeScript type definitions
@@ -60,7 +61,7 @@ src/
 tests/
 ├── unit/                # Vitest unit tests
 ├── integration/         # Vitest integration tests (API routes)
-└── helpers/             # Test utilities
+└── setup.ts             # Global Vitest setup
 
 e2e/                     # Playwright E2E tests (all public-route)
 ```
@@ -68,8 +69,8 @@ e2e/                     # Playwright E2E tests (all public-route)
 ### Routes
 
 - Public pages: `/`, `/partidos`, `/partidos/[matchId]`, `/clasificacion`, `/nosotros`, `/unete`, `/jugadores-historicos`, `/joaquin`
-- API: `/api/matches` (route-segment `revalidate = 1800`) and `/api/standings` (wrapped with `unstable_cache`, 24 h). Both call `FootballDataService` and set `dynamic = "force-dynamic"`.
-- Voting: `/votacion` (unlisted, `noindex`, not in the menu or sitemap), `/votacion/resultados` (live results of the current round, server-rendered on every visit, `noindex`) and `/api/votacion` (GET results, POST a ballot or comment). Options live in `src/lib/votacion/options.ts`; never rename an option id once voting has started, because ballots store ids. Storage is Upstash Redis over its REST API with plain `fetch` (`src/lib/votacion/store.ts`). Each browser gets a random id in an httpOnly `votacion_id` cookie, so voting again from the same browser changes that browser's vote instead of adding one. Writes are rate-limited per hashed IP, a connection can add at most 20 new voters per day per round (changing a vote is never limited), and comments have a honeypot field. Votes are kept per round: `VOTACION_RONDA` (default 1) picks the Redis keys, so raising it starts a clean vote and leaves earlier rounds stored. Without Redis credentials the page still renders the proposals read-only. Full-page previews of each style live at `/votacion/estilos/[estilo]` (static, sample data, `noindex`); `SiteChrome` hides the site header and footer on `/votacion` and those paths: each preview shows its own, and the voting page re-themes itself (`src/components/votacion/theme.module.css`) to whichever style a visitor taps or votes for. Screenshots are in `docs/redesign/`.
+- API: `/api/matches` and `/api/standings`. Both set `dynamic = "force-dynamic"` and cache the upstream calls with `unstable_cache`: `/api/standings` in the route itself (24 h, tag `la-liga-standings`), `/api/matches` through `src/lib/matches/cachedMatches.ts` (30 min, tag `betis-matches`). `/partidos/[matchId]` uses the same module (10 min), and only looks ids up among known Betis fixtures, so guessing ids costs no upstream request. The `/clasificacion` page calls `FootballDataService` directly on every request.
+- Voting: `/votacion` (unlisted, `noindex`, not in the menu or sitemap), `/votacion/resultados` (live results of the current round, server-rendered on every visit, `noindex`) and `/api/votacion` (GET results, POST a ballot or comment, and an owner-only DELETE of one comment that exists only when `VOTACION_ADMIN_TOKEN` is set). Options live in `src/lib/votacion/options.ts`; never rename an option id once voting has started, because ballots store ids. Storage is Upstash Redis over its REST API with plain `fetch` (`src/lib/votacion/store.ts`). Each browser gets a random id in an httpOnly `votacion_id` cookie, so voting again from the same browser changes that browser's vote instead of adding one. Writes are rate-limited per hashed IP, a connection can add at most 20 new voters per day per round (changing a vote is never limited), and comments have a honeypot field. Votes are kept per round: `VOTACION_RONDA` (default 1) picks the Redis keys, so raising it starts a clean vote and leaves earlier rounds stored. Without Redis credentials the page still renders the proposals read-only. Full-page previews of each style live at `/votacion/estilos/[estilo]` (static, sample data, `noindex`); `SiteChrome` hides the site header and footer on `/votacion` and those paths: each preview shows its own, and the voting page re-themes itself (`src/components/votacion/theme.module.css`) to whichever style a visitor taps or votes for. Screenshots are in `docs/redesign/`.
 - `/sitemap.xml` is generated by `src/app/sitemap.ts`
 
 ## Design System (CRITICAL FOR AI AGENTS)
@@ -112,7 +113,7 @@ Always start mobile and scale up with responsive breakpoints. See `docs/design-s
 
 ## API Route Pattern
 
-Both API routes use the small `createApiHandler` wrapper for Zod validation and consistent error/response shaping.
+`/api/matches` and `/api/standings` use the small `createApiHandler` wrapper for Zod validation and consistent error/response shaping. `/api/votacion` has its own handlers because it sets cookies and returns its own status codes.
 
 ```typescript
 import { createApiHandler } from "@/lib/api/apiUtils";
@@ -134,14 +135,14 @@ export const GET = createApiHandler({
 });
 ```
 
-Both routes are anonymous; there is no auth context.
+All routes are anonymous; there is no auth context.
 
 ## Testing Patterns
 
 ### Vitest
 
 - jsdom environment for React components.
-- v8 coverage with 80% thresholds.
+- v8 coverage; thresholds are set in `vitest.config.ts`.
 - Global setup in `tests/setup.ts`.
 
 ### Mocking external data
@@ -152,7 +153,8 @@ Both routes are anonymous; there is no auth context.
 ### E2E (Playwright)
 
 - All specs target public routes; no auth setup is required.
-- Base URL defaults to `http://localhost:3000`.
+- Base URL defaults to `http://localhost:3000`; set `PLAYWRIGHT_BASE_URL` to test another environment.
+- CI does not run the E2E suite; run it locally.
 
 ## Environment Setup
 
@@ -165,11 +167,13 @@ For `/votacion` (set automatically by Vercel's "Upstash for Redis" marketplace i
 - `KV_REST_API_URL` and `KV_REST_API_TOKEN` (or `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`)
 - `VOTACION_CERRADA=true` closes voting; results stay visible
 - `VOTACION_RONDA=2` (3, ...) starts a fresh round of voting; earlier rounds stay in Redis
+- `VOTACION_ADMIN_TOKEN` (24 characters or more) lets the owner delete one comment: `DELETE /api/votacion?id=<comment id>` with the header `x-votacion-admin: <token>`
 
 Optional:
 
-- `NEXT_PUBLIC_SITE_URL` — used by `sitemap.ts` and `metadataBase`; defaults to the production Vercel URL
-- `GOOGLE_SITE_VERIFICATION` — Google Search Console verification meta tag
+- `NEXT_PUBLIC_SITE_URL`: used by `sitemap.ts`, `metadataBase` and the same-origin check in `/api/votacion`; defaults to the production Vercel URL
+- `GOOGLE_SITE_VERIFICATION`: Google Search Console verification meta tag
+- `FOOTBALL_DATA_API_URL`: overrides the football-data.org base URL
 
 ## Repo Butler
 

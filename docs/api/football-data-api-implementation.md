@@ -1,109 +1,42 @@
-# Football-Data.org API Implementation Guide
+# football-data.org integration
 
-## Overview
+How the site uses the football-data.org v4 API. The decision to use it is recorded in [ADR-002](../adr/002-football-api.md).
 
-This document consolidates the evaluation and implementation details for the Football-Data.org API integration, covering both the assessment process and final implementation.
+## Free tier
 
-## API Evaluation Summary
+- 10 requests per minute.
+- La Liga (competition code `PD`) is included. When the API was evaluated, Copa del Rey and the Europa League returned 403 on the free tier.
+- No player statistics, lineups or advanced match statistics.
 
-### ✅ Football-Data.org (Current Implementation)
-- **FREE FOREVER** for top competitions including La Liga
-- **CURRENT DATA** - provides real-time and recent match data  
-- **10 requests/minute** = 14,400 requests/day (very generous)
-- **Reliable and maintained** since 2014
-- **Limited detail**: Basic fixtures, results, standings only
+## Endpoints used
 
-### ❌ Alternative APIs Evaluated
-- **API-Football (RapidAPI)**: Comprehensive data but free tier only has 2021-2023 seasons (outdated)
-- **Other services**: Either too expensive or insufficient free tiers
+All calls go through `FootballDataService` in `src/services/footballDataService.ts`, which sends the key in the `X-Auth-Token` header.
 
-## Free Tier Implementation Details
+| Endpoint                                        | Used by                                                            |
+| ----------------------------------------------- | ------------------------------------------------------------------ |
+| `/teams/90/matches?competitions=PD&season=YYYY` | `fetchRealBetisMatches`, behind the match lists and match pages    |
+| `/competitions/PD/standings?season=YYYY`        | `fetchLaLigaStandings`, behind `getLaLigaStandings`                |
+| `/matches/{id}`                                 | `getMatchById` (the match page now uses the cached lookup instead) |
 
-### ✅ Available Endpoints
-- **Competitions**: La Liga (PD) and Champions League (CL)
-- **Seasons**: 2024 and 2023 only
-- **Endpoint**: `/competitions/{id}/matches` with basic filters
-- **Filters**: `season` and `status=FINISHED`
+Real Betis is team id 90 (`src/lib/constants/team.ts`).
 
-### ❌ Free Tier Restrictions
-- **Teams endpoint**: `/teams/{id}/matches` → 403 Forbidden
-- **Other competitions**: Copa del Rey, Europa League → 403 Forbidden
-- **Older seasons**: 2022 and earlier → 403 Forbidden
-- **Some filters**: `status=SCHEDULED` and date ranges → 429 Rate Limited
+## Season parameter
 
-## Current Service Implementation
+`season` is the start year of the season: `2025` for 2025-2026. `getCurrentFootballSeason()` returns the previous calendar year from January to July and the current year from August to December.
 
-### Working Methods ✅
-1. **`getBetisMatches()`** - Gets all Betis matches from available competitions
-2. **`getUpcomingBetisMatches()`** - Filters for scheduled matches
-3. **`getRecentBetisResults()`** - Returns recent completed matches
-4. **`getBetisMatchesByCompetition()`** - Competition-specific matches
+Upcoming matches come from the current season. Recent results and the match-page lookup also include the previous season and 2023.
 
-### Working Features ✅
-- ✅ Real Betis match results and fixtures
-- ✅ La Liga standings
-- ✅ Match details by ID
-- ✅ Season summaries and statistics
-- ✅ League position tracking
-- ✅ Rate limiting and error handling
+## Rate limiting and caching
 
-### Known Limitations ❌
-- ❌ Team info endpoint restricted
-- ❌ Copa del Rey matches not available
-- ❌ Europa League matches not available  
-- ❌ Matches older than 2023 not available
-- ❌ No detailed player statistics
-- ❌ No match lineups or formations
-- ❌ No advanced match statistics
+`FootballDataService` wraps axios with `axios-rate-limit` at 10 requests per minute. The limit is per server instance, so it is the caching that keeps the site inside the quota:
 
-## Technical Implementation
+- `/api/standings` caches standings for 24 h with `unstable_cache` (tag `la-liga-standings`).
+- `src/lib/matches/cachedMatches.ts` caches the upcoming and recent lists for 30 min and the match-page lookup list for 10 min (tag `betis-matches`). Empty results are treated as upstream failures and are not cached.
+- `/partidos/[matchId]` only resolves ids found in the cached Betis fixtures. Any other id returns "not found" without an upstream request.
+- The `/clasificacion` page is not cached and calls the API on every request.
 
-### Service Architecture
-All methods use the competition-based approach:
-- Query `/competitions/PD/matches?season=2024` for La Liga
-- Query `/competitions/CL/matches?season=2024` for Champions League
-- Filter results for Real Betis matches (team ID: 90)
-- Apply status and date filters client-side to avoid rate limits
+## Failure behaviour
 
-### Test Results
-```
-✅ Found 5 matches
-✅ Found 0 upcoming matches  
-✅ Found 3 recent results
-✅ La Liga standings retrieved (20 teams)
-✅ Betis position: 6 (60 points)
-✅ Season summary: 38 games played (16W-12D-10L)
-```
-
-## Final Assessment
-
-### Why This Solution Works
-1. **CURRENT DATA** - Live scores and recent match results
-2. **SUFFICIENT FOR CORE FEATURES** - Match results, fixtures, standings
-3. **GENEROUS FREE TIER** - 14,400 requests/day with no season restrictions
-4. **RELIABLE LONG-TERM** - Maintained service since 2014
-
-### Value Proposition
-- Current match data for Real Betis fans
-- Reliable information about upcoming fixtures
-- Clean, professional presentation of available data
-- Fast, responsive website with good UX
-
-## Recommendations
-
-### Current Focus
-1. **Excellent presentation** of basic match data
-2. **Fast, responsive user interface**
-3. **Reliable caching and performance**
-4. **Clean, modern design**
-
-### Future Considerations
-- Consider paid tier upgrade for additional features when budget allows
-- Evaluate alternative APIs if requirements change
-- Monitor API usage and performance metrics
-
-## Summary
-
-The Football-Data.org API provides a solid foundation for Real Betis match information within free tier constraints. While lacking advanced statistics, it delivers current, reliable match data that serves the core needs of supporters club members.
-
-**Better to have current, basic data than comprehensive, outdated data.**
+- A missing or invalid `FOOTBALL_DATA_API_KEY` gives 401 or 403 from upstream.
+- `/api/matches` returns an empty `matches` array when the upstream call fails, so the widgets show their empty state.
+- `/api/standings` returns HTTP 500 with a generic message when standings cannot be fetched.
