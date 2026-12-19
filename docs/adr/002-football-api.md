@@ -29,7 +29,7 @@ The API `season` parameter expects the **start year** of the season (e.g., `2025
 - API integrated for match display and standings
 - Real Betis filtered by team ID (90, exported from `src/lib/constants/team.ts`)
 - Error handling and rate limiting handled by `axios-rate-limit` in `src/services/footballDataService.ts`
-- Results cached server-side with `unstable_cache`: standings for 24 h in `/api/standings` (tag `"la-liga-standings"`), match lists for 30 min in `src/lib/matches/cachedMatches.ts` (tag `"betis-matches"`)
+- Results cached server-side with `unstable_cache`: standings for 1 h in `src/lib/standings/cachedStandings.ts` (tag `"la-liga-standings"`), match lists for 30 min in `src/lib/matches/cachedMatches.ts` (tag `"betis-matches"`)
 
 ## References
 

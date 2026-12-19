@@ -30,10 +30,9 @@ Upcoming matches come from the current season. Recent results and the match-page
 
 `FootballDataService` wraps axios with `axios-rate-limit` at 10 requests per minute. The limit is per server instance, so it is the caching that keeps the site inside the quota:
 
-- `/api/standings` caches standings for 24 h with `unstable_cache` (tag `la-liga-standings`).
+- `src/lib/standings/cachedStandings.ts` caches the La Liga table for 1 h with `unstable_cache` (tag `la-liga-standings`). `/api/standings` and the `/clasificacion` page share it.
 - `src/lib/matches/cachedMatches.ts` caches the upcoming and recent lists for 30 min and the match-page lookup list for 10 min (tag `betis-matches`). Empty results are treated as upstream failures and are not cached.
 - `/partidos/[matchId]` only resolves ids found in the cached Betis fixtures and never requests `/matches/{id}`. Any other id returns "not found"; at most it triggers the shared fixture-list refresh when that cache is cold.
-- The `/clasificacion` page is not cached and calls the API on every request.
 
 ## Failure behaviour
 

@@ -39,16 +39,15 @@ Playwright E2E tests are not run in CI. GitHub's default CodeQL setup runs separ
 Other workflows:
 
 - `dependabot-auto-merge.yml` enables auto-merge on Dependabot PRs that are patch or minor updates of development dependencies. Runtime dependencies and GitHub Actions updates wait for a person.
-- `refresh-standings.yml` requests `/api/standings` on the production site every day at 06:00 UTC and fails if the response is not HTTP 200.
+- `refresh-standings.yml` ("Standings health check") requests `/api/standings` on the production site every day at 06:00 UTC and fails if the response is not HTTP 200 or the table does not have 20 teams.
 - `release.yml` (added by Repo Butler) cuts a patch release twice a month if the latest release is at least 60 days old and there are new commits.
 
 ## Caching
 
 All upstream calls to football-data.org are cached with `unstable_cache`:
 
-- `/api/standings` caches the standings for 24 h (tag `la-liga-standings`).
+- `/api/standings` and the `/clasificacion` page share one cached copy of the table for 1 h (tag `la-liga-standings`, in `src/lib/standings/cachedStandings.ts`).
 - `src/lib/matches/cachedMatches.ts` caches the upcoming and recent match lists for 30 min and the list behind `/partidos/[matchId]` for 10 min (tag `betis-matches`). `/api/matches` reads from it. An empty upstream result is not cached, so a short outage does not blank the widgets for the whole window.
-- The `/clasificacion` page is the exception: it is `force-dynamic` and calls football-data.org on every request.
 
 To invalidate by hand, call `revalidateTag` with one of the tags above from server code. Both API routes export `dynamic = "force-dynamic"`, so they run as functions on Vercel.
 

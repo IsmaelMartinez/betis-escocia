@@ -38,7 +38,7 @@ Optional:
 
 Without the Redis credentials `/votacion` still renders the proposals, but voting is disabled.
 
-`.env.local.example` also lists `API_RATE_LIMIT_PER_MINUTE`, `API_CACHE_TTL_HOURS` and `API_CACHE_TTL_LIVE_HOURS`. They are read by `src/lib/utils/config.ts`, which nothing in the app imports, so they have no effect today. The rate limit (10 requests per minute) and the cache windows are constants in the code.
+The rate limit (10 requests per minute) and the cache windows are constants in the code, not environment variables.
 
 Pre-commit hooks (ESLint, Prettier, type-check) run through Lefthook. They are installed by the `prepare` script on `npm install`.
 
@@ -46,8 +46,8 @@ Pre-commit hooks (ESLint, Prettier, type-check) run through Lefthook. They are i
 
 - **Next.js 16 App Router** with React 19 and TypeScript.
 - **Static pages**: `/`, `/nosotros`, `/unete`, `/jugadores-historicos`, `/joaquin` and `/partidos`. The match widgets on these pages are client components that fetch from `/api/matches` and `/api/standings`.
-- **Dynamic pages**: `/clasificacion` calls `FootballDataService` on every request. `/partidos/[matchId]` looks the match up through `src/lib/matches/cachedMatches.ts`.
-- **API routes**: `/api/matches` and `/api/standings` use the `createApiHandler` wrapper. Upstream calls are cached with `unstable_cache`: standings for 24 h in the route itself, match lists for 30 min and the match-page lookup for 10 min in `src/lib/matches/cachedMatches.ts`.
+- **Dynamic pages**: `/clasificacion` reads the table through `src/lib/standings/cachedStandings.ts`. `/partidos/[matchId]` looks the match up through `src/lib/matches/cachedMatches.ts`.
+- **API routes**: `/api/matches` and `/api/standings` use the `createApiHandler` wrapper. Upstream calls are cached with `unstable_cache`: standings for 1 h in `src/lib/standings/cachedStandings.ts`, match lists for 30 min and the match-page lookup for 10 min in `src/lib/matches/cachedMatches.ts`.
 - **Static content** lives in `src/data/` as TypeScript constants (`leyendas`, `efemerides`).
 - **Voting**: `/votacion`, `/votacion/resultados`, `/votacion/estilos/[estilo]` and `/api/votacion` are the only part of the site that stores data. Ballots and comments go to Upstash Redis over its REST API (`src/lib/votacion/store.ts`). `AGENTS.md` describes the rules in detail.
 - **No authentication and no admin surface.**

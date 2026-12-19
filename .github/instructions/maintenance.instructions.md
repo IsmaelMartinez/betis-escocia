@@ -38,7 +38,7 @@ This document outlines the guidelines and patterns for code maintenance, refacto
 #### Performance Optimization
 
 - **Image Optimization**: Ensure Next.js `Image` component is used effectively with proper `priority` and `sizes` for LCP.
-- **Data Fetching**: Tune the cache windows if the freshness/cost trade-off changes. Match lists are cached for 30 min in `src/lib/matches/cachedMatches.ts`; standings are cached for 24 h in `/api/standings` (tag `"la-liga-standings"`). Both use `unstable_cache`.
+- **Data Fetching**: Tune the cache windows if the freshness/cost trade-off changes. Match lists are cached for 30 min in `src/lib/matches/cachedMatches.ts`; standings are cached for 1 h in `src/lib/standings/cachedStandings.ts` (tag `"la-liga-standings"`). Both use `unstable_cache`.
 - **Bundle Size**: Analyze and reduce JavaScript bundle size via `@next/bundle-analyzer`.
 
 #### Scalability

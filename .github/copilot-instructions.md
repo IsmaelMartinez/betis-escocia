@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-Real Betis supporters club website in Edinburgh, mobile-first, serving match viewing parties at Polwarth Tavern. Built on Next.js 16 with TypeScript. The site is a public static page: no authentication and no admin surface. Match and standings data come directly from football-data.org and are cached with `unstable_cache` (standings 24 h, matches 30 min). The one exception is `/votacion`, an unlisted page where the peña votes anonymously on the redesign; its ballots and comments live in Upstash Redis.
+Real Betis supporters club website in Edinburgh, mobile-first, serving match viewing parties at Polwarth Tavern. Built on Next.js 16 with TypeScript. The site is a public static page: no authentication and no admin surface. Match and standings data come directly from football-data.org and are cached with `unstable_cache` (standings 1 h, matches 30 min). The one exception is `/votacion`, an unlisted page where the peña votes anonymously on the redesign; its ballots and comments live in Upstash Redis.
 
 **For comprehensive project details, architecture decisions, and implementation guides, see [AGENTS.md](../AGENTS.md).**
 
@@ -40,7 +40,7 @@ Real Betis supporters club website in Edinburgh, mobile-first, serving match vie
 
 ## Data flow
 
-`/api/matches` and `/api/standings` return football-data.org data as JSON. Upstream calls are cached with `unstable_cache`: `/api/standings` in the route (24 h, tag `"la-liga-standings"`), `/api/matches` through `src/lib/matches/cachedMatches.ts` (30 min, tag `"betis-matches"`). Client components (`AllMatches`, `UpcomingMatchesWidget`, `ClassificationWidget`, `BetisPositionWidget`) fetch from these routes. `/partidos/[matchId]` uses the cached lookup in `cachedMatches.ts`; `/clasificacion` calls `FootballDataService` on every request. `/api/votacion` reads and writes the redesign vote in Upstash Redis; see AGENTS.md for its rules.
+`/api/matches` and `/api/standings` return football-data.org data as JSON. Upstream calls are cached with `unstable_cache`: `/api/standings` and `/clasificacion` through `src/lib/standings/cachedStandings.ts` (1 h, tag `"la-liga-standings"`), `/api/matches` through `src/lib/matches/cachedMatches.ts` (30 min, tag `"betis-matches"`). Client components (`AllMatches`, `UpcomingMatchesWidget`, `ClassificationWidget`, `BetisPositionWidget`) fetch from these routes. `/partidos/[matchId]` uses the cached lookup in `cachedMatches.ts`; `/clasificacion` calls `FootballDataService` on every request. `/api/votacion` reads and writes the redesign vote in Upstash Redis; see AGENTS.md for its rules.
 
 ## Additional resources
 
