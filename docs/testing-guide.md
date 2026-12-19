@@ -23,8 +23,6 @@ tests/
 e2e/                     # Playwright specs (public routes only)
 ```
 
-`tests/canary/` is excluded in `vitest.config.ts` and does not run.
-
 ## Patterns
 
 ### Component tests

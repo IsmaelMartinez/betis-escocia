@@ -47,9 +47,6 @@ playwright-report/
 # test results
 test-results/
 
-# lighthouse reports
-lighthouse-report.json
-
 # ignore generated html folder
 html/
 
