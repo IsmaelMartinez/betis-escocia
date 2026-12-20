@@ -1,8 +1,5 @@
 export type PlayerEra =
-  | "clasicos"
-  | "era-dorada"
-  | "corazon-verdiblanco"
-  | "nuevo-betis";
+  "clasicos" | "era-dorada" | "corazon-verdiblanco" | "nuevo-betis";
 
 export interface Player {
   id: string;

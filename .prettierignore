@@ -1,0 +1,2 @@
+# Workflows keep their own layout; some are synced from Repo Butler templates.
+.github/workflows/

@@ -1,19 +1,22 @@
-import React, { HTMLAttributes } from 'react';
+import React, { HTMLAttributes } from "react";
 
-interface SpinnerProps extends Omit<HTMLAttributes<HTMLDivElement>, 'className'> {
-  size?: 'sm' | 'md' | 'lg';
+interface SpinnerProps extends Omit<
+  HTMLAttributes<HTMLDivElement>,
+  "className"
+> {
+  size?: "sm" | "md" | "lg";
   className?: string;
 }
 
 const Spinner: React.FC<SpinnerProps> = ({
-  size = 'md',
-  className = '',
+  size = "md",
+  className = "",
   ...props
 }) => {
   const sizeClasses = {
-    sm: 'w-4 h-4 border-2',
-    md: 'w-6 h-6 border-3',
-    lg: 'w-8 h-8 border-4',
+    sm: "w-4 h-4 border-2",
+    md: "w-6 h-6 border-3",
+    lg: "w-8 h-8 border-4",
   };
 
   return (

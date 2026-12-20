@@ -30,16 +30,16 @@ To select the appropriate workflow, identify the primary nature of your current 
 For systematic feature development with AI assistance, follow this structured workflow:
 
 1.  **Create a Product Requirement Document (PRD)**:
-    -   Generate a clear blueprint for your feature, outlining what needs to be built, for whom, and why.
-    -   **Reference**: `@.github/instructions/create-prd.instructions.md`
+    - Generate a clear blueprint for your feature, outlining what needs to be built, for whom, and why.
+    - **Reference**: `@.github/instructions/create-prd.instructions.md`
 
 2.  **Generate Your Task List from the PRD**:
-    -   Break down your PRD into a detailed, step-by-step implementation plan.
-    -   **Reference**: `@.github/instructions/generate-tasks.instructions.md`
+    - Break down your PRD into a detailed, step-by-step implementation plan.
+    - **Reference**: `@.github/instructions/generate-tasks.instructions.md`
 
 3.  **Implement Tasks Systematically**:
-    -   Work through the generated task list one sub-task at a time, with built-in checkpoints for review and approval.
-    -   **Reference**: `@.github/instructions/process-tasks-list.instructions.md`
+    - Work through the generated task list one sub-task at a time, with built-in checkpoints for review and approval.
+    - **Reference**: `@.github/instructions/process-tasks-list.instructions.md`
 
 ## How to Use
 

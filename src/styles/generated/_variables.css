@@ -3,31 +3,31 @@
  */
 
 :root {
-  --color-betis-green-500: #00A651;
+  --color-betis-green-500: #00a651;
   --color-betis-green-600: #009548;
-  --color-betis-green-700: #00843F;
-  --color-betis-green-default: #00A651;
-  --color-betis-gold-500: #FFD700;
-  --color-betis-gold-600: #E6C300;
-  --color-betis-gold-700: #CCAE00;
-  --color-betis-gold-default: #FFD700;
-  --color-scottish-blue-500: #005EB8;
-  --color-scottish-blue-600: #0054A3;
-  --color-scottish-blue-700: #004A8E;
-  --color-scottish-blue-default: #005EB8;
-  --color-neutral-100: #F7FAFC;
-  --color-neutral-200: #EDF2F7;
-  --color-neutral-300: #E2E8F0;
-  --color-neutral-400: #CBD5E0;
-  --color-neutral-500: #A0AEC0;
+  --color-betis-green-700: #00843f;
+  --color-betis-green-default: #00a651;
+  --color-betis-gold-500: #ffd700;
+  --color-betis-gold-600: #e6c300;
+  --color-betis-gold-700: #ccae00;
+  --color-betis-gold-default: #ffd700;
+  --color-scottish-blue-500: #005eb8;
+  --color-scottish-blue-600: #0054a3;
+  --color-scottish-blue-700: #004a8e;
+  --color-scottish-blue-default: #005eb8;
+  --color-neutral-100: #f7fafc;
+  --color-neutral-200: #edf2f7;
+  --color-neutral-300: #e2e8f0;
+  --color-neutral-400: #cbd5e0;
+  --color-neutral-500: #a0aec0;
   --color-neutral-600: #718096;
-  --color-neutral-700: #4A5568;
-  --color-neutral-800: #2D3748;
-  --color-neutral-900: #1A202C;
-  --color-utility-success: #48BB78;
-  --color-utility-warning: #ECC94B;
-  --color-utility-error: #F56565;
-  --typography-font-family-sans: 'Open Sans', sans-serif;
+  --color-neutral-700: #4a5568;
+  --color-neutral-800: #2d3748;
+  --color-neutral-900: #1a202c;
+  --color-utility-success: #48bb78;
+  --color-utility-warning: #ecc94b;
+  --color-utility-error: #f56565;
+  --typography-font-family-sans: "Open Sans", sans-serif;
   --typography-font-size-xs: 0.75rem;
   --typography-font-size-sm: 0.875rem;
   --typography-font-size-base: 1rem;
@@ -91,9 +91,12 @@
   --breakpoint-xl: 1280px;
   --breakpoint-2xl: 1536px;
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --shadow-md:
+    0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg:
+    0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-xl:
+    0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
   --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
   --shadow-inner: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
   --shadow-outline: 0 0 0 3px rgba(66, 153, 225, 0.5);
