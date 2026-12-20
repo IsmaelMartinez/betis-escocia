@@ -63,7 +63,7 @@ describe("VotacionClient", () => {
     // Previews stay reachable even before voting opens.
     expect(
       screen.getByRole("link", {
-        name: "Ver la portada completa: Tartán bético",
+        name: "Ver completa la portada Tartán bético",
       }),
     ).toHaveAttribute("href", "/votacion/estilos/tartan");
   });

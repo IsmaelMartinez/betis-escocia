@@ -149,7 +149,9 @@ async function MatchDetailContent({ matchId }: { matchId: number }) {
                 Inicio
               </Link>
             </li>
-            <li className="text-gray-400">/</li>
+            <li className="text-gray-500" aria-hidden="true">
+              /
+            </li>
             <li>
               <Link
                 href="/partidos"
@@ -158,7 +160,9 @@ async function MatchDetailContent({ matchId }: { matchId: number }) {
                 Partidos
               </Link>
             </li>
-            <li className="text-gray-400">/</li>
+            <li className="text-gray-500" aria-hidden="true">
+              /
+            </li>
             <li className="text-gray-900 font-medium">{opponent.name}</li>
           </ol>
         </nav>

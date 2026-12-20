@@ -224,9 +224,9 @@ async function StandingsContent() {
       <div className="container mx-auto px-4 py-8">
         {/* Competition Legend */}
         <div className="bg-white rounded-2xl shadow-xl border border-gray-100 mb-8 p-6">
-          <h3 className="font-heading text-lg font-bold text-scotland-navy mb-4 uppercase tracking-wide">
+          <h2 className="font-heading text-lg font-bold text-scotland-navy mb-4 uppercase tracking-wide">
             Leyenda de Competiciones
-          </h3>
+          </h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div className="flex items-center space-x-2">
               <span className="w-3 h-3 bg-betis-verde rounded-full"></span>

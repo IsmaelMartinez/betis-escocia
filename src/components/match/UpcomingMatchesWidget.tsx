@@ -163,7 +163,7 @@ export default function UpcomingMatchesWidget({
                     {match.isHome ? "Local" : "Visitante"}
                   </p>
                 </div>
-                <div className="text-lg font-bold text-gray-400 px-2">VS</div>
+                <div className="text-lg font-bold text-gray-500 px-2">VS</div>
                 <div className="text-left flex-1">
                   <p
                     className={`font-semibold text-sm ${
