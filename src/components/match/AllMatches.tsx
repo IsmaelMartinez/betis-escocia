@@ -20,33 +20,31 @@ export default function AllMatches({ className = "" }: AllMatchesProps) {
   const [competitionFilter, setCompetitionFilter] = useState<string>("all");
   const [currentPage, setCurrentPage] = useState(1);
 
-  const fetchAllMatches = useCallback(async () => {
-    try {
-      setIsLoading(true);
-      setError(null);
-      const response = await fetch("/api/matches?type=all&live=true");
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
-      }
-      const payload = (await response.json()) as { matches: Match[] };
-      setMatches(
-        (payload.matches ?? []).map(convertFootballDataMatchToCardProps),
-      );
-    } catch (err) {
-      console.error("Error fetching matches:", err);
-      setError("Error al cargar los partidos");
-    } finally {
-      setIsLoading(false);
-    }
-  }, []);
+  // State starts as loading, so the first load sets state only once the
+  // request settles; a retry shows the loading state again first.
+  const fetchAllMatches = useCallback(
+    () =>
+      fetch("/api/matches?type=all&live=true")
+        .then(async (response) => {
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+          const payload = (await response.json()) as { matches: Match[] };
+          setMatches(
+            (payload.matches ?? []).map(convertFootballDataMatchToCardProps),
+          );
+        })
+        .catch((err) => {
+          console.error("Error fetching matches:", err);
+          setError("Error al cargar los partidos");
+        })
+        .finally(() => setIsLoading(false)),
+    [],
+  );
 
   useEffect(() => {
     fetchAllMatches();
   }, [fetchAllMatches]);
-
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [filter, competitionFilter]);
 
   const availableCompetitions = useMemo(
     () => Array.from(new Set(matches.map((m) => m.competition))).sort(),
@@ -131,7 +129,11 @@ export default function AllMatches({ className = "" }: AllMatchesProps) {
           </h3>
           <p className="text-red-600 mb-4">{error}</p>
           <button
-            onClick={() => fetchAllMatches()}
+            onClick={() => {
+              setIsLoading(true);
+              setError(null);
+              void fetchAllMatches();
+            }}
             className="bg-betis-verde hover:bg-betis-verde-dark text-white px-4 py-2 rounded-md font-medium transition-colors"
           >
             Reintentar
@@ -177,7 +179,10 @@ export default function AllMatches({ className = "" }: AllMatchesProps) {
           {(["all", "upcoming", "past"] as Filter[]).map((value) => (
             <button
               key={value}
-              onClick={() => setFilter(value)}
+              onClick={() => {
+                setFilter(value);
+                setCurrentPage(1);
+              }}
               className={`px-3 py-1 rounded-md text-sm font-medium transition-colors ${
                 filter === value
                   ? "bg-betis-verde text-white"
@@ -196,7 +201,10 @@ export default function AllMatches({ className = "" }: AllMatchesProps) {
 
         <div className="flex flex-wrap gap-2">
           <button
-            onClick={() => setCompetitionFilter("all")}
+            onClick={() => {
+              setCompetitionFilter("all");
+              setCurrentPage(1);
+            }}
             className={`px-3 py-1 rounded-md text-sm font-medium transition-colors ${
               competitionFilter === "all"
                 ? "bg-betis-verde text-white"
@@ -208,7 +216,10 @@ export default function AllMatches({ className = "" }: AllMatchesProps) {
           {availableCompetitions.map((competition) => (
             <button
               key={competition}
-              onClick={() => setCompetitionFilter(competition)}
+              onClick={() => {
+                setCompetitionFilter(competition);
+                setCurrentPage(1);
+              }}
               className={`px-3 py-1 rounded-md text-sm font-medium transition-colors ${
                 competitionFilter === competition
                   ? "bg-betis-verde text-white"

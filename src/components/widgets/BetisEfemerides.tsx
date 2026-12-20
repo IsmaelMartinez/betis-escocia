@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useMemo, useSyncExternalStore } from "react";
 import {
   getEfemeridesForDate,
   getCategoryEmoji,
@@ -8,8 +8,13 @@ import {
   type Efemeride,
 } from "@/data/efemerides";
 
+const subscribeToNothing = () => () => {};
+
 function formatDateSpanish(date: Date): string {
-  return new Intl.DateTimeFormat("es-ES", { day: "numeric", month: "long" }).format(date);
+  return new Intl.DateTimeFormat("es-ES", {
+    day: "numeric",
+    month: "long",
+  }).format(date);
 }
 
 function EfemerideCard({ efemeride }: { efemeride: Efemeride }) {
@@ -48,14 +53,22 @@ function EfemerideCard({ efemeride }: { efemeride: Efemeride }) {
 }
 
 export default function BetisEfemerides() {
-  const [efemerides, setEfemerides] = useState<Efemeride[]>([]);
-  const [dateStr, setDateStr] = useState("");
-
-  useEffect(() => {
-    const today = new Date();
-    setEfemerides(getEfemeridesForDate(today));
-    setDateStr(formatDateSpanish(today));
-  }, []);
+  // The page is prerendered, so "today" must come from the visitor's browser.
+  // The server snapshot is empty, which renders nothing until hydration.
+  const todayKey = useSyncExternalStore(
+    subscribeToNothing,
+    () => new Date().toDateString(),
+    () => "",
+  );
+  const today = useMemo(
+    () => (todayKey ? new Date(todayKey) : null),
+    [todayKey],
+  );
+  const efemerides = useMemo<Efemeride[]>(
+    () => (today ? getEfemeridesForDate(today) : []),
+    [today],
+  );
+  const dateStr = today ? formatDateSpanish(today) : "";
 
   if (efemerides.length === 0) {
     return null;
@@ -91,8 +104,11 @@ export default function BetisEfemerides() {
       {/* Content */}
       <div className="relative px-6 py-5">
         <div className="space-y-6">
-          {efemerides.map((efemeride, index) => (
-            <EfemerideCard key={`${efemeride.year}-${efemeride.title}`} efemeride={efemeride} />
+          {efemerides.map((efemeride) => (
+            <EfemerideCard
+              key={`${efemeride.year}-${efemeride.title}`}
+              efemeride={efemeride}
+            />
           ))}
         </div>
 
