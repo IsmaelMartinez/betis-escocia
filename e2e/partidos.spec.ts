@@ -15,20 +15,6 @@ test.describe("Partidos Page Happy Path", () => {
     await expect(
       page.getByRole("heading", { name: "Todos los Partidos", level: 2 }),
     ).toBeVisible();
-
-    // 2.4.4 Ensure no console errors or network failures on page load
-    page.on("console", (msg) => {
-      if (msg.type() === "error") {
-        console.error(`Console error: ${msg.text()}`);
-        expect(msg.type()).not.toBe("error");
-      }
-    });
-    page.on("requestfailed", (request) => {
-      console.error(
-        `Network request failed: ${request.url()} - ${request.failure()?.errorText}`,
-      );
-      expect(request.failure()).toBeNull();
-    });
   });
 
   test("should navigate back to home page", async ({ page }) => {

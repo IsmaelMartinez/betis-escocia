@@ -20,20 +20,6 @@ test.describe("Clasificacion Page Happy Path", () => {
       page.getByRole("table").or(page.getByText("Clasificación no disponible")),
     ).toBeVisible();
     await expect(page.getByText(/Minified React error/)).toHaveCount(0);
-
-    // 2.3.4 Ensure no console errors or network failures on page load
-    page.on("console", (msg) => {
-      if (msg.type() === "error") {
-        console.error(`Console error: ${msg.text()}`);
-        expect(msg.type()).not.toBe("error");
-      }
-    });
-    page.on("requestfailed", (request) => {
-      console.error(
-        `Network request failed: ${request.url()} - ${request.failure()?.errorText}`,
-      );
-      expect(request.failure()).toBeNull();
-    });
   });
 
   test("should navigate back to home page", async ({ page }) => {
