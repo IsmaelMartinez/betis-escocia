@@ -81,8 +81,8 @@ All Playwright specs target public routes (`/`, `/partidos`, `/clasificacion` an
 
 Import `test` and `expect` from `e2e/fixtures.ts` rather than from `@playwright/test`.
 
-CI does not run the E2E suite. Run it locally before changing navigation or page structure.
+CI runs the suite in the `E2E (Playwright)` job against a production build, without the football-data.org key. Pages that show API data must therefore render an empty or unavailable state, and the specs accept either that or real data.
 
 ## Coverage
 
-`npm run test:coverage` writes text, HTML, JSON and lcov reports to `coverage/`. Thresholds are set in `vitest.config.ts`. In CI, coverage runs in the non-blocking `Quality Checks` job, which uploads the result to Codecov. It does not gate merges.
+`npm run test:coverage` writes text, HTML, JSON and lcov reports to `coverage/`. Thresholds are set in `vitest.config.ts`. In CI, coverage runs in the required `Tests (Required)` job, so a drop below the thresholds blocks the merge. The result is uploaded to Codecov.

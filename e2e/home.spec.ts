@@ -1,7 +1,6 @@
 import { test, expect } from "./fixtures";
 
-// TODO: Re-enable these tests when feature flags (Partidos) are enabled in CI environment
-test.describe.skip("Home Page Happy Path", () => {
+test.describe("Home Page Happy Path", () => {
   test("should load successfully and display key elements", async ({
     page,
   }) => {
@@ -34,10 +33,10 @@ test.describe.skip("Home Page Happy Path", () => {
     await page.goto("/");
 
     // 2.1.3 Verify basic navigation to other unauthenticated pages
-    await page.getByRole("link", { name: "Partidos" }).click();
+    await page.getByRole("link", { name: "Partidos", exact: true }).click();
     await expect(page).toHaveURL("/partidos");
     await expect(
-      page.locator("h1", { hasText: "Partidos del Betis" }),
+      page.getByRole("heading", { name: "Partidos", level: 1 }),
     ).toBeVisible();
 
     // Click the logo/home link instead of "Inicio" text

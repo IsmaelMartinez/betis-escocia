@@ -2,11 +2,11 @@
 
 ## Description
 
-Guidelines for CI/CD and deployment workflows. The project deploys to Vercel via its native Git integration; CI runs lint, type-check, the Vitest suite, build, and (non-blocking) coverage.
+Guidelines for CI/CD and deployment workflows. The project deploys to Vercel via its native Git integration; CI runs lint, type-check, the Vitest suite with coverage thresholds, the build, and the Playwright suite.
 
 ## Relevant files
 
-- `.github/workflows/ci.yml` — required and non-blocking jobs.
+- `.github/workflows/ci.yml`: the required test job and the E2E job.
 - `vercel.json` — region and function limits.
 - `next.config.js` — Next.js configuration, CSP, image patterns.
 - `.env.local.example` — required and optional environment variables.
@@ -17,10 +17,10 @@ Guidelines for CI/CD and deployment workflows. The project deploys to Vercel via
 
 Two jobs run on PRs to `main` and on pushes to `main` and `staging`:
 
-- **Tests (Required)** — `npm run lint`, `npm run type-check`, `npm test`, `npm run build`. This is the merge gate.
-- **Quality Checks (Non-blocking)** — `npm run test:coverage`, Codecov upload. Failures do not block merge.
+- **Tests (Required)**: `npm run lint`, `npm run type-check`, `npm run test:coverage` (fails below the thresholds), Codecov upload, `npm run build`. This is the merge gate.
+- **E2E (Playwright)**: production build, then `npm run test:e2e` in Chromium against `next start`, without the football-data.org key. Not a required check.
 
-Both jobs run on Node 22. Only the build step receives `FOOTBALL_DATA_API_KEY`; the coverage upload uses `CODECOV_TOKEN`. Playwright E2E tests are not run in CI.
+Both jobs run on Node 22. Only the build step of the test job receives `FOOTBALL_DATA_API_KEY`; the coverage upload uses `CODECOV_TOKEN`.
 
 ### Vercel deployment
 
