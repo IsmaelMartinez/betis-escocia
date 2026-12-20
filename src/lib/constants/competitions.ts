@@ -77,12 +77,12 @@ const COMPETITION_MATCHERS: CompetitionMatcher[] = [
 const DEFAULT_CONFIG: CompetitionConfig = {
   ribbon: "bg-gradient-to-r from-betis-verde to-betis-verde-dark",
   ribbonText: "text-white",
-  badge: "bg-gradient-to-r from-green-600 to-betis-green",
+  badge: "bg-gradient-to-r from-betis-verde to-betis-verde-dark",
   displayName: "",
   shortName: "",
 };
 
-export function getCompetitionConfig(competition: string): CompetitionConfig {
+function getCompetitionConfig(competition: string): CompetitionConfig {
   const compLower = competition.toLowerCase();
   const matched = COMPETITION_MATCHERS.find((m) => m.match(compLower));
   if (matched) return matched.config;
@@ -93,22 +93,10 @@ export function getCompetitionConfig(competition: string): CompetitionConfig {
   };
 }
 
-export function getCompetitionRibbon(competition: string): {
-  bg: string;
-  text: string;
-} {
-  const config = getCompetitionConfig(competition);
-  return { bg: config.ribbon, text: config.ribbonText };
-}
-
 export function getCompetitionBadge(competition: string): string {
   return getCompetitionConfig(competition).badge;
 }
 
 export function getCompetitionDisplayName(competition: string): string {
   return getCompetitionConfig(competition).displayName;
-}
-
-export function getCompetitionShortName(competition: string): string {
-  return getCompetitionConfig(competition).shortName;
 }

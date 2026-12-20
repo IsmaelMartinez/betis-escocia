@@ -230,35 +230,6 @@ Our design system v2.0 implements a hybrid approach called "El Tercio Nuevo" tha
 
 ## Components
 
-### PatternBackground (React)
-
-```tsx
-import { PatternBackground, HeroBackground, CulturalCard } from '@/components/patterns';
-
-// Simple pattern
-<PatternBackground pattern="verdiblanco-subtle">
-  <h1>Content</h1>
-</PatternBackground>
-
-// Layered patterns
-<PatternBackground
-  pattern="edinburgh-mist"
-  overlayPatterns={['tartan-subtle', 'verdiblanco-whisper']}
->
-  <HeroContent />
-</PatternBackground>
-
-// Pre-configured hero
-<HeroBackground variant="fusion">
-  <h1>Hero Content</h1>
-</HeroBackground>
-
-// Cultural card
-<CulturalCard>
-  <CardContent />
-</CulturalCard>
-```
-
 ### Buttons
 
 #### Primary Button (Verde)
@@ -378,54 +349,6 @@ import CulturalFusionHero from "@/components/hero/CulturalFusionHero";
 **Props:**
 
 - `containerClassName` (`string`, optional): Additional classes for the content container. Use this for width and alignment variations. Defaults to `"max-w-6xl text-center"`.
-
-### FeatureCard
-
-A modern card component for displaying features with icons and descriptions.
-
-```tsx
-import FeatureCard from "@/components/FeatureCard";
-import { Users, Clock, CheckCircle } from "lucide-react";
-
-// Default usage (verde background)
-<FeatureCard
-  icon={Users}
-  title="Reservamos Mesa"
-  description="Con tu confirmación, podemos reservar una mesa grande para todos."
-/>
-
-// Custom icon background color
-<FeatureCard
-  icon={Clock}
-  iconBgColor="bg-betis-oro"
-  title="Llegada Puntual"
-  description="Sabemos cuántos venís y podemos avisar si hay que llegar antes."
-/>
-
-// Grid layout
-<div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-  <FeatureCard icon={Users} title="..." description="..." />
-  <FeatureCard icon={Clock} title="..." description="..." />
-  <FeatureCard icon={CheckCircle} title="..." description="..." />
-</div>
-```
-
-**Props:**
-
-| Prop          | Type         | Description                                                                                             | Default          |
-| ------------- | ------------ | ------------------------------------------------------------------------------------------------------- | ---------------- |
-| `icon`        | `LucideIcon` | Lucide React icon component. **(required)**                                                             | -                |
-| `iconBgColor` | `string`     | One of `bg-betis-verde`, `bg-betis-verde-dark`, `bg-betis-oro`, `bg-scotland-navy`, `bg-scotland-blue`. | `bg-betis-verde` |
-| `title`       | `string`     | Feature title. **(required)**                                                                           | -                |
-| `description` | `string`     | Feature description. **(required)**                                                                     | -                |
-
-**Features:**
-
-- Modern card styling with shadow and border
-- Hover effects: border color change, scale transform
-- Icon container with background color options
-- Pattern overlay accent (verdiblanco-diagonal-subtle)
-- Typography system integration
 
 ---
 
