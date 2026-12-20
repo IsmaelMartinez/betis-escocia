@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures";
 
 test.describe("Site Navigation", () => {
   test("should navigate through all main pages", async ({ page }) => {
@@ -85,8 +85,12 @@ test.describe("Site Navigation", () => {
     await expect(nosotrosLink).toBeVisible();
   });
 
-  test("should handle 404 pages gracefully", async ({ page }) => {
-    // Navigate to non-existent page
+  test("should handle 404 pages gracefully", async ({
+    page,
+    expectErrorFrom,
+  }) => {
+    // The browser logs the 404 itself as a console error.
+    expectErrorFrom("/non-existent-page");
     const response = await page.goto("/non-existent-page");
     expect(response?.status()).toBe(404);
 

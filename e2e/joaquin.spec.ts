@@ -4,45 +4,25 @@ test.describe("Joaquín Page Happy Path", () => {
   test("should load successfully and display key elements", async ({
     page,
   }) => {
-    const consoleListener = (msg: any) => {
-      if (msg.type() === "error") {
-        console.error(`Console error: ${msg.text()}`);
-        expect(msg.type()).not.toBe("error");
-      }
-    };
+    const response = await page.goto("/joaquin");
+    expect(response?.status()).toBe(200);
 
-    const requestFailedListener = (request: any) => {
-      console.error(
-        `Network request failed: ${request.url()} - ${request.failure()?.errorText}`,
-      );
-      expect(request.failure()).toBeNull();
-    };
-
-    page.on("console", consoleListener);
-    page.on("requestfailed", requestFailedListener);
-
-    try {
-      const response = await page.goto("/joaquin");
-      expect(response?.status()).toBe(200);
-
-      await expect(
-        page.locator("h1", { hasText: "Los Chistes de Joaquín" }),
-      ).toBeVisible();
-      await expect(
-        page.getByText("El hombre que convirtió el fútbol en comedia"),
-      ).toBeVisible();
-      await expect(page.getByText("Momentos Memorables")).toBeVisible();
-    } finally {
-      page.off("console", consoleListener);
-      page.off("requestfailed", requestFailedListener);
-    }
+    await expect(
+      page.locator("h1", { hasText: "Los Chistes de Joaquín" }),
+    ).toBeVisible();
+    await expect(
+      page.getByText("El hombre que convirtió el fútbol en comedia"),
+    ).toBeVisible();
+    await expect(page.getByText("Momentos Memorables")).toBeVisible();
   });
 
   test("should render all six moment cards", async ({ page }) => {
     await page.goto("/joaquin");
 
     await expect(page.getByText("El Rey del Confinamiento")).toBeVisible();
-    await expect(page.getByRole("heading", { name: "El Hormiguero" })).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "El Hormiguero" }),
+    ).toBeVisible();
     await expect(page.getByText("Los Cumpleaños del Vestuario")).toBeVisible();
     await expect(page.getByText("Ruedas de Prensa Memorables")).toBeVisible();
     await expect(page.getByText("Campeón con Cachondeo")).toBeVisible();
@@ -67,7 +47,9 @@ test.describe("Joaquín Page Happy Path", () => {
   test("should render CTA section with navigation links", async ({ page }) => {
     await page.goto("/joaquin");
 
-    await expect(page.getByRole("heading", { name: "¡Viva er Betis manque pierda!" })).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "¡Viva er Betis manque pierda!" }),
+    ).toBeVisible();
 
     const youtubeLink = page.getByRole("link", {
       name: /Más Vídeos en YouTube/,

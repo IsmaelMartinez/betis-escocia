@@ -13,20 +13,6 @@ test.describe("Home Page Happy Path", () => {
     await expect(page.locator("nav")).toBeVisible();
     // Look for the logo/home link instead of "Inicio" text
     await expect(page.locator('header a[href="/"]')).toBeVisible();
-
-    // 2.1.4 Ensure no console errors or network failures on page load
-    page.on("console", (msg) => {
-      if (msg.type() === "error") {
-        console.error(`Console error: ${msg.text()}`);
-        expect(msg.type()).not.toBe("error");
-      }
-    });
-    page.on("requestfailed", (request) => {
-      console.error(
-        `Network request failed: ${request.url()} - ${request.failure()?.errorText}`,
-      );
-      expect(request.failure()).toBeNull();
-    });
   });
 
   test("should navigate to other unauthenticated pages", async ({ page }) => {

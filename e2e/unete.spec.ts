@@ -22,21 +22,9 @@ test.describe("Unete Page Happy Path", () => {
     await expect(page.getByText("3. Disfruta")).toBeVisible();
 
     // Verify location information (use exact match to avoid multiple matches)
-    await expect(page.getByText("Polwarth Tavern", { exact: true })).toBeVisible();
-
-    // 2.6.4 Ensure no console errors or network failures on page load
-    page.on("console", (msg) => {
-      if (msg.type() === "error") {
-        console.error(`Console error: ${msg.text()}`);
-        expect(msg.type()).not.toBe("error");
-      }
-    });
-    page.on("requestfailed", (request) => {
-      console.error(
-        `Network request failed: ${request.url()} - ${request.failure()?.errorText}`,
-      );
-      expect(request.failure()).toBeNull();
-    });
+    await expect(
+      page.getByText("Polwarth Tavern", { exact: true }),
+    ).toBeVisible();
   });
 
   test("should navigate back to home page", async ({ page }) => {
