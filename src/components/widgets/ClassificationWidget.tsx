@@ -65,6 +65,7 @@ export default function ClassificationWidget({
         const data = apiResponse.success ? apiResponse.data : apiResponse;
         if (data.standings) {
           setFetchedStandings(data.standings.table);
+          setFetchError(null);
         } else {
           setFetchError("No se pudieron cargar las clasificaciones");
         }
