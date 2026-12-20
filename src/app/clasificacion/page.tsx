@@ -1,6 +1,10 @@
 import { Metadata } from "next";
 import type { StandingEntry } from "@/services/footballDataService";
-import { getCachedStandings } from "@/lib/standings/cachedStandings";
+import {
+  getCachedStandings,
+  type StandingsResponse,
+} from "@/lib/standings/cachedStandings";
+import { log } from "@/lib/utils/logger";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import LoadingSpinner from "@/components/LoadingSpinner";
 import Image from "next/image";
@@ -139,41 +143,83 @@ function StandingRow({
   );
 }
 
+function StandingsHero({ betisEntry }: { betisEntry?: StandingEntry }) {
+  return (
+    <CulturalFusionHero containerClassName="max-w-4xl">
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+        <div className="text-center md:text-left flex-1">
+          <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-black mb-6 text-white text-shadow-xl uppercase tracking-tight">
+            Clasificación
+          </h1>
+          <p className="font-accent text-2xl sm:text-3xl text-oro-bright text-shadow-lg italic">
+            La Liga
+          </p>
+        </div>
+
+        {betisEntry && (
+          <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-6 text-center">
+            <div className="font-heading text-sm text-oro-bright mb-2 uppercase tracking-wide">
+              Posición Betis
+            </div>
+            <div className="font-display text-5xl font-black text-white mb-2">
+              {betisEntry.position}º
+            </div>
+            <div className="font-body text-lg text-white/90">
+              {betisEntry.points} puntos
+            </div>
+          </div>
+        )}
+      </div>
+    </CulturalFusionHero>
+  );
+}
+
+// Shown when football-data.org cannot be reached. Rendering it here, rather
+// than throwing to the error boundary, keeps the page and the site chrome
+// usable and avoids showing React's minified production error text.
+function StandingsUnavailable() {
+  return (
+    <div className="min-h-screen">
+      <StandingsHero />
+      <div className="container mx-auto px-4 py-8">
+        <div
+          role="alert"
+          className="bg-white rounded-2xl shadow-xl border border-gray-100 p-8 max-w-xl mx-auto text-center"
+        >
+          <h2 className="font-heading text-xl font-bold text-scotland-navy mb-3 uppercase tracking-wide">
+            Clasificación no disponible
+          </h2>
+          <p className="font-body text-gray-700 mb-6">
+            No hemos podido cargar la clasificación de La Liga. Vuelve a
+            intentarlo en unos minutos.
+          </p>
+          <Link
+            href="/partidos"
+            className="inline-block bg-betis-verde hover:bg-betis-verde-dark text-white font-heading font-semibold px-6 py-3 rounded-xl transition-colors"
+          >
+            Ver partidos
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 // Main standings content component
 async function StandingsContent() {
-  const { standings } = await getCachedStandings();
+  let standings: StandingsResponse["standings"];
+  try {
+    ({ standings } = await getCachedStandings());
+  } catch (error) {
+    log.error("Standings page could not load the table", error as Error);
+    return <StandingsUnavailable />;
+  }
 
   const betisEntry = standings.table.find((entry) => entry.team.id === 90);
 
   return (
     <div className="min-h-screen">
-      {/* Hero Section - Cultural Fusion Design */}
-      <CulturalFusionHero containerClassName="max-w-4xl">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-8">
-          <div className="text-center md:text-left flex-1">
-            <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-black mb-6 text-white text-shadow-xl uppercase tracking-tight">
-              Clasificación
-            </h1>
-            <p className="font-accent text-2xl sm:text-3xl text-oro-bright text-shadow-lg italic">
-              La Liga
-            </p>
-          </div>
-
-          {betisEntry && (
-            <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-6 text-center">
-              <div className="font-heading text-sm text-oro-bright mb-2 uppercase tracking-wide">
-                Posición Betis
-              </div>
-              <div className="font-display text-5xl font-black text-white mb-2">
-                {betisEntry.position}º
-              </div>
-              <div className="font-body text-lg text-white/90">
-                {betisEntry.points} puntos
-              </div>
-            </div>
-          )}
-        </div>
-      </CulturalFusionHero>
+      <StandingsHero betisEntry={betisEntry} />
 
       <div className="container mx-auto px-4 py-8">
         {/* Competition Legend */}

@@ -1,9 +1,7 @@
 import { test, expect } from "@playwright/test";
 
 test.describe("Site Navigation", () => {
-  // TODO: Re-enable when feature flags (Partidos, Clasificacion) are enabled in CI environment
-  // This test navigates to feature-flagged pages that may not have links visible
-  test.skip("should navigate through all main pages", async ({ page }) => {
+  test("should navigate through all main pages", async ({ page }) => {
     // Start from home page
     await page.goto("/");
     // Check for header brand text specifically in the header
@@ -28,7 +26,7 @@ test.describe("Site Navigation", () => {
     await page.waitForURL("**/partidos");
     await expect(page.url()).toContain("/partidos");
     await expect(
-      page.getByRole("heading", { name: /partidos del betis/i }).first(),
+      page.getByRole("heading", { name: "Partidos", level: 1 }),
     ).toBeVisible();
 
     // Navigate to Classification page (Clasificación)
@@ -39,7 +37,7 @@ test.describe("Site Navigation", () => {
     await page.waitForURL("**/clasificacion");
     await expect(page.url()).toContain("/clasificacion");
     await expect(
-      page.getByRole("heading", { name: /clasificación de la liga/i }).first(),
+      page.getByRole("heading", { name: "Clasificación", level: 1 }),
     ).toBeVisible();
 
     // Navigate to Join page (Únete)
@@ -57,8 +55,7 @@ test.describe("Site Navigation", () => {
 
     // Click on logo to go home - wait for navigation to complete
     await page.locator('header a[href="/"]').click();
-    await page.waitForURL("http://localhost:3000/");
-    await expect(page.url()).toBe("http://localhost:3000/");
+    await expect(page).toHaveURL("/");
   });
 
   test("should have responsive navigation menu", async ({ page }) => {

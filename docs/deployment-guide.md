@@ -31,10 +31,10 @@ Vercel Analytics and Speed Insights are rendered only when `VERCEL=1`, which Ver
 
 `.github/workflows/ci.yml` runs on PRs to `main` and on pushes to `main` and `staging`. It has two jobs:
 
-- `Tests (Required)` runs lint, type-check, the Vitest suite and the production build. It is the merge gate. Only the build step receives `FOOTBALL_DATA_API_KEY`.
-- `Quality Checks (Non-blocking)` runs the coverage report and uploads it to Codecov.
+- `Tests (Required)` runs lint, type-check, the Vitest suite with coverage (failing below the thresholds in `vitest.config.ts`), and the production build. It uploads coverage to Codecov and is the merge gate. Only the build step receives `FOOTBALL_DATA_API_KEY`.
+- `E2E (Playwright)` builds the site and runs the Playwright suite in Chromium against `next start`. It runs without the football-data.org key, so every page must render when the API is unavailable. It is not a required check.
 
-Playwright E2E tests are not run in CI. GitHub's default CodeQL setup runs separately, and `.github/workflows/osv-scanner.yml` scans dependencies for known vulnerabilities. The Vercel preview deploy is non-blocking but useful for a manual check.
+GitHub's default CodeQL setup runs separately, and `.github/workflows/osv-scanner.yml` scans dependencies for known vulnerabilities. The Vercel preview deploy is non-blocking but useful for a manual check.
 
 Other workflows:
 

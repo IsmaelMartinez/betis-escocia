@@ -154,7 +154,7 @@ All routes are anonymous; there is no auth context.
 
 - All specs target public routes; no auth setup is required.
 - Base URL defaults to `http://localhost:3000`; set `PLAYWRIGHT_BASE_URL` to test another environment.
-- CI does not run the E2E suite; run it locally.
+- CI runs the suite in the `E2E (Playwright)` job against a production build without the football-data.org key, so pages must render an unavailable state when the API fails.
 
 ## Environment Setup
 
@@ -190,3 +190,21 @@ claude mcp add repo-butler node /path/to/repo-butler/src/mcp.js
 ```
 
 Available tools: `get_health_tier`, `get_campaign_status`, `query_portfolio`, `get_snapshot_diff`, `get_governance_findings`.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

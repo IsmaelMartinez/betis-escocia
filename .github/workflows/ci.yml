@@ -27,8 +27,19 @@ jobs:
         run: npm run lint
       - name: Run type checking
         run: npm run type-check
-      - name: Run unit and integration tests
-        run: npm test
+      # Runs every test once and fails if coverage drops below the
+      # thresholds in vitest.config.ts.
+      - name: Run unit and integration tests with coverage
+        run: npm run test:coverage
+      - name: Upload coverage to Codecov
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          file: ./coverage/lcov.info
+          fail_ci_if_error: false
+        env:
+          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
       - name: Build project
         # The key is given to the build alone. Installing dependencies,
         # linting and the tests (which mock the API) never see it.
@@ -36,13 +47,13 @@ jobs:
           FOOTBALL_DATA_API_KEY: ${{ secrets.FOOTBALL_DATA_API_KEY }}
         run: npm run build
 
-  # Non-blocking checks that provide feedback but don't block merge
-  quality:
-    name: Quality Checks (Non-blocking)
+  # Browser tests against a production build. They run without the
+  # football-data.org key on purpose: every page must render either way.
+  e2e:
+    name: E2E (Playwright)
     runs-on: ubuntu-latest
     permissions:
       contents: read        # Read repository contents
-    continue-on-error: true
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Setup Node.js
@@ -52,15 +63,19 @@ jobs:
           cache: "npm"
       - name: Install dependencies
         run: npm ci
-      - name: Generate test coverage
-        run: npm run test:coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Build project
+        run: npm run build
+      - name: Run Playwright tests
+        run: npm run test:e2e
+      - name: Upload report
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          file: ./coverage/lcov.info
-          fail_ci_if_error: false
-        env:
-          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7
 
   # NOTE: Production deployment is handled by Vercel's automatic GitHub
   # integration. The CI pipeline runs tests and quality checks; deploys

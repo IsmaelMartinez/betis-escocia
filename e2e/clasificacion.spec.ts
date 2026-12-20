@@ -12,7 +12,14 @@ test.describe("Clasificacion Page Happy Path", () => {
     await expect(
       page.getByRole("heading", { name: "Clasificación", level: 1 }),
     ).toBeVisible();
-    await expect(page.getByText("La Liga")).toBeVisible();
+    await expect(page.getByText("La Liga", { exact: true })).toBeVisible();
+
+    // Either the table or the "unavailable" notice, depending on whether
+    // football-data.org answered; never React's raw error text.
+    await expect(
+      page.getByRole("table").or(page.getByText("Clasificación no disponible")),
+    ).toBeVisible();
+    await expect(page.getByText(/Minified React error/)).toHaveCount(0);
 
     // 2.3.4 Ensure no console errors or network failures on page load
     page.on("console", (msg) => {

@@ -1,8 +1,6 @@
 import { test, expect } from "./fixtures";
 
-// TODO: Re-enable these tests when NEXT_PUBLIC_FEATURE_PARTIDOS is enabled in CI environment
-// These tests require the partidos feature flag to be enabled
-test.describe.skip("Partidos Page Happy Path", () => {
+test.describe("Partidos Page Happy Path", () => {
   test("should load successfully and display key elements", async ({
     page,
   }) => {
@@ -12,10 +10,10 @@ test.describe.skip("Partidos Page Happy Path", () => {
 
     // 2.4.2 Assert visibility of key elements
     await expect(
-      page.locator("h1", { hasText: "Partidos" }),
+      page.getByRole("heading", { name: "Partidos", level: 1 }),
     ).toBeVisible();
     await expect(
-      page.getByText("Todos los partidos en el Polwarth Tavern"),
+      page.getByRole("heading", { name: "Todos los Partidos", level: 2 }),
     ).toBeVisible();
 
     // 2.4.4 Ensure no console errors or network failures on page load
