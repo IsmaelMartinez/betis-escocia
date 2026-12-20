@@ -39,7 +39,7 @@ Playwright E2E tests are not run in CI. GitHub's default CodeQL setup runs separ
 Other workflows:
 
 - `dependabot-auto-merge.yml` enables auto-merge on Dependabot PRs that are patch or minor updates of development dependencies. Runtime dependencies and GitHub Actions updates wait for a person.
-- `refresh-standings.yml` ("Standings health check") requests `/api/standings` on the production site every day at 06:00 UTC and fails if the response is not HTTP 200 or the table does not have 20 teams.
+- `refresh-standings.yml` ("Standings health check") requests `/api/standings` on the production site every day at 06:00 UTC and fails if the response is not HTTP 200, the table does not have exactly 20 teams, or the table is more than three hours old after one retry. The last check is what catches an expired API key, because the cache keeps serving the last good table.
 - `release.yml` (added by Repo Butler) cuts a patch release twice a month if the latest release is at least 60 days old and there are new commits.
 
 ## Caching

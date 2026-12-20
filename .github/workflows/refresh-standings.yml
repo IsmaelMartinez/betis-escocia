@@ -1,9 +1,11 @@
 name: Standings health check
 
-# Calls the production standings endpoint once a day. A request after the
-# cache window has lapsed also warms the cache for the first visitor. The job
-# fails if the endpoint is down or returns an empty table, which is how an
-# expired API key or a football-data.org change shows up.
+# Calls the production standings endpoint once a day and fails when the
+# endpoint is down, the table does not have 20 teams, or the table is stale.
+# The cache keeps serving the last good table when football-data.org fails
+# (an expired API key, for example), so staleness is what reveals an outage.
+# A request after the cache window starts a background refresh, so a stale
+# first answer gets one retry before it counts as a failure.
 
 on:
   schedule:
@@ -17,21 +19,45 @@ jobs:
   check-standings:
     name: Check La Liga standings
     runs-on: ubuntu-latest
+    env:
+      URL: https://betis-escocia.vercel.app/api/standings
+      # The cache window is 1 h; allow a few windows of slack.
+      MAX_AGE_SECONDS: 10800
     steps:
       - name: Request /api/standings
         run: |
           set -euo pipefail
-          HTTP_CODE=$(curl -s -o response.json -w "%{http_code}" "https://betis-escocia.vercel.app/api/standings")
-          echo "HTTP status: $HTTP_CODE"
-          if [ "$HTTP_CODE" -ne 200 ]; then
-            echo "::error::Standings endpoint returned HTTP $HTTP_CODE"
-            exit 1
+
+          check() {
+            HTTP_CODE=$(curl -s -o response.json -w "%{http_code}" "$URL")
+            echo "HTTP status: $HTTP_CODE"
+            if [ "$HTTP_CODE" -ne 200 ]; then
+              echo "::error::Standings endpoint returned HTTP $HTTP_CODE"
+              exit 1
+            fi
+            TEAMS=$(jq -r '.data.standings.table | length' response.json)
+            UPDATED=$(jq -r '.data.lastUpdated // empty' response.json)
+            echo "Teams in table: $TEAMS"
+            echo "Last fetched from football-data.org: ${UPDATED:-unknown}"
+            if [ "$TEAMS" -ne 20 ]; then
+              echo "::error::Standings table has $TEAMS teams, expected 20"
+              exit 1
+            fi
+            if [ -z "$UPDATED" ]; then
+              echo "::error::Response has no lastUpdated timestamp"
+              exit 1
+            fi
+            AGE=$(( $(date +%s) - $(date -d "$UPDATED" +%s) ))
+            echo "Age: ${AGE}s"
+          }
+
+          check
+          if [ "$AGE" -gt "$MAX_AGE_SECONDS" ]; then
+            echo "Table is stale; waiting for the background refresh."
+            sleep 30
+            check
           fi
-          TEAMS=$(jq -r '.data.standings.table | length' response.json)
-          UPDATED=$(jq -r '.data.lastUpdated // "unknown"' response.json)
-          echo "Teams in table: $TEAMS"
-          echo "Last fetched from football-data.org: $UPDATED"
-          if [ "$TEAMS" -lt 20 ]; then
-            echo "::error::Standings table has $TEAMS teams, expected 20"
+          if [ "$AGE" -gt "$MAX_AGE_SECONDS" ]; then
+            echo "::error::Standings were last fetched ${AGE}s ago; football-data.org may be failing (check FOOTBALL_DATA_API_KEY)"
             exit 1
           fi

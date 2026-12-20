@@ -55,11 +55,20 @@ describe("getCachedStandings", () => {
     expect(Number.isNaN(Date.parse(result.lastUpdated))).toBe(false);
   });
 
-  it("throws when the upstream has no table, so the failure is not cached", async () => {
-    getLaLigaStandings.mockResolvedValue(null);
+  it.each([
+    [
+      "an empty table, which is how the service reports a failure",
+      { table: [] },
+    ],
+    ["nothing", null],
+  ])(
+    "throws when the upstream returns %s, so it is not cached",
+    async (_label, response) => {
+      getLaLigaStandings.mockResolvedValue(response);
 
-    await expect(getCachedStandings()).rejects.toThrow(
-      "No se pudieron obtener las clasificaciones",
-    );
-  });
+      await expect(getCachedStandings()).rejects.toThrow(
+        "No se pudieron obtener las clasificaciones",
+      );
+    },
+  );
 });
