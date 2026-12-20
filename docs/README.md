@@ -1,28 +1,18 @@
 # Documentation Index
 
-Welcome to the Peña Bética Escocesa website documentation.
+## Guides
 
-## Quick Start
+- [Developer Guide](developer-guide.md): setup, architecture and code patterns
+- [Testing Guide](testing-guide.md): how the test suites are organised
+- [Deployment Guide](deployment-guide.md): Vercel, CI, environment variables and caching
+- [Design System](design-system.md): colours, typography, patterns and components
 
-- **[Roadmap](roadmap.md)** - Project roadmap with priorities, status, and future plans
-- **[Developer Guide](developer-guide.md)** - Complete development guide with setup, architecture, and workflows
-- **[Testing Guide](testing-guide.md)** - Testing strategies, patterns, and best practices
+## Reference
 
-## Architecture & Decisions
+- [ADRs](adr/README.md): architecture decision records
+- [Security](security/SECURITY.md): headers, input validation and the `/votacion` protections
+- [football-data.org integration](api/football-data-api-implementation.md): endpoints, caching and limits
+- [Roadmap](roadmap.md): recent work and ideas
+- [Rediseño](redesign/README.md): screenshots of the redesign proposals being voted on (in Spanish)
 
-- **[ADRs](adr/)** - Architecture Decision Records documenting key technical choices
-- **[Security](security/)** - Security implementation and guidelines
-
-## Specialized Topics
-
-- **[API Documentation](api/)** - API integration patterns and limitations
-- **[Development](development/)** - Development-specific documentation
-- **[Research](research/)** - Research notes and analysis
-
-## External Resources
-
-- **[Templates](templates/)** - Documentation and workflow templates
-
----
-
-For project overview and AI agent instructions, see [AGENTS.md](../AGENTS.md) in the project root.
+For a project overview aimed at AI coding agents, see [AGENTS.md](../AGENTS.md) in the project root.

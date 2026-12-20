@@ -2,7 +2,7 @@
 
 This document is a brainstorming space for future features. Current and in-progress work lives in [`docs/roadmap.md`](../docs/roadmap.md); this file is intentionally forward-looking only.
 
-## 📋 **Quick Status Overview** (Last updated: 2026-05-17)
+## 📋 **Quick Status Overview** (Last updated: 2026-12-19)
 
 | Category           | Status         |
 | ------------------ | -------------- |
@@ -10,7 +10,7 @@ This document is a brainstorming space for future features. Current and in-progr
 | Community Profiles | ❌ Not started |
 | La Porra           | ❌ Idea only   |
 | E-commerce         | ❌ Idea only   |
-| Voting System      | ❌ Idea only   |
+| Voting System      | Partly built   |
 | i18n               | ❌ Idea only   |
 
 The RSVP, Contact, Dashboard, GDPR, OneSignal admin-notification, and Daily Trivia surfaces that previously appeared here were removed from the codebase during the 2026-05 static-site simplification. If any of them come back in the future, re-introduce them as fresh ideas below.
@@ -43,6 +43,7 @@ The RSVP, Contact, Dashboard, GDPR, OneSignal admin-notification, and Daily Triv
 ### Voting System
 
 - Let Peña members vote on collection items (e.g. t-shirts).
+- An anonymous vote already exists for the website redesign (`/votacion`, December 2026). Its ballot and comment storage in `src/lib/votacion/` could be reused for other votes.
 
 ## 🌍 **Multi-language Support**
 

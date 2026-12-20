@@ -28,7 +28,7 @@ Accepted
 tests/
 ├── unit/           # Vitest unit tests
 ├── integration/    # Vitest integration tests (API routes)
-└── helpers/        # Test utilities
+└── setup.ts        # Global Vitest setup
 
 e2e/                # Playwright E2E tests
 ```
@@ -38,13 +38,10 @@ e2e/                # Playwright E2E tests
 ```bash
 npm test              # Vitest unit & integration
 npm run test:watch    # Vitest watch mode
-npm run test:coverage # Coverage report (80% threshold)
+npm run test:coverage # Coverage report
 npm run test:e2e      # Playwright E2E tests
 ```
 
 ## Coverage Thresholds
 
-- Lines: 80%
-- Functions: 80%
-- Branches: 80%
-- Statements: 80%
+The original target was 80% for lines, functions, branches and statements. The thresholds actually enforced are the ones in `vitest.config.ts`.

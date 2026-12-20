@@ -12,7 +12,7 @@ alwaysApply: false
 
 ## Description
 
-Guidelines for debugging the Peña Bética Escocesa site. The site is a public static page with two football-data.org-backed API routes; most classical web-app failure modes (auth, RLS, form abuse) do not apply.
+Guidelines for debugging the Peña Bética Escocesa site. The site is a public static page with two football-data.org-backed API routes, so most classical web-app failure modes (auth, RLS) do not apply. The exception is the anonymous vote at `/votacion`, which stores data in Upstash Redis.
 
 ## Relevant files
 
@@ -34,9 +34,17 @@ Guidelines for debugging the Peña Bética Escocesa site. The site is a public s
 #### football-data.org API errors
 
 - **403 / 401**: `FOOTBALL_DATA_API_KEY` missing or invalid. Verify the value in `.env.local` (local dev) or the Vercel project's Environment Variables panel (prod).
-- **429**: rate-limited. `FootballDataService` already wraps axios with `axios-rate-limit`; if you're seeing this you have probably set `API_RATE_LIMIT_PER_MINUTE` too high or you're running multiple instances against the same key.
+- **429**: rate-limited. `FootballDataService` wraps axios with `axios-rate-limit` at 10 requests per minute, but the limit is per instance. If you see this, several instances are probably sharing the same key, or something is calling the service without going through the cache.
 - **Empty match list**: the season parameter expects the _start_ year of the season (e.g. `2025` for the 2025-2026 season). See `getCurrentFootballSeason()` in `footballDataService.ts`.
-- **Stale data after deploy**: `/api/matches` caches at 30 min via route-segment `revalidate`; `/api/standings` caches at 24 h via `unstable_cache` (tag `"la-liga-standings"`). For matches, wait for the cache window or hit the route with a different query to force a fresh segment; for standings, call `revalidateTag("la-liga-standings")` from a server action to force a refresh in code.
+- **Stale data after deploy**: both caches use `unstable_cache`. Match lists are cached for 30 min and the match-page lookup for 10 min (tag `"betis-matches"`, in `src/lib/matches/cachedMatches.ts`); standings are cached for 24 h (tag `"la-liga-standings"`). Wait for the window, or call `revalidateTag(...)` with the tag from server code.
+- **Match page shows "not found"**: `/partidos/[matchId]` only resolves ids that are in the cached list of Betis La Liga fixtures (current season, the previous one and 2023).
+
+#### `/votacion` errors
+
+- **Voting disabled, proposals still shown**: the Redis credentials (`KV_REST_API_URL`, `KV_REST_API_TOKEN`) are missing.
+- **403 on a vote or comment**: voting is closed (`VOTACION_CERRADA=true`), or the browser reported the request as cross-site.
+- **429**: the per-address rate limit or the daily cap was reached. See `src/app/api/votacion/route.ts`.
+- **Votes seem to have disappeared**: check `VOTACION_RONDA`. Each round has its own Redis keys.
 
 ### Troubleshooting sections in existing documentation
 
