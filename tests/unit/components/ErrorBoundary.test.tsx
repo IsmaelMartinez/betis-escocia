@@ -1,12 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import React from "react";
-import {
-  ErrorBoundary,
-  withErrorBoundary,
-  ApiErrorBoundary,
-  MatchCardErrorBoundary,
-} from "@/components/ErrorBoundary";
+import { ErrorBoundary, ApiErrorBoundary } from "@/components/ErrorBoundary";
 
 // Mock ErrorBoundaryFallback
 vi.mock("@/components/ErrorMessage", () => ({
@@ -172,76 +167,6 @@ describe("ErrorBoundary", () => {
   });
 });
 
-describe("withErrorBoundary HOC", () => {
-  let consoleErrorSpy: any;
-
-  beforeEach(() => {
-    consoleErrorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
-  });
-
-  afterEach(() => {
-    consoleErrorSpy.mockRestore();
-  });
-
-  it("wraps component with error boundary", () => {
-    const WrappedComponent = withErrorBoundary(ThrowError);
-
-    render(<WrappedComponent shouldThrow={false} />);
-
-    expect(screen.getByTestId("success-component")).toBeInTheDocument();
-  });
-
-  it("catches errors in wrapped component", () => {
-    const WrappedComponent = withErrorBoundary(ThrowError);
-
-    render(
-      <WrappedComponent shouldThrow={true} errorMessage="HOC error test" />,
-    );
-
-    expect(screen.getByTestId("error-boundary-fallback")).toBeInTheDocument();
-    expect(screen.getByTestId("error-message")).toHaveTextContent(
-      "HOC error test",
-    );
-  });
-
-  it("uses custom fallback when provided", () => {
-    const WrappedComponent = withErrorBoundary(ThrowError, CustomFallback);
-
-    render(
-      <WrappedComponent
-        shouldThrow={true}
-        errorMessage="HOC custom fallback"
-      />,
-    );
-
-    expect(screen.getByTestId("custom-fallback")).toBeInTheDocument();
-    expect(screen.getByTestId("custom-error-message")).toHaveTextContent(
-      "Custom: HOC custom fallback",
-    );
-  });
-
-  it("sets correct displayName", () => {
-    const TestComponent = () => <div>Test</div>;
-    TestComponent.displayName = "TestComponent";
-
-    const WrappedComponent = withErrorBoundary(TestComponent);
-
-    expect(WrappedComponent.displayName).toBe(
-      "withErrorBoundary(TestComponent)",
-    );
-  });
-
-  it("uses component name when displayName is not available", () => {
-    const TestComponent = () => <div>Test</div>;
-
-    const WrappedComponent = withErrorBoundary(TestComponent);
-
-    expect(WrappedComponent.displayName).toBe(
-      "withErrorBoundary(TestComponent)",
-    );
-  });
-});
-
 describe("ApiErrorBoundary", () => {
   let consoleErrorSpy: any;
 
@@ -313,89 +238,6 @@ describe("ApiErrorBoundary", () => {
 
     const button = screen.getByText("Intentar de nuevo");
     expect(button).toHaveClass("bg-red-600", "hover:bg-red-700", "text-white");
-  });
-});
-
-describe("MatchCardErrorBoundary", () => {
-  let consoleErrorSpy: any;
-
-  beforeEach(() => {
-    consoleErrorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
-  });
-
-  afterEach(() => {
-    consoleErrorSpy.mockRestore();
-  });
-
-  it("renders children when no error occurs", () => {
-    render(
-      <MatchCardErrorBoundary>
-        <ThrowError shouldThrow={false} />
-      </MatchCardErrorBoundary>,
-    );
-
-    expect(screen.getByTestId("success-component")).toBeInTheDocument();
-  });
-
-  it("displays match card specific error fallback on error", () => {
-    render(
-      <MatchCardErrorBoundary>
-        <ThrowError shouldThrow={true} errorMessage="Match card error" />
-      </MatchCardErrorBoundary>,
-    );
-
-    expect(screen.getByText("Error al mostrar el partido")).toBeInTheDocument();
-    expect(screen.getByText("Reintentar")).toBeInTheDocument();
-  });
-
-  it("provides retry button functionality", () => {
-    render(
-      <MatchCardErrorBoundary>
-        <ThrowError
-          shouldThrow={true}
-          errorMessage="Match card recovery test"
-        />
-      </MatchCardErrorBoundary>,
-    );
-
-    expect(screen.getByText("Error al mostrar el partido")).toBeInTheDocument();
-
-    // Verify retry button exists and is clickable
-    const retryButton = screen.getByText("Reintentar");
-    expect(retryButton).toBeInTheDocument();
-    expect(retryButton.tagName).toBe("BUTTON");
-  });
-
-  it("applies correct match card styling classes", () => {
-    render(
-      <MatchCardErrorBoundary>
-        <ThrowError shouldThrow={true} errorMessage="Match card styling test" />
-      </MatchCardErrorBoundary>,
-    );
-
-    // Find the outermost container by looking for the classes directly
-    const containers = document.querySelectorAll("div");
-    const matchCardContainer = Array.from(containers).find(
-      (div) =>
-        div.classList.contains("bg-white") &&
-        div.classList.contains("rounded-lg") &&
-        div.classList.contains("shadow-md"),
-    );
-
-    expect(matchCardContainer).toHaveClass(
-      "bg-white",
-      "rounded-lg",
-      "shadow-md",
-      "border",
-      "border-red-200",
-    );
-
-    const button = screen.getByText("Reintentar");
-    expect(button).toHaveClass(
-      "bg-red-100",
-      "hover:bg-red-200",
-      "text-red-800",
-    );
   });
 });
 
@@ -493,23 +335,5 @@ describe("Error boundary accessibility", () => {
     // Check for actionable button
     const button = screen.getByText("Intentar de nuevo");
     expect(button.tagName).toBe("BUTTON");
-  });
-
-  it("includes proper ARIA information in match card errors", () => {
-    render(
-      <MatchCardErrorBoundary>
-        <ThrowError
-          shouldThrow={true}
-          errorMessage="Match card accessibility"
-        />
-      </MatchCardErrorBoundary>,
-    );
-
-    // Check button is accessible
-    const button = screen.getByText("Reintentar");
-    expect(button.tagName).toBe("BUTTON");
-
-    // Check for descriptive error text
-    expect(screen.getByText("Error al mostrar el partido")).toBeInTheDocument();
   });
 });

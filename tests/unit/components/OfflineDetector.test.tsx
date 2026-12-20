@@ -1,12 +1,8 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, fireEvent, act } from "@testing-library/react";
 import { renderHook } from "@testing-library/react";
-import OfflineDetector, {
-  OfflineMessage,
-  useOnlineStatus,
-  useOfflineMessage,
-  OfflineAwareError,
-} from "@/components/OfflineDetector";
+import OfflineDetector, { OfflineMessage } from "@/components/OfflineDetector";
+import { useOnlineStatus } from "@/hooks/useOnlineStatus";
 
 // Store original navigator
 const originalNavigator = global.navigator;
@@ -213,198 +209,6 @@ describe("useOnlineStatus", () => {
   });
 });
 
-describe("useOfflineMessage", () => {
-  describe("Basic functionality", () => {
-    it("returns isOnline status", () => {
-      mockNavigator(true);
-
-      const { result } = renderHook(() => useOfflineMessage());
-
-      expect(result.current.isOnline).toBe(true);
-    });
-
-    it("provides getOfflineMessage function", () => {
-      const { result } = renderHook(() => useOfflineMessage());
-
-      expect(result.current.getOfflineMessage).toBeInstanceOf(Function);
-    });
-  });
-
-  describe("Offline message generation", () => {
-    it("returns null when online", () => {
-      mockNavigator(true);
-
-      const { result } = renderHook(() => useOfflineMessage());
-
-      expect(result.current.getOfflineMessage()).toBeNull();
-      expect(result.current.getOfflineMessage("matches")).toBeNull();
-      expect(result.current.getOfflineMessage("general")).toBeNull();
-    });
-
-    it("returns general message when offline without context", () => {
-      mockNavigator(false);
-
-      const { result } = renderHook(() => useOfflineMessage());
-
-      expect(result.current.getOfflineMessage()).toBe(
-        "Sin conexión a internet. Mostrando información guardada.",
-      );
-    });
-
-    it("returns general message when offline with general context", () => {
-      mockNavigator(false);
-
-      const { result } = renderHook(() => useOfflineMessage());
-
-      expect(result.current.getOfflineMessage("general")).toBe(
-        "Sin conexión a internet. Mostrando información guardada.",
-      );
-    });
-
-    it("returns matches-specific message when offline with matches context", () => {
-      mockNavigator(false);
-
-      const { result } = renderHook(() => useOfflineMessage());
-
-      expect(result.current.getOfflineMessage("matches")).toBe(
-        "No hay conexión a internet. Los partidos mostrados pueden no estar actualizados.",
-      );
-    });
-  });
-});
-
-describe("OfflineAwareError", () => {
-  describe("Online behavior", () => {
-    beforeEach(() => {
-      mockNavigator(true);
-    });
-
-    it("renders nothing when online and no error", () => {
-      const { container } = render(<OfflineAwareError />);
-
-      expect(container.firstChild).toBeNull();
-    });
-
-    it("renders error message when online and error exists", () => {
-      const testError = new Error("Test error message");
-
-      render(<OfflineAwareError error={testError} />);
-
-      expect(screen.getByText("Test error message")).toBeInTheDocument();
-      expect(screen.getByText("Test error message").closest("div")).toHaveClass(
-        "bg-red-50",
-        "border",
-        "border-red-200",
-      );
-    });
-
-    it("renders custom message when online", () => {
-      render(<OfflineAwareError message="Custom error message" />);
-
-      expect(screen.getByText("Custom error message")).toBeInTheDocument();
-    });
-
-    it("renders retry button when onRetry is provided and online", () => {
-      const onRetry = vi.fn();
-
-      render(
-        <OfflineAwareError message="Error with retry" onRetry={onRetry} />,
-      );
-
-      const retryButton = screen.getByText("Intentar de nuevo");
-      expect(retryButton).toBeInTheDocument();
-
-      fireEvent.click(retryButton);
-      expect(onRetry).toHaveBeenCalledTimes(1);
-    });
-  });
-
-  describe("Offline behavior", () => {
-    beforeEach(() => {
-      mockNavigator(false);
-    });
-
-    it("renders offline message instead of error when offline", () => {
-      const testError = new Error("This error should not show");
-
-      render(<OfflineAwareError error={testError} />);
-
-      expect(
-        screen.getByText(
-          "Sin conexión a internet. Mostrando información guardada.",
-        ),
-      ).toBeInTheDocument();
-      expect(
-        screen.queryByText("This error should not show"),
-      ).not.toBeInTheDocument();
-    });
-
-    it("renders matches-specific offline message when offline with matches context", () => {
-      const testError = new Error("Match error");
-
-      render(<OfflineAwareError error={testError} context="matches" />);
-
-      expect(
-        screen.getByText(
-          "No hay conexión a internet. Los partidos mostrados pueden no estar actualizados.",
-        ),
-      ).toBeInTheDocument();
-      expect(screen.queryByText("Match error")).not.toBeInTheDocument();
-    });
-
-    it("applies offline styling when offline", () => {
-      render(<OfflineAwareError message="Error" />);
-
-      const offlineMessage = screen.getByText(
-        "Sin conexión a internet. Mostrando información guardada.",
-      );
-      expect(offlineMessage.closest("div")).toHaveClass(
-        "bg-amber-50",
-        "border",
-        "border-amber-200",
-      );
-    });
-
-    it("does not render retry button when offline", () => {
-      const onRetry = vi.fn();
-
-      render(<OfflineAwareError message="Error" onRetry={onRetry} />);
-
-      expect(screen.queryByText("Intentar de nuevo")).not.toBeInTheDocument();
-    });
-  });
-
-  describe("Error message priorities", () => {
-    beforeEach(() => {
-      mockNavigator(true);
-    });
-
-    it("prioritizes custom message over error.message", () => {
-      const testError = new Error("Error object message");
-
-      render(
-        <OfflineAwareError
-          error={testError}
-          message="Custom message priority"
-        />,
-      );
-
-      expect(screen.getByText("Custom message priority")).toBeInTheDocument();
-      expect(
-        screen.queryByText("Error object message"),
-      ).not.toBeInTheDocument();
-    });
-
-    it("uses error.message when no custom message provided", () => {
-      const testError = new Error("Error object message only");
-
-      render(<OfflineAwareError error={testError} />);
-
-      expect(screen.getByText("Error object message only")).toBeInTheDocument();
-    });
-  });
-});
-
 describe("OfflineDetector", () => {
   describe("Component integration", () => {
     it("renders nothing when online", () => {
@@ -470,17 +274,6 @@ describe("Accessibility and UX", () => {
       expect(container).toHaveClass("bg-red-600", "text-white");
     });
 
-    it("uses appropriate colors for offline-aware error states", () => {
-      mockNavigator(false);
-
-      render(<OfflineAwareError message="Test" />);
-
-      const container = screen
-        .getByText("Sin conexión a internet. Mostrando información guardada.")
-        .closest("div");
-      expect(container).toHaveClass("bg-amber-50", "border-amber-200");
-    });
-
     it("includes warning icons in appropriate contexts", () => {
       render(<OfflineMessage isOnline={false} />);
 
@@ -492,46 +285,6 @@ describe("Accessibility and UX", () => {
           "M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z",
         ),
       );
-    });
-  });
-
-  describe("Content clarity", () => {
-    it("provides clear messaging for different contexts", () => {
-      mockNavigator(false);
-
-      const { rerender } = render(
-        <OfflineAwareError context="general" message="Error" />,
-      );
-      expect(
-        screen.getByText(
-          "Sin conexión a internet. Mostrando información guardada.",
-        ),
-      ).toBeInTheDocument();
-
-      rerender(<OfflineAwareError context="matches" message="Error" />);
-      expect(
-        screen.getByText(
-          "No hay conexión a internet. Los partidos mostrados pueden no estar actualizados.",
-        ),
-      ).toBeInTheDocument();
-    });
-
-    it("maintains consistent Spanish language usage", () => {
-      mockNavigator(false);
-
-      render(
-        <>
-          <OfflineMessage isOnline={false} />
-          <OfflineAwareError message="Error" />
-          <OfflineAwareError message="Error" context="matches" />
-        </>,
-      );
-
-      // Use getAllByText since we expect multiple matches
-      expect(screen.getAllByText(/Sin conexión a internet/)).toHaveLength(2);
-      expect(
-        screen.getByText(/No hay conexión a internet/),
-      ).toBeInTheDocument();
     });
   });
 });

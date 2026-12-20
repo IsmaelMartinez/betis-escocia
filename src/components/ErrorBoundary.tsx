@@ -54,22 +54,6 @@ export class ErrorBoundary extends React.Component<
   }
 }
 
-// HOC for wrapping components with error boundary
-export function withErrorBoundary<P extends object>(
-  Component: React.ComponentType<P>,
-  fallback?: React.ComponentType<{ error: Error; resetError: () => void }>,
-) {
-  const WrappedComponent = (props: P) => (
-    <ErrorBoundary fallback={fallback}>
-      <Component {...props} />
-    </ErrorBoundary>
-  );
-
-  WrappedComponent.displayName = `withErrorBoundary(${Component.displayName || Component.name})`;
-
-  return WrappedComponent;
-}
-
 // API Error Fallback Component
 function ApiErrorFallback({ resetError }: { readonly resetError: () => void }) {
   return (
@@ -107,42 +91,6 @@ function ApiErrorFallback({ resetError }: { readonly resetError: () => void }) {
   );
 }
 
-// Match Card Error Fallback Component
-function MatchCardErrorFallback({
-  resetError,
-}: {
-  readonly resetError: () => void;
-}) {
-  return (
-    <div className="bg-white rounded-lg shadow-md border border-red-200 p-4">
-      <div className="text-center">
-        <div className="text-red-500 mb-2">
-          <svg
-            className="h-6 w-6 mx-auto"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-            />
-          </svg>
-        </div>
-        <p className="text-sm text-red-700 mb-3">Error al mostrar el partido</p>
-        <button
-          onClick={resetError}
-          className="text-xs bg-red-100 hover:bg-red-200 text-red-800 px-2 py-1 rounded"
-        >
-          Reintentar
-        </button>
-      </div>
-    </div>
-  );
-}
-
 // Specific error boundary for API-related errors
 export function ApiErrorBoundary({
   children,
@@ -150,15 +98,4 @@ export function ApiErrorBoundary({
   readonly children: React.ReactNode;
 }) {
   return <ErrorBoundary fallback={ApiErrorFallback}>{children}</ErrorBoundary>;
-}
-
-// Error boundary for match cards
-export function MatchCardErrorBoundary({
-  children,
-}: {
-  readonly children: React.ReactNode;
-}) {
-  return (
-    <ErrorBoundary fallback={MatchCardErrorFallback}>{children}</ErrorBoundary>
-  );
 }

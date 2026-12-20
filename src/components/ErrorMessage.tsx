@@ -1,7 +1,6 @@
 "use client";
 
 import { AlertCircle, RefreshCw, WifiOff } from "lucide-react";
-import { useOnlineStatus } from "@/hooks/useOnlineStatus";
 
 interface ErrorMessageProps {
   readonly title?: string;
@@ -74,106 +73,6 @@ export default function ErrorMessage({
   );
 }
 
-// Specific error components for common scenarios
-export function ApiErrorMessage({
-  onRetry,
-}: {
-  readonly onRetry?: () => void;
-}) {
-  return (
-    <ErrorMessage
-      title="Error al cargar los datos"
-      message="No pudimos obtener la información de los eventos. Comprueba tu conexión a internet e intenta de nuevo."
-      onRetry={onRetry}
-    />
-  );
-}
-
-export function MatchDataErrorMessage({
-  onRetry,
-}: {
-  readonly onRetry?: () => void;
-}) {
-  return (
-    <ErrorMessage
-      title="Error en los datos del evento"
-      message="Hubo un problema al mostrar la información de este evento. Los datos podrían estar temporalmente no disponibles."
-      onRetry={onRetry}
-    />
-  );
-}
-
-export function NoMatchesMessage() {
-  return (
-    <ErrorMessage
-      type="warning"
-      title="No hay eventos"
-      message="No hay eventos programados para mostrar en este momento. ¡Vuelve pronto para ver las próximas fechas!"
-    />
-  );
-}
-
-export function NoUpcomingMatchesMessage() {
-  return (
-    <ErrorMessage
-      type="warning"
-      title="No hay próximos eventos"
-      message="No hay eventos próximos programados. Mantente atento para futuras fechas del Betis."
-    />
-  );
-}
-
-export function NoRecentMatchesMessage() {
-  return (
-    <ErrorMessage
-      type="warning"
-      title="No hay resultados recientes"
-      message="No se encontraron resultados recientes. Los resultados aparecerán aquí después de los partidos."
-    />
-  );
-}
-
-export function ServerErrorMessage({
-  onRetry,
-}: {
-  readonly onRetry?: () => void;
-}) {
-  return (
-    <ErrorMessage
-      title="Error del servidor"
-      message="El servidor no está disponible en este momento. Intenta de nuevo en unos minutos."
-      onRetry={onRetry}
-    />
-  );
-}
-
-export function RateLimitErrorMessage({
-  onRetry,
-}: {
-  readonly onRetry?: () => void;
-}) {
-  return (
-    <ErrorMessage
-      title="Límite de consultas alcanzado"
-      message="Hemos alcanzado el límite de consultas a la API. Intenta de nuevo en unos minutos."
-      onRetry={onRetry}
-      retryLabel="Intentar más tarde"
-    />
-  );
-}
-
-export function OfflineMessage({ onRetry }: { readonly onRetry?: () => void }) {
-  return (
-    <ErrorMessage
-      type="offline"
-      title="Sin conexión"
-      message="Parece que no tienes conexión a internet. Comprueba tu conexión e intenta de nuevo."
-      onRetry={onRetry}
-      retryLabel="Comprobar conexión"
-    />
-  );
-}
-
 // Error boundary fallback component
 export function ErrorBoundaryFallback({
   error,
@@ -192,24 +91,6 @@ export function ErrorBoundaryFallback({
           retryLabel="Recargar página"
           className="text-center"
         />
-      </div>
-    </div>
-  );
-}
-
-// Network status component
-export function NetworkStatus() {
-  const isOnline = useOnlineStatus();
-
-  if (isOnline) return null;
-
-  return (
-    <div className="fixed top-0 left-0 right-0 z-50">
-      <div className="bg-red-600 text-white px-4 py-2 text-center text-sm">
-        <div className="flex items-center justify-center space-x-2">
-          <WifiOff className="h-4 w-4" />
-          <span>Sin conexión a internet</span>
-        </div>
       </div>
     </div>
   );

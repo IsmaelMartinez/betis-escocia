@@ -1,17 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
-import ErrorMessage, {
-  ApiErrorMessage,
-  MatchDataErrorMessage,
-  NoMatchesMessage,
-  NoUpcomingMatchesMessage,
-  NoRecentMatchesMessage,
-  ServerErrorMessage,
-  RateLimitErrorMessage,
-  OfflineMessage,
-  ErrorBoundaryFallback,
-  NetworkStatus,
-} from "@/components/ErrorMessage";
+import ErrorMessage, { ErrorBoundaryFallback } from "@/components/ErrorMessage";
 
 // Mock lucide-react icons
 vi.mock("lucide-react", () => ({
@@ -194,103 +183,6 @@ describe("ErrorMessage Component", () => {
   });
 });
 
-describe("Specialized Error Components", () => {
-  describe("ApiErrorMessage", () => {
-    it("renders with correct title and message", () => {
-      render(<ApiErrorMessage />);
-
-      expect(screen.getByText("Error al cargar los datos")).toBeInTheDocument();
-      expect(
-        screen.getByText(/No pudimos obtener la información/),
-      ).toBeInTheDocument();
-    });
-
-    it("includes retry functionality when provided", () => {
-      const mockRetry = vi.fn();
-      render(<ApiErrorMessage onRetry={mockRetry} />);
-
-      fireEvent.click(screen.getByRole("button"));
-      expect(mockRetry).toHaveBeenCalled();
-    });
-  });
-
-  describe("MatchDataErrorMessage", () => {
-    it("renders with correct content", () => {
-      render(<MatchDataErrorMessage />);
-
-      expect(
-        screen.getByText("Error en los datos del evento"),
-      ).toBeInTheDocument();
-      expect(
-        screen.getByText(/Hubo un problema al mostrar/),
-      ).toBeInTheDocument();
-    });
-  });
-
-  describe("NoMatchesMessage", () => {
-    it("renders as warning type", () => {
-      render(<NoMatchesMessage />);
-
-      expect(screen.getByText("No hay eventos")).toBeInTheDocument();
-      expect(
-        screen.getByText(/No hay eventos programados/),
-      ).toBeInTheDocument();
-    });
-  });
-
-  describe("NoUpcomingMatchesMessage", () => {
-    it("renders with upcoming matches message", () => {
-      render(<NoUpcomingMatchesMessage />);
-
-      expect(screen.getByText("No hay próximos eventos")).toBeInTheDocument();
-    });
-  });
-
-  describe("NoRecentMatchesMessage", () => {
-    it("renders with recent matches message", () => {
-      render(<NoRecentMatchesMessage />);
-
-      expect(
-        screen.getByText("No hay resultados recientes"),
-      ).toBeInTheDocument();
-    });
-  });
-
-  describe("ServerErrorMessage", () => {
-    it("renders server error content", () => {
-      render(<ServerErrorMessage />);
-
-      expect(screen.getByText("Error del servidor")).toBeInTheDocument();
-      expect(
-        screen.getByText(/El servidor no está disponible/),
-      ).toBeInTheDocument();
-    });
-  });
-
-  describe("RateLimitErrorMessage", () => {
-    it("renders rate limit content with custom retry label", () => {
-      const mockRetry = vi.fn();
-      render(<RateLimitErrorMessage onRetry={mockRetry} />);
-
-      expect(
-        screen.getByText("Límite de consultas alcanzado"),
-      ).toBeInTheDocument();
-      expect(screen.getByText("Intentar más tarde")).toBeInTheDocument();
-    });
-  });
-
-  describe("OfflineMessage", () => {
-    it("renders as offline type with custom retry label", () => {
-      const mockRetry = vi.fn();
-      render(<OfflineMessage onRetry={mockRetry} />);
-
-      expect(screen.getByText("Sin conexión")).toBeInTheDocument();
-      expect(screen.getByText("Comprobar conexión")).toBeInTheDocument();
-      expect(screen.getByTestId("wifi-off-icon")).toBeInTheDocument();
-    });
-  });
-});
-
 describe("ErrorBoundaryFallback", () => {
   it("renders error boundary with error message", () => {
     const mockError = new Error("Test error");
@@ -313,69 +205,5 @@ describe("ErrorBoundaryFallback", () => {
 
     fireEvent.click(screen.getByRole("button"));
     expect(mockReset).toHaveBeenCalled();
-  });
-});
-
-describe("NetworkStatus", () => {
-  beforeEach(() => {
-    // Mock window.navigator.onLine
-    Object.defineProperty(window.navigator, "onLine", {
-      writable: true,
-      value: true,
-    });
-  });
-
-  it("renders nothing when online", () => {
-    render(<NetworkStatus />);
-
-    expect(
-      screen.queryByText("Sin conexión a internet"),
-    ).not.toBeInTheDocument();
-  });
-
-  it("shows offline message when offline", () => {
-    Object.defineProperty(window.navigator, "onLine", {
-      value: false,
-    });
-
-    render(<NetworkStatus />);
-
-    expect(screen.getByText("Sin conexión a internet")).toBeInTheDocument();
-    expect(screen.getByTestId("wifi-off-icon")).toBeInTheDocument();
-  });
-
-  it("responds to online/offline events", () => {
-    const { rerender } = render(<NetworkStatus />);
-
-    // Start online (should not show message)
-    expect(
-      screen.queryByText("Sin conexión a internet"),
-    ).not.toBeInTheDocument();
-
-    // Simulate going offline
-    Object.defineProperty(window.navigator, "onLine", {
-      value: false,
-    });
-    fireEvent(window, new Event("offline"));
-    rerender(<NetworkStatus />);
-
-    expect(screen.getByText("Sin conexión a internet")).toBeInTheDocument();
-
-    // Simulate going back online
-    Object.defineProperty(window.navigator, "onLine", {
-      value: true,
-    });
-    fireEvent(window, new Event("online"));
-    rerender(<NetworkStatus />);
-
-    expect(
-      screen.queryByText("Sin conexión a internet"),
-    ).not.toBeInTheDocument();
-  });
-
-  it("handles server-side rendering safely", () => {
-    // Just test that it renders without window being undefined (simplified)
-    // In a real SSR environment, the component would handle this safely
-    expect(() => render(<NetworkStatus />)).not.toThrow();
   });
 });
