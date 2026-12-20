@@ -19,27 +19,29 @@ export default function UpcomingMatchesWidget({
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const fetchMatches = useCallback(async () => {
-    try {
-      setIsLoading(true);
-      setError(null);
-      const response = await fetch("/api/matches?type=upcoming&live=true");
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
-      }
-      const payload = (await response.json()) as { matches: Match[] };
-      setMatches(
-        (payload.matches ?? [])
-          .slice(0, 2)
-          .map(convertFootballDataMatchToCardProps),
-      );
-    } catch (err) {
-      console.error("Error fetching upcoming matches widget:", err);
-      setError("Error al cargar los próximos partidos");
-    } finally {
-      setIsLoading(false);
-    }
-  }, []);
+  // State starts as loading, so the first load sets state only once the
+  // request settles; a retry shows the loading state again first.
+  const fetchMatches = useCallback(
+    () =>
+      fetch("/api/matches?type=upcoming&live=true")
+        .then(async (response) => {
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+          const payload = (await response.json()) as { matches: Match[] };
+          setMatches(
+            (payload.matches ?? [])
+              .slice(0, 2)
+              .map(convertFootballDataMatchToCardProps),
+          );
+        })
+        .catch((err) => {
+          console.error("Error fetching upcoming matches widget:", err);
+          setError("Error al cargar los próximos partidos");
+        })
+        .finally(() => setIsLoading(false)),
+    [],
+  );
 
   useEffect(() => {
     fetchMatches();
@@ -76,7 +78,11 @@ export default function UpcomingMatchesWidget({
           <div className="text-red-600 text-sm mb-2">⚠️</div>
           <p className="text-red-600 text-sm mb-3">{error}</p>
           <button
-            onClick={() => fetchMatches()}
+            onClick={() => {
+              setIsLoading(true);
+              setError(null);
+              void fetchMatches();
+            }}
             className="text-xs bg-betis-verde hover:bg-betis-verde-dark text-white px-3 py-1 rounded font-medium transition-colors"
           >
             Reintentar

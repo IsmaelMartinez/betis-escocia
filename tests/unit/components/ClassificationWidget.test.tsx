@@ -350,13 +350,11 @@ describe("ClassificationWidget Component", () => {
   });
 
   describe("API integration", () => {
-    it("validates API integration logic exists", async () => {
-      // In mock environment, the component falls back to error state
-      // This test validates that the component has API integration logic
+    it("shows the error state when the request fails", async () => {
+      mockFetch.mockRejectedValueOnce(new Error("offline"));
       render(<ClassificationWidget />);
 
       await waitFor(() => {
-        // Component should show error state in mock environment
         expect(
           screen.getByText(/Error al cargar la clasificación/),
         ).toBeInTheDocument();

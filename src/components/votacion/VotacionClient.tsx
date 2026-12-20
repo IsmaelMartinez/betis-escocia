@@ -1,6 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import Link from "next/link";
 import StyleMockup from "@/components/votacion/StyleMockup";
 import t from "@/components/votacion/theme.module.css";
@@ -33,6 +39,10 @@ const dateFmt = new Intl.DateTimeFormat("es-ES", {
   minute: "2-digit",
 });
 
+// localStorage has no change event for this tab, and the visitor's own edits
+// are kept in state, so there is nothing to subscribe to.
+const subscribeToNothing = () => () => {};
+
 function readStoredName(): string {
   try {
     return window.localStorage.getItem(NAME_KEY) ?? "";
@@ -50,7 +60,16 @@ export default function VotacionClient() {
   const [closed, setClosed] = useState(false);
   const [results, setResults] = useState<Results | null>(null);
   const [ballot, setBallot] = useState<Ballot>(EMPTY_BALLOT);
-  const [name, setName] = useState("");
+  // The remembered name lives in localStorage, which only the browser has:
+  // read it as an external store (empty on the server and during hydration)
+  // until the visitor types their own.
+  const storedName = useSyncExternalStore(
+    subscribeToNothing,
+    readStoredName,
+    () => "",
+  );
+  const [typedName, setTypedName] = useState<string | null>(null);
+  const name = typedName ?? storedName;
   const [notice, setNotice] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
 
@@ -86,7 +105,6 @@ export default function VotacionClient() {
   }, []);
 
   useEffect(() => {
-    setName(readStoredName());
     let cancelled = false;
     fetch("/api/votacion", { cache: "no-store" })
       .then(async (res) => {
@@ -148,27 +166,27 @@ export default function VotacionClient() {
     [],
   );
 
+  // Sends the queued ballot, then whatever was queued while it was in flight,
+  // until nothing is left.
   const flush = useCallback(async () => {
     if (inFlight.current || !pending.current) return;
-    const toSend = pending.current;
-    pending.current = null;
     inFlight.current = true;
     setSaving(true);
-    const reply = await post({ type: "ballot", ballot: toSend });
+    while (pending.current) {
+      const toSend = pending.current;
+      pending.current = null;
+      const reply = await post({ type: "ballot", ballot: toSend });
+      if (reply) {
+        acked.current = toSend;
+        applyReply(reply, true);
+        if (!pending.current) setNotice(pendingNotice.current);
+      } else if (!pending.current) {
+        // Nothing newer is queued: show what is actually saved.
+        setBallot(acked.current);
+      }
+    }
     inFlight.current = false;
-    if (reply) {
-      acked.current = toSend;
-      applyReply(reply, true);
-      if (!pending.current) setNotice(pendingNotice.current);
-    } else if (!pending.current) {
-      // Nothing newer is queued: show what is actually saved.
-      setBallot(acked.current);
-    }
-    if (pending.current) {
-      void flush();
-    } else {
-      setSaving(false);
-    }
+    setSaving(false);
   }, [post, applyReply]);
 
   const changeBallot = (next: Ballot, message = "Voto guardado") => {
@@ -208,7 +226,7 @@ export default function VotacionClient() {
     );
 
   const saveName = (value: string) => {
-    setName(value);
+    setTypedName(value);
     try {
       window.localStorage.setItem(NAME_KEY, value);
     } catch {

@@ -14,6 +14,7 @@ try {
 
   nextConfig = [
     {
+      files: ["**/*.{js,jsx,mjs,cjs,ts,tsx}"],
       plugins: {
         "@next/next": nextPlugin,
         "@typescript-eslint": tsPlugin,
@@ -37,10 +38,11 @@ try {
     },
   ];
 } catch (err) {
-  console.warn(
-    "Failed to load one or more ESLint plugins (e.g., @next/eslint-plugin-next, @typescript-eslint/eslint-plugin, eslint-plugin-react, eslint-plugin-react-hooks). " +
-      "Please ensure all required plugins are installed. Error details:",
-    err,
+  // Without these plugins nothing in src/ would be linted, and lint would
+  // still pass, so fail loudly instead.
+  throw new Error(
+    "Failed to load the ESLint plugins (@next/eslint-plugin-next, @typescript-eslint, eslint-plugin-react, eslint-plugin-react-hooks). Run npm ci.",
+    { cause: err },
   );
 }
 
@@ -74,7 +76,12 @@ const eslintConfig = [
     },
   },
   {
-    files: ["*.config.js", "*.config.ts", "*.config.mjs", "playwright.config.ts"],
+    files: [
+      "*.config.js",
+      "*.config.ts",
+      "*.config.mjs",
+      "playwright.config.ts",
+    ],
     rules: {
       "@typescript-eslint/no-require-imports": "off",
     },
