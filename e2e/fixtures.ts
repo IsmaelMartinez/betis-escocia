@@ -44,8 +44,13 @@ export const test = base.extend<Fixtures>({
     page.on("console", (msg) => {
       if (msg.type() !== "error") return;
       const source = msg.location().url;
-      if (isExpectedWithoutApiKey(source)) return;
-      if (source && expectedErrorPaths.has(pathOf(source))) return;
+      // Only the browser's own report of an expected failing response is
+      // exempt; anything else logged from those URLs still fails the test.
+      const isResourceError = msg.text().startsWith("Failed to load resource");
+      if (isResourceError && source) {
+        if (isExpectedWithoutApiKey(source)) return;
+        if (expectedErrorPaths.has(pathOf(source))) return;
+      }
       problems.push(
         `Console error: ${msg.text()}${source ? ` (${source})` : ""}`,
       );
