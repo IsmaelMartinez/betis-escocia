@@ -25,6 +25,7 @@ import {
  */
 
 export const dynamic = "force-dynamic";
+export const maxDuration = 10;
 
 const COOKIE = "votacion_id";
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 365;

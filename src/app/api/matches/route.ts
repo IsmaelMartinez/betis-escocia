@@ -90,3 +90,4 @@ export const GET = createApiHandler({
 // The route reads the query string, so it is always dynamic; the upstream
 // calls themselves are cached in @/lib/matches/cachedMatches.
 export const dynamic = "force-dynamic";
+export const maxDuration = 10;
