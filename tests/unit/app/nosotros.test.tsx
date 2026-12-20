@@ -86,7 +86,7 @@ describe("Nosotros Page", () => {
       expect(screen.getByText(/todos son bienvenidos/)).toBeInTheDocument();
       expect(
         screen.getByText(
-          /Reconocidos por LaLiga como "bastión" del betismo en Escocia/,
+          /Reconocidos por LaLiga como «bastión» del betismo en Escocia/,
         ),
       ).toBeInTheDocument();
     });

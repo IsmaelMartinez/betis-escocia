@@ -56,8 +56,8 @@ export default function Nosotros() {
               </p>
               <div className="pt-4 border-t border-gray-100">
                 <p className="text-sm italic text-betis-verde-dark">
-                  "La idea vino tomando algo en un pub. Simplemente lo
-                  decidieron así."
+                  «La idea vino tomando algo en un pub. Simplemente lo
+                  decidieron así.»
                 </p>
                 <p className="text-xs text-gray-600 mt-2">— LaLiga oficial</p>
               </div>
@@ -81,11 +81,11 @@ export default function Nosotros() {
               <p className="text-sm">
                 Hemos celebrado ascensos, títulos y momentos únicos juntos.
                 También hemos llorado derrotas y nos hemos consolado con la
-                certeza de que "el año que viene será el nuestro".
+                certeza de que «el año que viene será el nuestro».
               </p>
               <div className="pt-4 border-t border-gray-100">
                 <p className="text-sm font-semibold text-betis-verde-dark">
-                  Reconocidos por LaLiga como "bastión" del betismo en Escocia
+                  Reconocidos por LaLiga como «bastión» del betismo en Escocia
                 </p>
               </div>
             </InfoCard>
