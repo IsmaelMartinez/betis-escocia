@@ -98,7 +98,7 @@ export default function BetisEfemerides() {
 
         {/* Footer tagline */}
         <div className="mt-5 pt-4 border-t border-gray-100">
-          <p className="font-body text-xs text-gray-400 italic text-center">
+          <p className="font-body text-xs text-gray-500 italic text-center">
             Historia del Real Betis Balompié y de Escocia &middot; Manque pierda
           </p>
         </div>

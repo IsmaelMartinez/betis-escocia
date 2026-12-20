@@ -399,10 +399,16 @@ export default function VotacionClient() {
                     type="button"
                     onClick={() => setTryStyle(o.id)}
                     aria-pressed={themeId === o.id}
-                    aria-label={`Probar el estilo ${o.name} en esta página`}
                     className={`${t.sketch} flex justify-center overflow-hidden py-2 transition-opacity hover:opacity-90`}
                   >
-                    <div className="[zoom:0.62]">
+                    {/* The button is named by this hidden text rather than an
+                        aria-label, because the sketch's tiny text would
+                        otherwise count as a visible label that the name does
+                        not match. The sketch itself is decorative. */}
+                    <span className="sr-only">
+                      Probar el estilo {o.name} en esta página
+                    </span>
+                    <div className="[zoom:0.62]" aria-hidden="true">
                       <div className="w-[210px]">
                         <StyleMockup id={o.id} />
                       </div>
@@ -419,7 +425,7 @@ export default function VotacionClient() {
                   </p>
                   <Link
                     href={`/votacion/estilos/${o.id}`}
-                    aria-label={`Ver la portada completa: ${o.name}`}
+                    aria-label={`Ver completa la portada ${o.name}`}
                     className={`${t.accentText} mt-1 text-xs font-semibold underline underline-offset-2`}
                   >
                     Ver completa →

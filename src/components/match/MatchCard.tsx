@@ -169,7 +169,7 @@ const MatchCard: React.FC<MatchCardProps> = (props) => {
             </div>
 
             {/* Score/VS */}
-            <div className="text-2xl font-bold text-gray-400 px-4">
+            <div className="text-2xl font-bold text-gray-500 px-4">
               {getMatchResult()}
             </div>
 
