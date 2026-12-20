@@ -25,6 +25,8 @@ jobs:
         run: npm ci
       - name: Run linting
         run: npm run lint
+      - name: Check formatting
+        run: npm run format:check
       - name: Run type checking
         run: npm run type-check
       # Runs every test once and fails if coverage drops below the

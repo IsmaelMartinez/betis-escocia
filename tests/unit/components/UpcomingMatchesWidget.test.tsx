@@ -13,7 +13,8 @@ vi.mock("@/components/match/MatchCard", () => ({
     status: string;
   }) => ({
     id: match.id,
-    opponent: match.homeTeam.id === 90 ? match.awayTeam.name : match.homeTeam.name,
+    opponent:
+      match.homeTeam.id === 90 ? match.awayTeam.name : match.homeTeam.name,
     date: match.utcDate,
     competition: match.competition.name,
     isHome: match.homeTeam.id === 90,

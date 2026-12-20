@@ -16,6 +16,7 @@ npm run build            # Production build
 npm run start            # Start production server
 npm run lint             # Run ESLint
 npm run type-check       # TypeScript type checking
+npm run format           # Format with Prettier (CI runs npm run format:check)
 ```
 
 ### Testing

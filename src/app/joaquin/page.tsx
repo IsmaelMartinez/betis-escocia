@@ -17,12 +17,7 @@ export const metadata: Metadata = {
 };
 
 type MomentCategory =
-  | "instagram"
-  | "tv"
-  | "vestuario"
-  | "prensa"
-  | "copa"
-  | "despedida";
+  "instagram" | "tv" | "vestuario" | "prensa" | "copa" | "despedida";
 
 interface JoaquinMoment {
   id: number;

@@ -15,7 +15,14 @@ export interface Efemeride {
   /** Descripción chanante del evento */
   description: string;
   /** Categoría temática */
-  category: "titulo" | "gol" | "fichaje" | "fundacion" | "anecdota" | "europa" | "escocia";
+  category:
+    | "titulo"
+    | "gol"
+    | "fichaje"
+    | "fundacion"
+    | "anecdota"
+    | "europa"
+    | "escocia";
 }
 
 /**
