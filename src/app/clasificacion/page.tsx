@@ -1,9 +1,6 @@
 import { Metadata } from "next";
-import {
-  FootballDataService,
-  StandingEntry,
-} from "@/services/footballDataService";
-import axios from "axios";
+import type { StandingEntry } from "@/services/footballDataService";
+import { getCachedStandings } from "@/lib/standings/cachedStandings";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import LoadingSpinner from "@/components/LoadingSpinner";
 import Image from "next/image";
@@ -19,8 +16,9 @@ export const metadata: Metadata = {
 
 // Render at request time. Static prerender would call football-data.org during
 // `next build`, which fails when the workflow lacks the API key — e.g. on
-// Dependabot CI runs that don't get repository secrets. Real-time standings are
-// also a better fit for a fan-facing page than build-pinned data.
+// Dependabot CI runs that don't get repository secrets. The table itself is
+// cached for an hour (see cachedStandings.ts), so rendering per request does
+// not mean an upstream call per request.
 export const dynamic = "force-dynamic";
 
 import {
@@ -143,12 +141,7 @@ function StandingRow({
 
 // Main standings content component
 async function StandingsContent() {
-  const service = new FootballDataService(axios.create());
-  const standings = await service.getLaLigaStandings();
-
-  if (!standings) {
-    throw new Error("No se pudieron cargar las clasificaciones de La Liga");
-  }
+  const { standings } = await getCachedStandings();
 
   const betisEntry = standings.table.find((entry) => entry.team.id === 90);
 

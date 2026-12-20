@@ -36,7 +36,7 @@ Guidelines for debugging the Peña Bética Escocesa site. The site is a public s
 - **403 / 401**: `FOOTBALL_DATA_API_KEY` missing or invalid. Verify the value in `.env.local` (local dev) or the Vercel project's Environment Variables panel (prod).
 - **429**: rate-limited. `FootballDataService` wraps axios with `axios-rate-limit` at 10 requests per minute, but the limit is per instance. If you see this, several instances are probably sharing the same key, or something is calling the service without going through the cache.
 - **Empty match list**: the season parameter expects the _start_ year of the season (e.g. `2025` for the 2025-2026 season). See `getCurrentFootballSeason()` in `footballDataService.ts`.
-- **Stale data after deploy**: both caches use `unstable_cache`. Match lists are cached for 30 min and the match-page lookup for 10 min (tag `"betis-matches"`, in `src/lib/matches/cachedMatches.ts`); standings are cached for 24 h (tag `"la-liga-standings"`). Wait for the window, or call `revalidateTag(...)` with the tag from server code.
+- **Stale data after deploy**: both caches use `unstable_cache`. Match lists are cached for 30 min and the match-page lookup for 10 min (tag `"betis-matches"`, in `src/lib/matches/cachedMatches.ts`); standings are cached for 1 h (tag `"la-liga-standings"`). Wait for the window, or call `revalidateTag(...)` with the tag from server code.
 - **Match page shows "not found"**: `/partidos/[matchId]` only resolves ids that are in the cached list of Betis La Liga fixtures (current season, the previous one and 2023).
 
 #### `/votacion` errors
