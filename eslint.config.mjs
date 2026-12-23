@@ -1,64 +1,29 @@
-import { createRequire } from "module";
+import { defineConfig, globalIgnores } from "eslint/config";
+import nextVitals from "eslint-config-next/core-web-vitals";
+import nextTypescript from "eslint-config-next/typescript";
 
-// Next.js 16 uses a different ESLint config structure
-const require = createRequire(import.meta.url);
-
-// Import Next.js ESLint config
-let nextConfig = [];
-try {
-  const nextPlugin = require("@next/eslint-plugin-next");
-  const tsPlugin = require("@typescript-eslint/eslint-plugin");
-  const tsParser = require("@typescript-eslint/parser");
-  const reactPlugin = require("eslint-plugin-react");
-  const reactHooksPlugin = require("eslint-plugin-react-hooks");
-
-  nextConfig = [
-    {
-      files: ["**/*.{js,jsx,mjs,cjs,ts,tsx}"],
-      plugins: {
-        "@next/next": nextPlugin,
-        "@typescript-eslint": tsPlugin,
-        react: reactPlugin,
-        "react-hooks": reactHooksPlugin,
-      },
-      languageOptions: {
-        parser: tsParser,
-        parserOptions: {
-          ecmaFeatures: {
-            jsx: true,
-          },
-        },
-      },
-      rules: {
-        ...nextPlugin.configs.recommended.rules,
-        ...nextPlugin.configs["core-web-vitals"].rules,
-        ...tsPlugin.configs.recommended.rules,
-        ...reactHooksPlugin.configs.recommended.rules,
-      },
-    },
-  ];
-} catch (err) {
-  // Without these plugins nothing in src/ would be linted, and lint would
-  // still pass, so fail loudly instead.
-  throw new Error(
-    "Failed to load the ESLint plugins (@next/eslint-plugin-next, @typescript-eslint, eslint-plugin-react, eslint-plugin-react-hooks). Run npm ci.",
-    { cause: err },
-  );
-}
-
-const eslintConfig = [
+// The Next.js configs bring their own plugins (Next, React, React Hooks,
+// jsx-a11y, import, typescript-eslint) and match JS and TS files.
+export default defineConfig([
+  ...nextVitals,
+  ...nextTypescript,
   {
-    ignores: [
-      "node_modules/**",
-      ".next/**",
-      "out/**",
-      "build/**",
-      "next-env.d.ts",
-      "coverage/**",
-      ".vitest/**",
-    ],
+    // Next's TypeScript preset lowers these to warnings, and CI runs
+    // `eslint .` with no warning limit, so keep them as errors. The test
+    // overrides below still switch no-unused-vars off for tests.
+    rules: {
+      "@typescript-eslint/no-unused-vars": "error",
+      "@typescript-eslint/no-unused-expressions": "error",
+    },
   },
-  ...nextConfig,
+  globalIgnores([
+    ".next/**",
+    "out/**",
+    "build/**",
+    "next-env.d.ts",
+    "coverage/**",
+    ".vitest/**",
+  ]),
   {
     files: [
       "tests/**/*",
@@ -76,16 +41,9 @@ const eslintConfig = [
     },
   },
   {
-    files: [
-      "*.config.js",
-      "*.config.ts",
-      "*.config.mjs",
-      "playwright.config.ts",
-    ],
+    files: ["*.config.js", "*.config.ts", "*.config.mjs"],
     rules: {
       "@typescript-eslint/no-require-imports": "off",
     },
   },
-];
-
-export default eslintConfig;
+]);
