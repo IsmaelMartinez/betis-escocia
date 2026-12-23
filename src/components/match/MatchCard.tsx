@@ -6,7 +6,8 @@ import Image from "next/image";
 import type { Match, MatchCardProps } from "@/types/match";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
-import { DATETIME_FORMAT } from "@/lib/constants/dateFormats";
+import { DATE_FORMAT, DATETIME_FORMAT } from "@/lib/constants/dateFormats";
+import { HORA_POR_CONFIRMAR, isKickoffConfirmed } from "@/lib/matches/kickoff";
 import {
   getCompetitionBadge,
   getCompetitionDisplayName,
@@ -57,6 +58,9 @@ const MatchCard: React.FC<MatchCardProps> = (props) => {
   // Format date with Spanish locale
   const formatDate = (dateString: string): string => {
     const matchDate = new Date(dateString);
+    if (!isKickoffConfirmed(status)) {
+      return `${format(matchDate, DATE_FORMAT, { locale: es })} · ${HORA_POR_CONFIRMAR}`;
+    }
     return format(matchDate, DATETIME_FORMAT, { locale: es });
   };
 

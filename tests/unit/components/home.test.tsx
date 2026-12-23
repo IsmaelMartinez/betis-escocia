@@ -14,10 +14,11 @@ const match = (
   utcDate: string,
   homeTeam: ReturnType<typeof team>,
   awayTeam: ReturnType<typeof team>,
+  status = "TIMED",
 ) => ({
   id,
   utcDate,
-  status: "SCHEDULED",
+  status,
   homeTeam,
   awayTeam,
   competition: { id: 2014, name: "Primera División" },
@@ -61,6 +62,41 @@ describe("NextMatchCard", () => {
     // Without live=true the route answers from (empty) local data.
     expect(fetchMock).toHaveBeenCalledWith(
       "/api/matches?type=upcoming&live=true",
+    );
+  });
+
+  it("says the time is to be confirmed when LaLiga has not set it", async () => {
+    fetchMock.mockReturnValueOnce(
+      ok({
+        matches: [
+          match(
+            1,
+            "2027-01-17T00:00:00Z",
+            BETIS,
+            team(559, "Deportivo"),
+            "SCHEDULED",
+          ),
+          match(
+            2,
+            "2027-01-24T00:00:00Z",
+            team(86, "Real Madrid"),
+            BETIS,
+            "SCHEDULED",
+          ),
+        ],
+      }),
+    );
+    render(<NextMatchCard />);
+    expect(
+      await screen.findByText("domingo, 17 de enero, hora por confirmar"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("dom, 24 ene, hora por confirmar"),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/00:00/)).toBeNull();
+    const share = screen.getByRole("link", { name: "Compartir por WhatsApp" });
+    expect(decodeURIComponent(share.getAttribute("href")!)).toContain(
+      "(hora por confirmar)",
     );
   });
 

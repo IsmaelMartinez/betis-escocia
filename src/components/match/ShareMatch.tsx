@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Match } from "@/types/match";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
+import { isKickoffConfirmed } from "@/lib/matches/kickoff";
 import { DATE_FORMAT, TIME_FORMAT } from "@/lib/constants/dateFormats";
 
 interface ShareMatchProps {
@@ -37,6 +38,9 @@ export default function ShareMatch({ match, opponent }: ShareMatchProps) {
     if (result) {
       return `¡Real Betis ${result} ${opponent.name}! 🟢⚪ Resultado del ${matchDate} - Peña Bética Escocesa`;
     } else {
+      if (!isKickoffConfirmed(match.status)) {
+        return `Real Betis vs ${opponent.name} 🟢⚪ ${matchDate} (hora por confirmar) - Peña Bética Escocesa`;
+      }
       const matchTime = format(new Date(match.utcDate), TIME_FORMAT, {
         locale: es,
       });
