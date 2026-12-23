@@ -10,7 +10,7 @@ import LoadingSpinner from "@/components/LoadingSpinner";
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
-import CulturalFusionHero from "@/components/hero/CulturalFusionHero";
+import PageHeader from "@/components/layout/PageHeader";
 
 export const metadata: Metadata = {
   title: "Clasificación de La Liga",
@@ -145,32 +145,23 @@ function StandingRow({
 
 function StandingsHero({ betisEntry }: { betisEntry?: StandingEntry }) {
   return (
-    <CulturalFusionHero containerClassName="max-w-4xl">
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-8">
-        <div className="text-center md:text-left flex-1">
-          <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-black mb-6 text-white text-shadow-xl uppercase tracking-tight">
-            Clasificación
-          </h1>
-          <p className="font-accent text-2xl sm:text-3xl text-oro-bright text-shadow-lg italic">
-            La Liga
-          </p>
-        </div>
-
-        {betisEntry && (
-          <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-6 text-center">
-            <div className="font-heading text-sm text-oro-bright mb-2 uppercase tracking-wide">
+    <PageHeader
+      eyebrow="La Liga"
+      title="Clasificación"
+      aside={
+        betisEntry && (
+          <div className="text-center">
+            <p className="text-xs font-bold uppercase tracking-[0.15em] text-tartan-blue">
               Posición Betis
-            </div>
-            <div className="font-display text-5xl font-black text-white mb-2">
+            </p>
+            <p className="font-display text-5xl font-bold text-tartan-green">
               {betisEntry.position}º
-            </div>
-            <div className="font-body text-lg text-white/90">
-              {betisEntry.points} puntos
-            </div>
+            </p>
+            <p className="text-tartan-muted">{betisEntry.points} puntos</p>
           </div>
-        )}
-      </div>
-    </CulturalFusionHero>
+        )
+      }
+    />
   );
 }
 
@@ -323,7 +314,7 @@ async function StandingsPage() {
     <ErrorBoundary>
       <Suspense
         fallback={
-          <div className="min-h-screen bg-gradient-to-b from-betis-verde-pale to-white flex items-center justify-center">
+          <div className="min-h-screen bg-tartan-page flex items-center justify-center">
             <LoadingSpinner />
           </div>
         }

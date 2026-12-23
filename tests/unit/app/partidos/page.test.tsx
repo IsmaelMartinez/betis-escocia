@@ -62,7 +62,7 @@ describe("MatchesPage", () => {
         .getByTestId("betis-position-widget")
         .closest(".sticky");
       expect(stickyContainer).toBeInTheDocument();
-      expect(stickyContainer).toHaveClass("sticky", "top-8");
+      expect(stickyContainer).toHaveClass("sticky", "top-24");
     });
   });
 
@@ -100,16 +100,19 @@ describe("MatchesPage", () => {
   });
 
   describe("Design system consistency", () => {
-    it("should use cultural fusion design patterns", () => {
+    it("uses the Tartán bético frame and no decorative layers", () => {
       const { container } = render(<MatchesPage />);
 
-      expect(container.querySelector(".bg-hero-fusion")).toBeInTheDocument();
-      expect(
-        container.querySelector(".pattern-tartan-navy"),
-      ).toBeInTheDocument();
-      expect(
-        container.querySelector(".pattern-verdiblanco-subtle"),
-      ).toBeInTheDocument();
+      expect(container.querySelector(".bg-tartan")).toBeInTheDocument();
+      for (const old of [
+        ".bg-hero-fusion",
+        ".pattern-tartan-navy",
+        ".pattern-verdiblanco-subtle",
+        ".pattern-tartan-subtle",
+        ".bg-oro-glow",
+      ]) {
+        expect(container.querySelector(old)).not.toBeInTheDocument();
+      }
     });
 
     it("should use typography system classes", () => {
@@ -117,15 +120,6 @@ describe("MatchesPage", () => {
 
       const heading = screen.getByText("Partidos");
       expect(heading).toHaveClass("font-display");
-    });
-
-    it("should use branded background for main content", () => {
-      const { container } = render(<MatchesPage />);
-
-      expect(container.querySelector(".bg-canvas-warm")).toBeInTheDocument();
-      expect(
-        container.querySelector(".pattern-tartan-subtle"),
-      ).toBeInTheDocument();
     });
   });
 

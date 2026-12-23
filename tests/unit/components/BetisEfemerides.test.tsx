@@ -152,13 +152,13 @@ describe("BetisEfemerides", () => {
       expect(root).toHaveClass("rounded-2xl", "shadow-xl");
     });
 
-    it("has the green gradient header", () => {
+    it("has the tartan green header and no pattern corners", () => {
       const { container } = render(<BetisEfemerides />);
 
-      const header = container.querySelector(
-        ".bg-gradient-to-r.from-betis-verde.to-betis-verde-dark",
-      );
-      expect(header).toBeInTheDocument();
+      expect(container.querySelector(".bg-tartan-green")).toBeInTheDocument();
+      expect(
+        container.querySelector(".pattern-verdiblanco-diagonal-subtle"),
+      ).not.toBeInTheDocument();
     });
   });
 });

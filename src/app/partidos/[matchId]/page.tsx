@@ -136,7 +136,7 @@ async function MatchDetailContent({ matchId }: { matchId: number }) {
   const betisHome = isBetisHome(match);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-green-50 to-white">
+    <div className="min-h-screen bg-tartan-page">
       <div className="container mx-auto px-4 py-8">
         {/* Breadcrumb Navigation */}
         <nav className="mb-8" aria-label="Navegación de migas de pan">
@@ -511,7 +511,7 @@ export default async function MatchDetailPage({
     <ErrorBoundary>
       <Suspense
         fallback={
-          <div className="min-h-screen bg-gradient-to-b from-green-50 to-white flex items-center justify-center">
+          <div className="min-h-screen bg-tartan-page flex items-center justify-center">
             <LoadingSpinner />
           </div>
         }

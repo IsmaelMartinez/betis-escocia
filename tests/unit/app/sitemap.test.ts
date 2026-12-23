@@ -40,24 +40,37 @@ describe("sitemap", () => {
   it("emits every public route exactly once", () => {
     const urls = sitemap().map((p) => p.url);
     expect(new Set(urls).size).toBe(urls.length);
-    expect(urls).toEqual(
-      expect.arrayContaining([
+    expect(urls.sort()).toEqual(
+      [
         BASE_URL,
         `${BASE_URL}/partidos`,
         `${BASE_URL}/clasificacion`,
-        `${BASE_URL}/nosotros`,
-        `${BASE_URL}/unete`,
-        `${BASE_URL}/jugadores-historicos`,
-        `${BASE_URL}/joaquin`,
-      ]),
+        `${BASE_URL}/la-pena`,
+        `${BASE_URL}/visita`,
+        `${BASE_URL}/historia`,
+        `${BASE_URL}/en`,
+      ].sort(),
     );
   });
 
-  it("gives /unete a higher priority than the other monthly pages", () => {
+  it("leaves out pages merged in the redesign", () => {
+    const urls = sitemap().map((p) => p.url);
+    for (const old of [
+      "/nosotros",
+      "/unete",
+      "/jugadores-historicos",
+      "/joaquin",
+    ]) {
+      expect(urls).not.toContain(`${BASE_URL}${old}`);
+    }
+  });
+
+  it("ranks La Peña and the visitors' guide above the other monthly pages", () => {
     const pages = sitemap();
-    const unete = pages.find((p) => p.url === `${BASE_URL}/unete`);
-    const nosotros = pages.find((p) => p.url === `${BASE_URL}/nosotros`);
-    expect(unete?.priority).toBe(0.9);
-    expect(nosotros?.priority).toBe(0.8);
+    const p = (path: string) =>
+      pages.find((x) => x.url === `${BASE_URL}${path}`)?.priority;
+    expect(p("/la-pena")).toBe(0.9);
+    expect(p("/visita")).toBe(0.9);
+    expect(p("/historia")).toBe(0.7);
   });
 });
