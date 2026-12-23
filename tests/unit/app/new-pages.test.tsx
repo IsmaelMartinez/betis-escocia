@@ -94,5 +94,9 @@ describe("/en", () => {
       screen.getByRole("link", { name: "Ir a la web en español" }),
     ).toHaveAttribute("href", "/");
     expect(enMetadata.alternates?.languages).toEqual({ es: "/", en: "/en" });
+    // English link text pointing at a Spanish page: hrefLang, not lang.
+    const matches = screen.getByRole("link", { name: "Upcoming matches" });
+    expect(matches).toHaveAttribute("hreflang", "es");
+    expect(matches).not.toHaveAttribute("lang");
   });
 });

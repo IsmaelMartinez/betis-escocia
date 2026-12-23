@@ -58,7 +58,10 @@ describe("NextMatchCard", () => {
       "Real Betis – Sevilla FC",
     );
     expect(screen.getByText("Girona FC – Real Betis")).toBeInTheDocument();
-    expect(fetchMock).toHaveBeenCalledWith("/api/matches?type=upcoming");
+    // Without live=true the route answers from (empty) local data.
+    expect(fetchMock).toHaveBeenCalledWith(
+      "/api/matches?type=upcoming&live=true",
+    );
   });
 
   it("says so when there is no match or the data fails", async () => {

@@ -56,7 +56,9 @@
   /* Primary: Betis Verde (Authentic Real Betis Green) */
   /* Tartán bético palette: saltire blue, vivid Betis green, thistle purple */
   --tartan-blue: #0065bd;
-  --tartan-green: #00954c;
+  /* Betis green darkened for text contrast: white on it 5.1:1, it on the
+     page background 4.7:1. The tartan pattern keeps the vivid #00954c. */
+  --tartan-green: #007f40;
   --tartan-purple: #6b2c91;
   --tartan-navy: #0e1b3d;
   --tartan-page: #f2f5fb;

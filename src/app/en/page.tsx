@@ -63,7 +63,7 @@ export default function EnglishPage() {
           </a>
           <Link
             href="/partidos"
-            lang="es"
+            hrefLang="es"
             className="rounded border-2 border-tartan-blue px-5 py-2.5 font-display font-bold uppercase tracking-wide text-tartan-blue"
           >
             Upcoming matches
@@ -79,7 +79,7 @@ export default function EnglishPage() {
         </div>
         <p className="mt-4 text-sm text-tartan-muted">
           The rest of the site is in Spanish.{" "}
-          <Link href="/" lang="es" className="underline">
+          <Link href="/" lang="es" hrefLang="es" className="underline">
             Ir a la web en español
           </Link>
           .
