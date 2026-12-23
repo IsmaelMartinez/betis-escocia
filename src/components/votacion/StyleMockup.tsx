@@ -1,5 +1,5 @@
 import s from "./mockups.module.css";
-import Thistle from "./Thistle";
+import Thistle from "@/components/Thistle";
 import { TARTAN_BG } from "@/lib/votacion/tartan";
 
 /** Phone sketch of one proposed style, with sample fixtures. Decorative. */

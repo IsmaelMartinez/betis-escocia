@@ -1,71 +1,61 @@
-import React from "react";
-import { render, screen, within, waitFor } from "@testing-library/react";
 import { describe, it, expect, vi } from "vitest";
-import Home from "../../../src/app/page";
+import { render, screen } from "@testing-library/react";
+import Home from "@/app/page";
 
-// Mock components and modules
-vi.mock("@/components/hero/HeroCommunity", () => ({
-  default: vi.fn(() => <div data-testid="mock-hero-community" />),
+vi.mock("@/components/home/NextMatchCard", () => ({
+  default: () => <div data-testid="next-match" />,
 }));
-vi.mock("@/components/match/UpcomingMatchesWidget", () => ({
-  default: vi.fn(() => <div data-testid="mock-upcoming-matches-widget" />),
+vi.mock("@/components/home/StandingsSnippet", () => ({
+  default: () => <div data-testid="standings" />,
 }));
-vi.mock("@/components/widgets/ClassificationWidget", () => ({
-  default: vi.fn(() => <div data-testid="mock-classification-widget" />),
+vi.mock("next/dynamic", () => ({
+  default: () => () => <div data-testid="efemerides" />,
 }));
+
 describe("Home page", () => {
-  it("renders HeroCommunity component", () => {
-    render(<Home />);
-    expect(screen.getByTestId("mock-hero-community")).toBeInTheDocument();
+  it("opens with who we are and the next match in the tartan hero", () => {
+    const { container } = render(<Home />);
+    const hero = container.querySelector("section.bg-tartan");
+    expect(hero).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      "Béticos en Escocia",
+    );
+    // The next match is in the first section, beside the title.
+    expect(hero).toContainElement(screen.getByTestId("next-match"));
+    expect(screen.getByText("No busques más que no hay")).toBeInTheDocument();
   });
 
-  it("renders UpcomingMatchesWidget and ClassificationWidget when features are enabled", async () => {
+  it("links visitors to the guide and newcomers to La Peña", () => {
     render(<Home />);
-    // Wait for dynamic imports to load
-    await waitFor(() => {
-      expect(
-        screen.getByTestId("mock-upcoming-matches-widget"),
-      ).toBeInTheDocument();
-    });
-    await waitFor(() => {
-      expect(
-        screen.getByTestId("mock-classification-widget"),
-      ).toBeInTheDocument();
-    });
+    expect(
+      screen.getByRole("link", { name: "¿Vienes de visita?" }),
+    ).toHaveAttribute("href", "/visita");
+    expect(
+      screen.getByRole("link", { name: "Conoce la peña" }),
+    ).toHaveAttribute("href", "/la-pena");
   });
 
-  it('renders the "Join Us" section with correct text and links', () => {
+  it("keeps standings, «Tal día como hoy», the join steps and photos", () => {
     render(<Home />);
-    // Text is split across lines with <br /> so we check for parts
-    expect(screen.getByText(/¿Estás de visita/i)).toBeInTheDocument();
-    expect(screen.getByText(/en Escocia\?/i)).toBeInTheDocument();
+    expect(screen.getByTestId("standings")).toBeInTheDocument();
+    expect(screen.getByText("Tal día como hoy")).toBeInTheDocument();
+    expect(screen.getByTestId("efemerides")).toBeInTheDocument();
+    for (const step of ["Aparece", "Conéctate", "Disfruta"]) {
+      expect(screen.getByRole("heading", { name: step })).toBeInTheDocument();
+    }
     expect(
-      screen.getByText("¡Ven a ver los partidos con nosotros!"),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText(/Todos los béticos son bienvenidos/i),
-    ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Únete/i })).toBeInTheDocument();
+      screen.getByRole("link", { name: "Ver fotos en Instagram" }),
+    ).toHaveAttribute("href", "https://www.instagram.com/rbetisescocia/");
   });
 
-  it("renders contact info section with correct details", () => {
-    render(<Home />);
-    // Find the "Ubicación" section and query within it
-    const locationSection = screen.getByText("📍 Ubicación").closest("div");
-    expect(locationSection).toBeInTheDocument();
-    expect(
-      within(locationSection!).getByText(/Polwarth Tavern/i),
-    ).toBeInTheDocument();
-
-    // Find the "Ambiente" section and query within it
-    const ambienteSection = screen.getByText("💚 Ambiente").closest("div");
-    expect(ambienteSection).toBeInTheDocument();
-    // Query for the paragraph element that contains the text "100% bético"
-    expect(
-      within(ambienteSection!).getByText(/100% bético/i, { selector: "p" }),
-    ).toBeInTheDocument();
-
-    expect(screen.getByText("⏰ Horarios")).toBeInTheDocument();
-    expect(screen.getByText(/15 min antes del partido/i)).toBeInTheDocument();
+  it("uses no decorative layers", () => {
+    const { container } = render(<Home />);
+    for (const old of [
+      ".bg-hero-fusion",
+      ".bg-oro-glow",
+      ".pattern-tartan-subtle",
+    ]) {
+      expect(container.querySelector(old)).not.toBeInTheDocument();
+    }
   });
 });

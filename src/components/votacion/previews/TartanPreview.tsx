@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Thistle from "@/components/votacion/Thistle";
+import Thistle from "@/components/Thistle";
 import {
   HISTORY,
   JOIN_STEPS,

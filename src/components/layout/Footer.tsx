@@ -1,149 +1,117 @@
+import Link from "next/link";
 import { MapPin, MessageCircle, Camera, Hash, Video } from "lucide-react";
 import BetisLogo from "@/components/BetisLogo";
+import { PRESS_LINKS, PUB, SOCIALS } from "@/lib/constants/pena";
 
-const EXTERNAL_LINKS = [
-  {
-    href: "https://www.betisweb.com/foro/principal/betis-fan-s-of-the-universe/6621126-pena-betica-escocesa-no-busques-mas-que-no-hay",
-    label: "BetisWeb Forum",
-  },
-  {
-    href: "https://beticosenescocia.blogspot.com/",
-    label: "Béticos en Escocia",
-  },
-  {
-    href: "https://www.laliga.com/noticias/conoce-a-la-pena-betica-de-escocia-no-busques-mas-que-no-hay",
-    label: "LaLiga",
-  },
-];
+const ICONS: Record<string, typeof Camera> = {
+  Facebook: MessageCircle,
+  Instagram: Camera,
+  X: Hash,
+  YouTube: Video,
+};
 
-const SOCIAL_LINKS = [
-  {
-    href: "https://www.facebook.com/groups/beticosenescocia/",
-    icon: MessageCircle,
-    label: "Facebook",
-  },
-  {
-    href: "https://www.instagram.com/rbetisescocia/",
-    icon: Camera,
-    label: "Instagram",
-  },
-  {
-    href: "https://x.com/rbetisescocia",
-    icon: Hash,
-    label: "X",
-  },
-  {
-    href: "https://www.youtube.com/beticosenescocia",
-    icon: Video,
-    label: "YouTube",
-  },
-];
-
+/** Tartán bético footer: navy, tartan strip, the essentials. */
 export default function Footer() {
   return (
-    <footer className="bg-navy-depth relative overflow-hidden">
-      {/* Pattern overlay */}
-      <div className="absolute inset-0 pattern-tartan-navy opacity-30 pointer-events-none" />
-
-      {/* Verdiblanco top edge */}
-      <div className="h-1 bg-gradient-to-r from-betis-verde via-betis-oro to-betis-verde" />
-
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {/* About */}
-          <div className="sm:col-span-2 lg:col-span-1">
-            <div className="flex items-center gap-3 mb-4">
-              <BetisLogo
-                width={32}
-                height={32}
-                className="bg-white rounded-full p-0.5"
-              />
-              <h3 className="font-display text-xl font-black text-betis-oro">
-                No busques más
-              </h3>
-            </div>
-            <p className="font-accent text-betis-oro italic mb-3">que no hay</p>
-            <p className="font-body text-gray-300 text-sm leading-relaxed">
-              La peña del Real Betis en Edimburgo. Más de 15 años compartiendo
-              la pasión bética en Escocia.
+    <footer className="bg-tartan-navy text-white/80">
+      <div className="bg-tartan h-3" aria-hidden="true" />
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
+        <div>
+          <div className="flex items-center gap-3">
+            <BetisLogo
+              width={36}
+              height={36}
+              className="rounded-full bg-white p-0.5"
+            />
+            <p className="font-display text-lg font-bold uppercase leading-tight text-white">
+              Peña Bética Escocesa
             </p>
           </div>
-
-          {/* Location */}
-          <div>
-            <h3 className="font-heading font-bold text-lg mb-4 text-betis-oro uppercase tracking-wide">
-              Dónde estamos
-            </h3>
-            <div className="space-y-3 text-sm text-gray-300">
-              <div className="flex items-start gap-2">
-                <MapPin
-                  size={16}
-                  className="text-betis-oro mt-0.5 flex-shrink-0"
-                />
-                <div>
-                  <p className="font-heading font-semibold text-white">
-                    The Polwarth Tavern
-                  </p>
-                  <p>35 Polwarth Cres</p>
-                  <p>Edinburgh EH11 1HR</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Links */}
-          <div>
-            <h3 className="font-heading font-bold text-lg mb-4 text-betis-oro uppercase tracking-wide">
-              Enlaces
-            </h3>
-            <div className="space-y-2 text-sm">
-              {EXTERNAL_LINKS.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block text-gray-300 hover:text-betis-verde transition-colors font-body"
-                >
-                  {link.label}
-                </a>
-              ))}
-            </div>
-          </div>
-
-          {/* Social */}
-          <div>
-            <h3 className="font-heading font-bold text-lg mb-4 text-betis-oro uppercase tracking-wide">
-              Síguenos
-            </h3>
-            <div className="flex flex-wrap gap-3">
-              {SOCIAL_LINKS.map((social) => (
-                <a
-                  key={social.href}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-2 bg-white/5 hover:bg-betis-verde/20 text-gray-300 hover:text-betis-verde rounded-lg transition-all"
-                  title={social.label}
-                  aria-label={social.label}
-                >
-                  <social.icon size={20} />
-                </a>
-              ))}
-            </div>
-          </div>
+          <p className="mt-3 text-sm">
+            La peña del Real Betis en Edimburgo desde 2010. No busques más que
+            no hay.
+          </p>
         </div>
 
-        <div className="border-t border-white/10 mt-10 pt-8">
-          <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
-            <p className="text-gray-400 text-sm font-body text-center">
-              © 2025 Peña Bética Escocesa.{" "}
-              <span className="text-betis-oro">
-                ¡Viva er Betis manque pierda!
-              </span>
-            </p>
-          </div>
+        <div>
+          <h2 className="font-display text-sm uppercase tracking-wider text-white">
+            Dónde estamos
+          </h2>
+          <p className="mt-3 flex gap-2 text-sm">
+            <MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>
+              {PUB.name}
+              <br />
+              {PUB.street}
+              <br />
+              {PUB.city}
+            </span>
+          </p>
+          <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+            <a href={PUB.maps} className="underline hover:text-white">
+              Cómo llegar
+            </a>
+            <Link href="/visita" className="underline hover:text-white">
+              Guía para visitantes
+            </Link>
+          </p>
         </div>
+
+        <div>
+          <h2 className="font-display text-sm uppercase tracking-wider text-white">
+            Más
+          </h2>
+          <ul className="mt-3 space-y-1.5 text-sm">
+            {PRESS_LINKS.map((l) => (
+              <li key={l.href}>
+                <a
+                  href={l.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white"
+                >
+                  {l.label}
+                </a>
+              </li>
+            ))}
+            <li>
+              <Link href="/en" lang="en" className="hover:text-white">
+                In English
+              </Link>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 className="font-display text-sm uppercase tracking-wider text-white">
+            Síguenos
+          </h2>
+          <ul className="mt-3 flex gap-2">
+            {SOCIALS.map((s) => {
+              const Icon = ICONS[s.label] ?? Camera;
+              return (
+                <li key={s.href}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={s.label}
+                    title={s.label}
+                    className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 hover:bg-tartan-green"
+                  >
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </div>
+      <div className="border-t border-white/10">
+        <p className="mx-auto max-w-6xl px-4 py-4 text-xs sm:px-6">
+          © {new Date().getFullYear()} Peña Bética Escocesa · ¡Viva er Betis
+          manque pierda!
+        </p>
       </div>
     </footer>
   );

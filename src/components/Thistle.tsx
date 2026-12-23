@@ -1,4 +1,4 @@
-/** A simple Scottish thistle, used by the "Tartán bético" style. */
+/** A simple Scottish thistle, the emblem of the Tartán bético design. */
 export default function Thistle({ className }: { className?: string }) {
   return (
     <svg

@@ -1,57 +1,33 @@
 import { test, expect } from "./fixtures";
 
 test.describe("Site Navigation", () => {
-  test("should navigate through all main pages", async ({ page }) => {
-    // Start from home page
+  test("should navigate through the four sections", async ({ page }) => {
     await page.goto("/");
-    // Check for header brand text specifically in the header
-    await expect(page.locator("header").getByText("que no hay")).toBeVisible();
-
-    // Navigate to About page (Nosotros)
-    await page
-      .getByRole("link", { name: /nosotros/i })
-      .first()
-      .click();
-    await page.waitForURL("**/nosotros");
-    await expect(page.url()).toContain("/nosotros");
     await expect(
-      page.getByRole("heading").filter({ hasText: /nosotros/i }),
+      page.locator("header").getByText("No busques más que no hay"),
     ).toBeVisible();
 
-    // Navigate to Matches page (Partidos)
-    await page
-      .getByRole("link", { name: /partidos/i })
-      .first()
-      .click();
-    await page.waitForURL("**/partidos");
-    await expect(page.url()).toContain("/partidos");
-    await expect(
-      page.getByRole("heading", { name: "Partidos", level: 1 }),
-    ).toBeVisible();
-
-    // Navigate to Classification page (Clasificación)
-    await page
-      .getByRole("link", { name: /clasificación/i })
-      .first()
-      .click();
-    await page.waitForURL("**/clasificacion");
-    await expect(page.url()).toContain("/clasificacion");
-    await expect(
-      page.getByRole("heading", { name: "Clasificación", level: 1 }),
-    ).toBeVisible();
-
-    // Navigate to Join page (Únete)
-    await page.getByRole("link", { name: /únete/i }).first().click();
-    await page.waitForURL("**/unete");
-    await expect(page.url()).toContain("/unete");
-    await expect(
-      page.getByRole("heading", { name: /únete/i }).first(),
-    ).toBeVisible();
+    const nav = page.getByRole("navigation", { name: "Principal" });
+    for (const [name, path, heading] of [
+      ["Partidos", "/partidos", "Partidos"],
+      ["Clasificación", "/clasificacion", "Clasificación"],
+      ["La Peña", "/la-pena", "La Peña"],
+      ["Historia", "/historia", "Historia"],
+    ]) {
+      await nav.getByRole("link", { name, exact: true }).click();
+      await page.waitForURL(`**${path}`);
+      await expect(
+        page.getByRole("heading", { name: heading, level: 1 }),
+      ).toBeVisible();
+      await expect(
+        nav.getByRole("link", { name, exact: true }),
+      ).toHaveAttribute("aria-current", "page");
+    }
   });
 
   test("should have working logo link to home", async ({ page }) => {
     // Start from a different page
-    await page.goto("/nosotros");
+    await page.goto("/la-pena");
 
     // Click on logo to go home - wait for navigation to complete
     await page.locator('header a[href="/"]').click();
@@ -63,26 +39,20 @@ test.describe("Site Navigation", () => {
     await page.setViewportSize({ width: 375, height: 667 });
     await page.goto("/");
 
-    // Mobile menu button should be visible
     const mobileMenuButton = page.getByRole("button", { name: /menú/i });
-    if (await mobileMenuButton.isVisible()) {
-      await mobileMenuButton.click();
+    await expect(mobileMenuButton).toBeVisible();
+    await mobileMenuButton.click();
 
-      // Navigation links should be visible in mobile menu
-      await expect(page.getByRole("link", { name: /nosotros/i })).toBeVisible();
-      await expect(page.getByRole("link", { name: /partidos/i })).toBeVisible();
-      await expect(page.getByRole("link", { name: /únete/i })).toBeVisible();
+    const menu = page.locator("#mobile-nav");
+    for (const name of [
+      "Partidos",
+      "Clasificación",
+      "La Peña",
+      "Historia",
+      "In English",
+    ]) {
+      await expect(menu.getByRole("link", { name, exact: true })).toBeVisible();
     }
-  });
-
-  test("should highlight active navigation item", async ({ page }) => {
-    await page.goto("/nosotros");
-
-    // Check that navigation items are visible (active styling not implemented yet)
-    const nosotrosLink = page
-      .getByRole("navigation")
-      .getByRole("link", { name: "Nosotros" });
-    await expect(nosotrosLink).toBeVisible();
   });
 
   test("should handle 404 pages gracefully", async ({
@@ -108,7 +78,7 @@ test.describe("Site Navigation", () => {
     await page.goto("/");
 
     // Navigation should have proper ARIA labels
-    const nav = page.getByRole("navigation");
+    const nav = page.getByRole("navigation", { name: "Principal" });
     await expect(nav).toBeVisible();
 
     // Links should be keyboard accessible - focus through navigation
@@ -147,21 +117,21 @@ test.describe("Site Navigation", () => {
 
     // Navigation should remain visible and functional on all pages
     const navigationLinks = [
-      "/nosotros",
       "/partidos",
       "/clasificacion",
-      "/unete",
+      "/la-pena",
+      "/historia",
+      "/visita",
+      "/en",
     ];
 
     for (const link of navigationLinks) {
       await page.goto(link);
 
       // Navigation should still be present and functional
-      await expect(page.getByRole("navigation")).toBeVisible();
-      // Check for any navigation link to ensure navigation is functional
-      await expect(
-        page.getByRole("navigation").getByRole("link").first(),
-      ).toBeVisible();
+      const nav = page.getByRole("navigation", { name: "Principal" });
+      await expect(nav).toBeVisible();
+      await expect(nav.getByRole("link").first()).toBeVisible();
     }
   });
 
@@ -190,7 +160,10 @@ test.describe("Site Navigation", () => {
     await page.evaluate(() => window.scrollTo(0, 500));
 
     // Navigate to another page
-    await page.getByRole("link", { name: /nosotros/i }).click();
+    await page
+      .getByRole("navigation", { name: "Principal" })
+      .getByRole("link", { name: "La Peña" })
+      .click();
     await page.waitForLoadState("networkidle");
 
     // Should start at top of new page
@@ -198,21 +171,15 @@ test.describe("Site Navigation", () => {
     expect(scrollY).toBe(0);
   });
 
-  test("should handle language/locale navigation if implemented", async ({
-    page,
-  }) => {
+  test("should offer the English page", async ({ page }) => {
     await page.goto("/");
-
-    // Check if language selector exists
-    const languageSelector = page.getByRole("button", {
-      name: /language|idioma/i,
-    });
-
-    if (await languageSelector.isVisible()) {
-      await languageSelector.click();
-
-      // Should show language options
-      await expect(page.getByText(/english|español/i)).toBeVisible();
-    }
+    await page
+      .getByRole("navigation", { name: "Principal" })
+      .getByRole("link", { name: "EN" })
+      .click();
+    await page.waitForURL("**/en");
+    await expect(
+      page.getByRole("heading", { name: "Real Betis in Scotland", level: 1 }),
+    ).toBeVisible();
   });
 });

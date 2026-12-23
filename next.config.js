@@ -38,6 +38,19 @@ const nextConfig = {
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
     imageSizes: [16, 32, 48, 64, 96, 128, 256],
   },
+  // The December 2026 redesign merged some pages: keep old links working.
+  async redirects() {
+    return [
+      { source: "/nosotros", destination: "/la-pena", permanent: true },
+      { source: "/unete", destination: "/la-pena#unete", permanent: true },
+      {
+        source: "/jugadores-historicos",
+        destination: "/historia#leyendas",
+        permanent: true,
+      },
+      { source: "/joaquin", destination: "/historia#joaquin", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

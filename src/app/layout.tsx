@@ -1,11 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import {
-  Geist,
-  Geist_Mono,
-  Oswald,
-  Source_Sans_3,
-  Playfair_Display,
-} from "next/font/google";
+import { Geist, Geist_Mono, Oswald, Source_Sans_3 } from "next/font/google";
 import "./globals.css";
 import Layout from "@/components/layout/Layout";
 import OfflineDetector from "@/components/OfflineDetector";
@@ -45,15 +39,6 @@ const bodyFont = Source_Sans_3({
   subsets: ["latin", "latin-ext"],
   display: "swap",
   weight: ["400", "500", "600", "700"],
-});
-
-// Accent font: Playfair Display - elegant, for taglines and ceremonial text
-const accentFont = Playfair_Display({
-  variable: "--font-accent",
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {
@@ -164,7 +149,7 @@ export default function RootLayout({
   return (
     <html lang="es">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${displayFont.variable} ${bodyFont.variable} ${accentFont.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${displayFont.variable} ${bodyFont.variable} antialiased`}
       >
         <OfflineDetector />
         <Layout>{children}</Layout>

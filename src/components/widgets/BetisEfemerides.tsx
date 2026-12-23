@@ -81,14 +81,12 @@ export default function BetisEfemerides() {
       aria-label="Tal día como hoy en la historia del Betis y de Escocia"
     >
       {/* Decorative pattern corner */}
-      <div className="absolute top-0 right-0 w-24 h-24 pattern-verdiblanco-diagonal-subtle opacity-20" />
-      <div className="absolute bottom-0 left-0 w-16 h-16 pattern-verdiblanco-diagonal-subtle opacity-10" />
 
       {/* Header bar */}
-      <div className="bg-gradient-to-r from-betis-verde to-betis-verde-dark px-6 py-4">
+      <div className="bg-tartan-green px-6 py-4">
         <div className="flex items-center justify-between">
           <div>
-            <p className="font-accent text-xs sm:text-sm text-white/80 uppercase tracking-widest">
+            <p className="text-xs sm:text-sm text-white/80 uppercase tracking-widest">
               Tal día como hoy
             </p>
             <p className="font-display text-lg sm:text-xl font-black text-white uppercase tracking-tight">
