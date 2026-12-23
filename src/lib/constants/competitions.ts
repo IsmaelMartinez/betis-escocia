@@ -1,6 +1,9 @@
+/**
+ * How each competition is labelled on a match card. Colours come from the
+ * Tartán bético palette, flat (no gradients), and each badge carries its own
+ * text colour. LaLiga, which is nearly every fixture, uses saltire blue.
+ */
 export interface CompetitionConfig {
-  ribbon: string;
-  ribbonText: string;
   badge: string;
   displayName: string;
   shortName: string;
@@ -15,9 +18,7 @@ const COMPETITION_MATCHERS: CompetitionMatcher[] = [
   {
     match: (c) => c.includes("liga") || c.includes("primera"),
     config: {
-      ribbon: "bg-gradient-to-r from-red-600 to-red-700",
-      ribbonText: "text-white",
-      badge: "bg-gradient-to-r from-red-600 to-red-700",
+      badge: "bg-tartan-blue text-white",
       displayName: "LaLiga",
       shortName: "LaLiga",
     },
@@ -25,9 +26,7 @@ const COMPETITION_MATCHERS: CompetitionMatcher[] = [
   {
     match: (c) => c.includes("champions"),
     config: {
-      ribbon: "bg-gradient-to-r from-blue-600 to-blue-800",
-      ribbonText: "text-white",
-      badge: "bg-gradient-to-r from-blue-600 to-blue-800",
+      badge: "bg-tartan-navy text-white",
       displayName: "Champions League",
       shortName: "UCL",
     },
@@ -35,9 +34,7 @@ const COMPETITION_MATCHERS: CompetitionMatcher[] = [
   {
     match: (c) => c.includes("europa") && !c.includes("conference"),
     config: {
-      ribbon: "bg-gradient-to-r from-orange-500 to-orange-600",
-      ribbonText: "text-white",
-      badge: "bg-gradient-to-r from-orange-500 to-orange-600",
+      badge: "bg-tartan-purple text-white",
       displayName: "Europa League",
       shortName: "UEL",
     },
@@ -45,9 +42,7 @@ const COMPETITION_MATCHERS: CompetitionMatcher[] = [
   {
     match: (c) => c.includes("conference"),
     config: {
-      ribbon: "bg-gradient-to-r from-betis-verde to-betis-verde-dark",
-      ribbonText: "text-white",
-      badge: "bg-gradient-to-r from-green-600 to-green-700",
+      badge: "bg-tartan-green text-white",
       displayName: "Conference League",
       shortName: "UECL",
     },
@@ -55,9 +50,7 @@ const COMPETITION_MATCHERS: CompetitionMatcher[] = [
   {
     match: (c) => c.includes("supercopa"),
     config: {
-      ribbon: "bg-gradient-to-r from-purple-600 to-purple-700",
-      ribbonText: "text-white",
-      badge: "bg-gradient-to-r from-purple-600 to-purple-700",
+      badge: "bg-tartan-purple text-white",
       displayName: "Supercopa de España",
       shortName: "Supercopa",
     },
@@ -65,9 +58,7 @@ const COMPETITION_MATCHERS: CompetitionMatcher[] = [
   {
     match: (c) => c.includes("copa"),
     config: {
-      ribbon: "bg-gradient-to-r from-betis-oro to-oro-antique",
-      ribbonText: "text-scotland-navy",
-      badge: "bg-gradient-to-r from-yellow-600 to-yellow-700",
+      badge: "bg-betis-oro text-tartan-navy",
       displayName: "Copa del Rey",
       shortName: "Copa",
     },
@@ -75,9 +66,7 @@ const COMPETITION_MATCHERS: CompetitionMatcher[] = [
 ];
 
 const DEFAULT_CONFIG: CompetitionConfig = {
-  ribbon: "bg-gradient-to-r from-betis-verde to-betis-verde-dark",
-  ribbonText: "text-white",
-  badge: "bg-gradient-to-r from-betis-verde to-betis-verde-dark",
+  badge: "bg-tartan-green text-white",
   displayName: "",
   shortName: "",
 };
