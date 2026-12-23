@@ -294,6 +294,35 @@ describe("convertFootballDataMatchToCardProps", () => {
     },
   };
 
+  it("shows the date with 'Hora por confirmar' for a SCHEDULED match", () => {
+    render(
+      <MatchCard
+        opponent="Real Madrid"
+        competition="LaLiga"
+        isHome
+        date="2027-01-17T00:00:00Z"
+        status="SCHEDULED"
+      />,
+    );
+    expect(
+      screen.getByText("17/01/2027 · Hora por confirmar"),
+    ).toBeInTheDocument();
+  });
+
+  it("shows the kick-off time once it is set (TIMED)", () => {
+    render(
+      <MatchCard
+        opponent="Real Madrid"
+        competition="LaLiga"
+        isHome
+        date="2027-01-04T20:00:00Z"
+        status="TIMED"
+      />,
+    );
+    expect(screen.queryByText(/Hora por confirmar/)).toBeNull();
+    expect(screen.getByText(/04\/01\/2027 \d\d:00/)).toBeInTheDocument();
+  });
+
   it("marks Betis as home and uses the opponent's team details", () => {
     const result = convertFootballDataMatchToCardProps(betisHomeMatch);
 

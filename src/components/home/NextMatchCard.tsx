@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { PUB } from "@/lib/constants/pena";
 import { REAL_BETIS_TEAM_ID } from "@/lib/constants/team";
+import { isKickoffConfirmed } from "@/lib/matches/kickoff";
 import type { Match } from "@/types/match";
 
 // Kick-off times are shown in Scottish time: that is when we meet at the pub.
@@ -16,6 +17,12 @@ const dayFmt = new Intl.DateTimeFormat("es-ES", {
 const timeFmt = new Intl.DateTimeFormat("es-ES", {
   hour: "2-digit",
   minute: "2-digit",
+  timeZone: "Europe/London",
+});
+const shortDayFmt = new Intl.DateTimeFormat("es-ES", {
+  weekday: "short",
+  day: "numeric",
+  month: "short",
   timeZone: "Europe/London",
 });
 const shortFmt = new Intl.DateTimeFormat("es-ES", {
@@ -31,8 +38,26 @@ function title(m: Match) {
   return `${m.homeTeam.shortName || m.homeTeam.name} – ${m.awayTeam.shortName || m.awayTeam.name}`;
 }
 
+/** "domingo, 17 de enero, 20:00", or "..., hora por confirmar". */
+function longWhen(m: Match) {
+  const d = new Date(m.utcDate);
+  return isKickoffConfirmed(m.status)
+    ? `${dayFmt.format(d)}, ${timeFmt.format(d)}`
+    : `${dayFmt.format(d)}, hora por confirmar`;
+}
+
+function shortWhen(m: Match) {
+  const d = new Date(m.utcDate);
+  return isKickoffConfirmed(m.status)
+    ? shortFmt.format(d)
+    : `${shortDayFmt.format(d)}, hora por confirmar`;
+}
+
 function shareLink(m: Match) {
-  const when = `${dayFmt.format(new Date(m.utcDate))} a las ${timeFmt.format(new Date(m.utcDate))}`;
+  const d = new Date(m.utcDate);
+  const when = isKickoffConfirmed(m.status)
+    ? `${dayFmt.format(d)} a las ${timeFmt.format(d)}`
+    : `${dayFmt.format(d)} (hora por confirmar)`;
   const text = `${title(m)}, ${when} en el ${PUB.name}. ¿Te vienes?`;
   return `https://wa.me/?text=${encodeURIComponent(text)}`;
 }
@@ -101,8 +126,7 @@ export default function NextMatchCard() {
               {title(next)}
             </p>
             <p className="mt-2 text-lg font-semibold first-letter:uppercase">
-              {dayFmt.format(new Date(next.utcDate))},{" "}
-              {timeFmt.format(new Date(next.utcDate))}
+              {longWhen(next)}
             </p>
             <p className="text-sm text-tartan-muted">
               Hora de Escocia · {PUB.name}, {PUB.street}
@@ -137,7 +161,7 @@ export default function NextMatchCard() {
                 <li key={m.id} className="flex justify-between gap-3 py-2">
                   <span className="font-semibold">{title(m)}</span>
                   <span className="shrink-0 text-tartan-muted">
-                    {shortFmt.format(new Date(m.utcDate))}
+                    {shortWhen(m)}
                   </span>
                 </li>
               ))}

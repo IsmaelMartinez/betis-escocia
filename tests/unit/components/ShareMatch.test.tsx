@@ -89,7 +89,7 @@ describe("ShareMatch", () => {
 
   const mockUpcomingMatch = {
     ...mockFinishedMatch,
-    status: "SCHEDULED" as const,
+    status: "TIMED" as const,
     score: {
       fullTime: { home: null, away: null },
       halfTime: { home: null, away: null },
@@ -208,6 +208,21 @@ describe("ShareMatch", () => {
       expect(mockClipboardWriteText).toHaveBeenCalledWith(
         expect.stringContaining("Peña Bética Escocesa"),
       );
+    });
+
+    it("says the time is still to be confirmed for a SCHEDULED match", () => {
+      render(
+        <ShareMatch
+          match={{ ...mockUpcomingMatch, status: "SCHEDULED" as const }}
+          opponent={mockOpponent}
+        />,
+      );
+      mockCanShare.mockReturnValue(false);
+      mockClipboardWriteText.mockResolvedValue(undefined);
+      fireEvent.click(screen.getByText("Compartir"));
+      const text = mockClipboardWriteText.mock.calls[0][0] as string;
+      expect(text).toContain("(hora por confirmar)");
+      expect(text).not.toContain("a las");
     });
 
     it("includes current URL in share text", () => {
