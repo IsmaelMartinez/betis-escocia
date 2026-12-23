@@ -11,6 +11,7 @@ import BetisLogo from "@/components/BetisLogo";
 import { Suspense } from "react";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
+import { HORA_POR_CONFIRMAR, isKickoffConfirmed } from "@/lib/matches/kickoff";
 import { DATE_FORMAT, TIME_FORMAT } from "@/lib/constants/dateFormats";
 
 interface MatchDetailPageProps {
@@ -131,12 +132,13 @@ async function MatchDetailContent({ matchId }: { matchId: number }) {
   }
 
   const { date, time } = formatMatchDateTime(match.utcDate);
+  const timeConfirmed = isKickoffConfirmed(match.status);
   const opponent = getOpponent(match);
   const result = getMatchResult(match);
   const betisHome = isBetisHome(match);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-green-50 to-white">
+    <div className="min-h-screen bg-tartan-page">
       <div className="container mx-auto px-4 py-8">
         {/* Breadcrumb Navigation */}
         <nav className="mb-8" aria-label="Navegación de migas de pan">
@@ -237,7 +239,7 @@ async function MatchDetailContent({ matchId }: { matchId: number }) {
                 </div>
               ) : (
                 <div className="text-xl md:text-2xl font-semibold text-gray-700 mb-2">
-                  {time}
+                  {timeConfirmed ? time : HORA_POR_CONFIRMAR}
                 </div>
               )}
               <p className="text-sm text-gray-600 capitalize">{date}</p>
@@ -292,7 +294,9 @@ async function MatchDetailContent({ matchId }: { matchId: number }) {
                   Fecha y Hora
                 </h3>
                 <p className="text-gray-700 capitalize">{date}</p>
-                <p className="text-gray-700">{time} (hora local)</p>
+                <p className="text-gray-700">
+                  {timeConfirmed ? `${time} (hora local)` : HORA_POR_CONFIRMAR}
+                </p>
               </div>
 
               {/* Stadium */}
@@ -511,7 +515,7 @@ export default async function MatchDetailPage({
     <ErrorBoundary>
       <Suspense
         fallback={
-          <div className="min-h-screen bg-gradient-to-b from-green-50 to-white flex items-center justify-center">
+          <div className="min-h-screen bg-tartan-page flex items-center justify-center">
             <LoadingSpinner />
           </div>
         }

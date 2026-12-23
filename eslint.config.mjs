@@ -7,6 +7,15 @@ import nextTypescript from "eslint-config-next/typescript";
 export default defineConfig([
   ...nextVitals,
   ...nextTypescript,
+  {
+    // Next's TypeScript preset lowers these to warnings, and CI runs
+    // `eslint .` with no warning limit, so keep them as errors. The test
+    // overrides below still switch no-unused-vars off for tests.
+    rules: {
+      "@typescript-eslint/no-unused-vars": "error",
+      "@typescript-eslint/no-unused-expressions": "error",
+    },
+  },
   globalIgnores([
     ".next/**",
     "out/**",

@@ -6,7 +6,8 @@ import Image from "next/image";
 import type { Match, MatchCardProps } from "@/types/match";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
-import { DATETIME_FORMAT } from "@/lib/constants/dateFormats";
+import { DATE_FORMAT, DATETIME_FORMAT } from "@/lib/constants/dateFormats";
+import { HORA_POR_CONFIRMAR, isKickoffConfirmed } from "@/lib/matches/kickoff";
 import {
   getCompetitionBadge,
   getCompetitionDisplayName,
@@ -57,6 +58,9 @@ const MatchCard: React.FC<MatchCardProps> = (props) => {
   // Format date with Spanish locale
   const formatDate = (dateString: string): string => {
     const matchDate = new Date(dateString);
+    if (!isKickoffConfirmed(status)) {
+      return `${format(matchDate, DATE_FORMAT, { locale: es })} · ${HORA_POR_CONFIRMAR}`;
+    }
     return format(matchDate, DATETIME_FORMAT, { locale: es });
   };
 
@@ -130,7 +134,7 @@ const MatchCard: React.FC<MatchCardProps> = (props) => {
     <div className="bg-white rounded-lg shadow-md border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow duration-200">
       {/* Competition header with emblem */}
       <div
-        className={`${getCompetitionColor(competition)} text-white px-4 py-2 flex items-center justify-between`}
+        className={`${getCompetitionColor(competition)} px-4 py-2 flex items-center justify-between`}
       >
         <div className="flex items-center space-x-2">
           {competitionEmblem && (

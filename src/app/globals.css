@@ -23,6 +23,14 @@
   --color-oro-bright: var(--oro-bright);
   --color-oro-antique: var(--oro-antique);
 
+  /* Tartán bético (2026 redesign, chosen by the peña in /votacion) */
+  --color-tartan-blue: var(--tartan-blue);
+  --color-tartan-green: var(--tartan-green);
+  --color-tartan-purple: var(--tartan-purple);
+  --color-tartan-navy: var(--tartan-navy);
+  --color-tartan-page: var(--tartan-page);
+  --color-tartan-muted: var(--tartan-muted);
+
   /* Legacy aliases — kept until call sites migrate to the canonical names */
   --color-betis-green: var(--betis-verde);
   --color-betis-green-dark: var(--betis-verde-dark);
@@ -46,6 +54,16 @@
    * =========================================== */
 
   /* Primary: Betis Verde (Authentic Real Betis Green) */
+  /* Tartán bético palette: saltire blue, vivid Betis green, thistle purple */
+  --tartan-blue: #0065bd;
+  /* Betis green darkened for text contrast: white on it 5.1:1, it on the
+     page background 4.7:1. The tartan pattern keeps the vivid #00954c. */
+  --tartan-green: #007f40;
+  --tartan-purple: #6b2c91;
+  --tartan-navy: #0e1b3d;
+  --tartan-page: #f2f5fb;
+  --tartan-muted: #4b5a7a;
+
   --betis-verde: #048d47;
   --betis-verde-dark: #036b38;
   --betis-verde-light: #e8f5ed;
@@ -130,7 +148,8 @@
   --font-heading: var(--font-body), var(--font-geist-sans), sans-serif;
   --font-body-stack: var(--font-body), var(--font-geist-sans), sans-serif;
   --font-mono: var(--font-geist-mono), "JetBrains Mono", monospace;
-  --font-accent-stack: var(--font-accent), "Playfair Display", serif;
+  /* Two typefaces only: the accent role now uses the body face. */
+  --font-accent-stack: var(--font-body-stack);
 
   /* Type Scale (modular scale 1.25) */
   --text-xs: 0.75rem;
@@ -924,4 +943,48 @@ form {
     black 3px,
     black 10px
   );
+}
+
+/* ===========================================
+ * TARTÁN BÉTICO (2026 redesign)
+ * One tartan treatment, used as a frame (bands, hero, strips) and never
+ * behind running text.
+ * =========================================== */
+.bg-tartan {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 149, 76, 0.85) 0 18px,
+      transparent 18px 34px,
+      rgba(107, 44, 145, 0.8) 34px 40px,
+      transparent 40px 56px,
+      rgba(255, 255, 255, 0.75) 56px 58px,
+      transparent 58px 76px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 149, 76, 0.6) 0 18px,
+      transparent 18px 34px,
+      rgba(107, 44, 145, 0.55) 34px 40px,
+      transparent 40px 56px,
+      rgba(255, 255, 255, 0.55) 56px 58px,
+      transparent 58px 76px
+    ),
+    var(--tartan-blue);
+}
+.bg-saltire {
+  background:
+    linear-gradient(
+      33deg,
+      transparent 45%,
+      rgba(255, 255, 255, 0.9) 45% 55%,
+      transparent 55%
+    ),
+    linear-gradient(
+      -33deg,
+      transparent 45%,
+      rgba(255, 255, 255, 0.9) 45% 55%,
+      transparent 55%
+    ),
+    var(--tartan-blue);
 }

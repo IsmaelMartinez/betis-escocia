@@ -9,7 +9,11 @@ test.describe("Home Page Happy Path", () => {
     expect(response?.status()).toBe(200);
 
     // 2.1.2 Assert visibility of key elements (e.g., hero section, main headings, navigation bar)
-    await expect(page.locator("h1", { hasText: "MÁS QUE" })).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Béticos en Escocia", level: 1 }),
+    ).toBeVisible();
+    // The next match card is part of the first screen.
+    await expect(page.getByText(/^Próximo partido/)).toBeVisible();
     await expect(page.locator("nav")).toBeVisible();
     // Look for the logo/home link instead of "Inicio" text
     await expect(page.locator('header a[href="/"]')).toBeVisible();
@@ -19,7 +23,10 @@ test.describe("Home Page Happy Path", () => {
     await page.goto("/");
 
     // 2.1.3 Verify basic navigation to other unauthenticated pages
-    await page.getByRole("link", { name: "Partidos", exact: true }).click();
+    await page
+      .getByRole("navigation", { name: "Principal" })
+      .getByRole("link", { name: "Partidos", exact: true })
+      .click();
     await expect(page).toHaveURL("/partidos");
     await expect(
       page.getByRole("heading", { name: "Partidos", level: 1 }),

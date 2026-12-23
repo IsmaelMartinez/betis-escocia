@@ -8,7 +8,7 @@ interface LayoutProps {
 
 export default function Layout({ children }: LayoutProps) {
   return (
-    <div className="min-h-screen bg-canvas-warm flex flex-col">
+    <div className="min-h-screen bg-tartan-page text-tartan-navy flex flex-col">
       <SiteChrome>
         <Header />
       </SiteChrome>

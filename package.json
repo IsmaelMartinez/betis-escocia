@@ -50,15 +50,15 @@
     "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^10.17.0",
     "eslint-config-next": "^16.5.2",
-    "jsdom": "^31.2.0",
-    "lefthook": "^2.3.2",
-    "prettier": "^3.10.2",
+    "jsdom": "^31.3.0",
+    "lefthook": "^2.3.3",
+    "prettier": "^3.10.3",
     "tailwindcss": "^4",
     "typescript": "^6.0.3",
     "vitest": "^5.0.0"
   },
   "optionalDependencies": {
-    "@rollup/rollup-linux-x64-gnu": "^4.70.2",
+    "@rollup/rollup-linux-x64-gnu": "^4.71.0",
     "@tailwindcss/oxide-linux-x64-gnu": "^4.2.4",
     "lightningcss-linux-x64-gnu": "^1.33.0"
   }
