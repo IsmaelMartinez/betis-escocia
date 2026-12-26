@@ -14,16 +14,12 @@ The site deploys to Vercel through its GitHub integration. Merging to `main` tri
 
 Set these in the Vercel project's "Environment Variables" panel. Required ones must be present in the Production environment. Preview environments can copy them as needed.
 
-| Variable                               | Scope           | Required? | Purpose                                                                         |
-| -------------------------------------- | --------------- | --------- | ------------------------------------------------------------------------------- |
-| `FOOTBALL_DATA_API_KEY`                | Server          | Yes       | Auth token for football-data.org.                                               |
-| `NEXT_PUBLIC_SITE_URL`                 | Client + server | Optional  | Used by `sitemap.ts`, `metadataBase` and the `/api/votacion` same-origin check. |
-| `GOOGLE_SITE_VERIFICATION`             | Server (build)  | Optional  | Google Search Console verification.                                             |
-| `FOOTBALL_DATA_API_URL`                | Server          | Optional  | Overrides the football-data.org base URL.                                       |
-| `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Server          | Optional  | Upstash Redis for `/votacion`. Set by Vercel's "Upstash for Redis" integration. |
-| `VOTACION_CERRADA`                     | Server          | Optional  | `true` closes voting. Results stay visible.                                     |
-| `VOTACION_RONDA`                       | Server          | Optional  | Voting round, default 1. Raising it starts a fresh vote.                        |
-| `VOTACION_ADMIN_TOKEN`                 | Server          | Optional  | Enables the owner-only comment deletion. At least 24 characters.                |
+| Variable                   | Scope           | Required? | Purpose                                   |
+| -------------------------- | --------------- | --------- | ----------------------------------------- |
+| `FOOTBALL_DATA_API_KEY`    | Server          | Yes       | Auth token for football-data.org.         |
+| `NEXT_PUBLIC_SITE_URL`     | Client + server | Optional  | Used by `sitemap.ts` and `metadataBase`.  |
+| `GOOGLE_SITE_VERIFICATION` | Server (build)  | Optional  | Google Search Console verification.       |
+| `FOOTBALL_DATA_API_URL`    | Server          | Optional  | Overrides the football-data.org base URL. |
 
 Vercel Analytics and Speed Insights are rendered only when `VERCEL=1`, which Vercel sets on its own builds.
 

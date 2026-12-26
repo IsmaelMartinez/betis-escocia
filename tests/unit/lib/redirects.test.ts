@@ -14,6 +14,8 @@ describe("redirects for pages merged in the redesign", () => {
         permanent: true,
       },
       { source: "/joaquin", destination: "/historia#joaquin", permanent: true },
+      { source: "/votacion", destination: "/", permanent: true },
+      { source: "/votacion/:path*", destination: "/", permanent: true },
     ]);
   });
 });

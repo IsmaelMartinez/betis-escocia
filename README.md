@@ -36,7 +36,7 @@ npm run type-check    # TypeScript
 - **football-data.org** for match and standings data, cached with `unstable_cache` (standings 1 h, matches 30 min)
 - **Vitest** + **Playwright**
 
-No authentication and no admin surface. The site is a static public page; match data comes directly from football-data.org. The only stored data is the anonymous redesign vote at `/votacion`, kept in Upstash Redis.
+No authentication and no admin surface. The site is a static public page; match data comes directly from football-data.org.
 
 ## Features
 
@@ -47,7 +47,6 @@ No authentication and no admin surface. The site is a static public page; match 
 - Historic Betis players (`/jugadores-historicos`)
 - Joaquín easter egg (`/joaquin`)
 - Daily Betis "efemérides" on the homepage
-- Anonymous vote on the redesign (`/votacion`, unlisted)
 
 ## Documentation
 

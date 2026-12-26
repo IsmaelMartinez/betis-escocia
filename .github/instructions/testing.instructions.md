@@ -35,4 +35,4 @@ Key testing files:
 
 ### Mocking external surfaces
 
-For football-data.org, mock `FootballDataService` (and `next/cache`) at the top of API-route tests. See `tests/integration/api/matches-comprehensive.test.ts`. For `/votacion`, mock the store module or stub `fetch`, as in `tests/integration/api/votacion.test.ts` and `tests/unit/lib/votacion-store.test.ts`.
+For football-data.org, mock `FootballDataService` (and `next/cache`) at the top of API-route tests. See `tests/integration/api/matches-comprehensive.test.ts`.

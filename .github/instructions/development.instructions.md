@@ -12,7 +12,7 @@ alwaysApply: false
 
 ## Description
 
-Guidelines and patterns for the code development workflow on the Peña Bética Escocesa site. The site is a public static page with two football-data.org-backed API routes, no authentication and no admin surface. The anonymous redesign vote at `/votacion` is the only part that stores data (Upstash Redis).
+Guidelines and patterns for the code development workflow on the Peña Bética Escocesa site. The site is a public static page with two football-data.org-backed API routes, no authentication and no admin surface.
 
 ## Relevant files
 

@@ -10,9 +10,9 @@
 ## Reference
 
 - [ADRs](adr/README.md): architecture decision records
-- [Security](security/SECURITY.md): headers, input validation and the `/votacion` protections
+- [Security](security/SECURITY.md): headers and input validation
 - [football-data.org integration](api/football-data-api-implementation.md): endpoints, caching and limits
 - [Roadmap](roadmap.md): recent work and ideas
-- [Rediseño](redesign/README.md): screenshots of the redesign proposals being voted on (in Spanish)
+- [Rediseño](redesign/README.md): the December 2026 redesign vote: the proposals, the result and the finished site (in Spanish)
 
 For a project overview aimed at AI coding agents, see [AGENTS.md](../AGENTS.md) in the project root.

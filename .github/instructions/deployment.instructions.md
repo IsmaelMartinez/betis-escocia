@@ -36,6 +36,5 @@ Optional:
 
 - `NEXT_PUBLIC_SITE_URL` — overrides the canonical site URL for the sitemap and Open Graph metadata.
 - `GOOGLE_SITE_VERIFICATION` — Google Search Console verification.
-- `KV_REST_API_URL`, `KV_REST_API_TOKEN`, `VOTACION_CERRADA`, `VOTACION_RONDA`, `VOTACION_ADMIN_TOKEN` — the `/votacion` redesign vote.
 
 See `docs/deployment-guide.md` for the full table including scope (client/server/build) and `docs/developer-guide.md` for local-dev specifics.

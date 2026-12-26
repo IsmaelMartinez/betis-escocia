@@ -1,9 +1,9 @@
 # Rediseño de la web (diciembre 2026)
 
-Capturas de las cinco direcciones de diseño que la peña está votando en
-`/votacion`. Cada una se puede ver completa en `/votacion/estilos/<id>`
-(`partido`, `limpio`, `album`, `renovada`, `tartan`). Los partidos y la clasificación
-son datos de ejemplo.
+La peña votó entre cinco direcciones de diseño en `/votacion`, de forma
+anónima. La votación ya está cerrada y sus páginas se han quitado de la web
+(`/votacion` lleva a la portada). Aquí quedan las capturas de las propuestas,
+con partidos y clasificación de ejemplo, el resultado y la web terminada.
 
 | Estilo                        | Captura                                            |
 | ----------------------------- | -------------------------------------------------- |
@@ -17,9 +17,8 @@ son datos de ejemplo.
 | Votación con cada estilo      | [votacion-temas.jpg](votacion-temas.jpg)           |
 | Resultados (datos de ejemplo) | [resultados.jpg](resultados.jpg)                   |
 
-Cuando la votación cierre, el estilo ganador se construye sobre las páginas
-reales y estas vistas previas se pueden borrar junto con
-`src/components/votacion/previews/`.
+El estilo ganador se construyó sobre las páginas reales (#584 y #585), y las
+vistas previas se borraron al cerrar la votación.
 
 ## Decisión (23 de diciembre de 2026)
 

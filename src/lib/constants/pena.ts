@@ -1,6 +1,5 @@
 /**
- * The peña's real details, shared by the site's pages, header and footer
- * and by the redesign previews in /votacion.
+ * The peña's real details, shared by the site's pages, header and footer.
  */
 
 export const PUB = {

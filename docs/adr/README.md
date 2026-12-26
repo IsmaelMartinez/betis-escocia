@@ -14,7 +14,7 @@ Concise documentation of key architectural decisions.
 
 ADRs 001 (Clerk), 003 (Supabase), 005 (Classification Cache), 006 (Clerk-Supabase JWT), 007 (Trivia System), 009 (Storybook), 010 (Sentry Error Monitoring), 011 (Admin Notifications), and 014 (Database Migrations) were removed during the 2026-05 static-site simplification. The site no longer has a database, authentication, or error monitoring. Match and standings data come directly from football-data.org and are cached with `unstable_cache`.
 
-The anonymous redesign vote at `/votacion` (December 2026) stores ballots and comments in Upstash Redis. It has no ADR; `AGENTS.md` and `docs/security/SECURITY.md` describe it.
+The anonymous redesign vote at `/votacion` (December 2026) stored ballots and comments in Upstash Redis. It had no ADR; it has closed and its code was removed. The result is in `docs/redesign/README.md`.
 
 ## Creating New ADRs
 
