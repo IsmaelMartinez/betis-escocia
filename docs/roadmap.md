@@ -1,12 +1,17 @@
 # Roadmap
 
-**Last updated:** 2026-12-19
+**Last updated:** 2026-12-26
 
-This document tracks planned and possible future work for the Peña Bética Escocesa site. Since the 2026-05 simplification the site is a public static site with two football-data.org-backed API routes. The database, authentication, admin panel, trivia, RSVP/contact surface, feature-flag abstraction, Storybook, MSW and Sentry have all been removed. The only stored data is the redesign vote described below.
+This document tracks planned and possible future work for the Peña Bética Escocesa site. Since the 2026-05 simplification the site is a public static site with two football-data.org-backed API routes. The database, authentication, admin panel, trivia, RSVP/contact surface, feature-flag abstraction, Storybook, MSW and Sentry have all been removed. The site stores no data.
 
-## In progress: redesign vote
+## Completed: redesign vote (December 2026)
 
-The peña is voting on five design directions at `/votacion` (unlisted). Ballots and comments are anonymous and stored in Upstash Redis; results are at `/votacion/resultados`. Screenshots are in [`docs/redesign/`](redesign/README.md). When voting closes, the winning style is built into the real pages and the previews under `src/components/votacion/previews/` can be deleted.
+The peña voted anonymously on five design directions at `/votacion` (#553, #558, #559) and chose **Tartán bético**, built into the site in #584 and #585. The vote then closed and its pages, API, Redis store and previews were removed; `/votacion` redirects to `/`. The proposals, the result and screenshots of the finished site are in [`docs/redesign/`](redesign/README.md).
+
+Next:
+
+- Move to the voted domain, rbetisescocia.com, with betisedinburgh.com redirecting to it.
+- A photo gallery once there are peña photos to show; until then the site links to Instagram.
 
 ## Completed: static-site simplification
 

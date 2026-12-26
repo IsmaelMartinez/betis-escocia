@@ -43,7 +43,7 @@ The RSVP, Contact, Dashboard, GDPR, OneSignal admin-notification, and Daily Triv
 ### Voting System
 
 - Let Peña members vote on collection items (e.g. t-shirts).
-- An anonymous vote already exists for the website redesign (`/votacion`, December 2026). Its ballot and comment storage in `src/lib/votacion/` could be reused for other votes.
+- The December 2026 redesign vote (`/votacion`) was anonymous, with ballots in Upstash Redis. It was removed once it closed; its code is in git history (`src/lib/votacion/` at 6a21eb7) if a future vote wants to reuse it.
 
 ## 🌍 **Multi-language Support**
 

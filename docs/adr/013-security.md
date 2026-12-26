@@ -34,4 +34,4 @@ The site is a public static page reading match data from football-data.org. Ther
 
 ## Update (2026-12)
 
-The anonymous redesign vote at `/votacion` brought back user-submitted data (ballots and comments in Upstash Redis) and with it rate limiting, a same-origin check on writes and an owner-only comment deletion token. The decision above still holds for the rest of the site. The voting protections are described in `docs/security/SECURITY.md`.
+The anonymous redesign vote at `/votacion` (December 2026) briefly brought back user-submitted data, stored in Upstash Redis, with rate limiting, a same-origin check on writes and an owner-only comment deletion token. The vote has closed and its code was removed, so the decision above again holds for the whole site.

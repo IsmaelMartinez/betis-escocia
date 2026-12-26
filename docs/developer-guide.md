@@ -26,17 +26,11 @@ Only `FOOTBALL_DATA_API_KEY` is required. Get a free key at https://www.football
 
 Optional:
 
-| Variable                               | Purpose                                                                                                            |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `NEXT_PUBLIC_SITE_URL`                 | Used by `sitemap.ts`, `metadataBase` and the same-origin check in `/api/votacion`. Defaults to the production URL. |
-| `GOOGLE_SITE_VERIFICATION`             | Google Search Console verification tag.                                                                            |
-| `FOOTBALL_DATA_API_URL`                | Overrides the football-data.org base URL (rare).                                                                   |
-| `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Upstash Redis REST credentials for `/votacion`. `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` also work. |
-| `VOTACION_CERRADA`                     | Set to `true` to close voting. Results stay visible.                                                               |
-| `VOTACION_RONDA`                       | Voting round, default 1. Raising it starts a fresh vote and keeps earlier rounds in Redis.                         |
-| `VOTACION_ADMIN_TOKEN`                 | Enables the owner-only `DELETE /api/votacion` for removing one comment. Must be at least 24 characters.            |
-
-Without the Redis credentials `/votacion` still renders the proposals, but voting is disabled.
+| Variable                   | Purpose                                                                  |
+| -------------------------- | ------------------------------------------------------------------------ |
+| `NEXT_PUBLIC_SITE_URL`     | Used by `sitemap.ts` and `metadataBase`. Defaults to the production URL. |
+| `GOOGLE_SITE_VERIFICATION` | Google Search Console verification tag.                                  |
+| `FOOTBALL_DATA_API_URL`    | Overrides the football-data.org base URL (rare).                         |
 
 The rate limit (10 requests per minute) and the cache windows are constants in the code, not environment variables.
 
@@ -49,7 +43,6 @@ Pre-commit hooks (ESLint, Prettier, type-check) run through Lefthook. They are i
 - **Dynamic pages**: `/clasificacion` reads the table through `src/lib/standings/cachedStandings.ts`. `/partidos/[matchId]` looks the match up through `src/lib/matches/cachedMatches.ts`.
 - **API routes**: `/api/matches` and `/api/standings` use the `createApiHandler` wrapper. Upstream calls are cached with `unstable_cache`: standings for 1 h in `src/lib/standings/cachedStandings.ts`, match lists for 30 min and the match-page lookup for 10 min in `src/lib/matches/cachedMatches.ts`.
 - **Static content** lives in `src/data/` as TypeScript constants (`leyendas`, `efemerides`).
-- **Voting**: `/votacion`, `/votacion/resultados`, `/votacion/estilos/[estilo]` and `/api/votacion` are the only part of the site that stores data. Ballots and comments go to Upstash Redis over its REST API (`src/lib/votacion/store.ts`). `AGENTS.md` describes the rules in detail.
 - **No authentication and no admin surface.**
 
 ## Code Patterns
@@ -111,7 +104,7 @@ Lefthook runs ESLint, Prettier and the type-check on commit. The tests and the b
 
 ## References
 
-- `AGENTS.md`: orientation for AI coding agents, including the `/votacion` rules
+- `AGENTS.md`: orientation for AI coding agents, including the Tartán bético design rules
 - `docs/testing-guide.md`: how the test suites are structured
 - `docs/deployment-guide.md`: Vercel, CI and caching
 - `docs/design-system.md`: colour, typography, accessibility

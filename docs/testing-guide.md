@@ -73,7 +73,7 @@ expect(response.status).toBe(200);
 expect(data.matches).toBeInstanceOf(Array);
 ```
 
-Mock `FootballDataService` and `next/cache` so tests do not hit the live API or the Next.js cache. See `tests/integration/api/matches-comprehensive.test.ts` for a working example. `tests/integration/api/votacion.test.ts` and `tests/unit/lib/votacion-store.test.ts` show how the voting route and its Redis store are tested without a real Redis.
+Mock `FootballDataService` and `next/cache` so tests do not hit the live API or the Next.js cache. See `tests/integration/api/matches-comprehensive.test.ts` for a working example.
 
 ## E2E
 

@@ -39,13 +39,6 @@ Guidelines for debugging the Peña Bética Escocesa site. The site is a public s
 - **Stale data after deploy**: both caches use `unstable_cache`. Match lists are cached for 30 min and the match-page lookup for 10 min (tag `"betis-matches"`, in `src/lib/matches/cachedMatches.ts`); standings are cached for 1 h (tag `"la-liga-standings"`). Wait for the window, or call `revalidateTag(...)` with the tag from server code.
 - **Match page shows "not found"**: `/partidos/[matchId]` only resolves ids that are in the cached list of Betis La Liga fixtures (current season, the previous one and 2023).
 
-#### `/votacion` errors
-
-- **Voting disabled, proposals still shown**: the Redis credentials (`KV_REST_API_URL`, `KV_REST_API_TOKEN`) are missing.
-- **403 on a vote or comment**: voting is closed (`VOTACION_CERRADA=true`), or the browser reported the request as cross-site.
-- **429**: the per-address rate limit or the daily cap was reached. See `src/app/api/votacion/route.ts`.
-- **Votes seem to have disappeared**: check `VOTACION_RONDA`. Each round has its own Redis keys.
-
 ### Troubleshooting sections in existing documentation
 
 - Consult relevant ADRs in `docs/adr/` for the architectural decisions that might be biting you.

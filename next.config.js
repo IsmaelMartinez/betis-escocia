@@ -49,6 +49,10 @@ const nextConfig = {
         permanent: true,
       },
       { source: "/joaquin", destination: "/historia#joaquin", permanent: true },
+      // The redesign vote is over (December 2026); links shared to it
+      // land on the home page.
+      { source: "/votacion", destination: "/", permanent: true },
+      { source: "/votacion/:path*", destination: "/", permanent: true },
     ];
   },
   async headers() {
