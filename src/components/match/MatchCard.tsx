@@ -4,10 +4,12 @@ import React from "react";
 import { Calendar } from "lucide-react";
 import Image from "next/image";
 import type { Match, MatchCardProps } from "@/types/match";
-import { format } from "date-fns";
-import { es } from "date-fns/locale";
-import { DATE_FORMAT, DATETIME_FORMAT } from "@/lib/constants/dateFormats";
-import { KICKOFF_TBC, isKickoffConfirmed } from "@/lib/matches/kickoff";
+import {
+  KICKOFF_TBC,
+  isKickoffConfirmed,
+  matchDate,
+  matchTime,
+} from "@/lib/matches/kickoff";
 import {
   getCompetitionBadge,
   getCompetitionDisplayName,
@@ -84,14 +86,11 @@ const MatchCard: React.FC<MatchCardProps> = (props) => {
   const locale = useLocale();
   const t = TEXT[locale];
 
-  // The formats are numeric, so they read the same in both languages
-  const formatDate = (dateString: string): string => {
-    const matchDate = new Date(dateString);
-    if (!isKickoffConfirmed(status)) {
-      return `${format(matchDate, DATE_FORMAT, { locale: es })} · ${KICKOFF_TBC[locale]}`;
-    }
-    return format(matchDate, DATETIME_FORMAT, { locale: es });
-  };
+  const when = `${matchDate(date)}${
+    isKickoffConfirmed(status)
+      ? ` ${matchTime(date)}`
+      : ` · ${KICKOFF_TBC[locale]}`
+  }`;
 
   const getCompetitionColor = (comp: string): string =>
     getCompetitionBadge(comp);
@@ -224,7 +223,7 @@ const MatchCard: React.FC<MatchCardProps> = (props) => {
         <div className="space-y-2 mb-4">
           <div className="flex items-center justify-center space-x-2 text-gray-600">
             <Calendar className="h-4 w-4" />
-            <span className="text-sm">{formatDate(date)}</span>
+            <span className="text-sm">{when}</span>
           </div>
         </div>
 

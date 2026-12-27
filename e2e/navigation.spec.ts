@@ -39,18 +39,15 @@ test.describe("Site Navigation", () => {
     await page.setViewportSize({ width: 375, height: 667 });
     await page.goto("/");
 
+    // The language toggle is there without opening the menu.
+    await expect(page.getByRole("link", { name: "English" })).toBeVisible();
+
     const mobileMenuButton = page.getByRole("button", { name: /menú/i });
     await expect(mobileMenuButton).toBeVisible();
     await mobileMenuButton.click();
 
     const menu = page.locator("#mobile-nav");
-    for (const name of [
-      "Partidos",
-      "Clasificación",
-      "La Peña",
-      "Historia",
-      "In English",
-    ]) {
+    for (const name of ["Partidos", "Clasificación", "La Peña", "Historia"]) {
       await expect(menu.getByRole("link", { name, exact: true })).toBeVisible();
     }
   });
@@ -192,7 +189,7 @@ test.describe("Site Navigation", () => {
     await page.goto("/historia");
     await page
       .getByRole("navigation", { name: "Principal" })
-      .getByRole("link", { name: "EN" })
+      .getByRole("link", { name: "English" })
       .click();
     await page.waitForURL("**/en/history");
     await expect(
@@ -200,7 +197,7 @@ test.describe("Site Navigation", () => {
     ).toBeVisible();
     await page
       .getByRole("navigation", { name: "Main" })
-      .getByRole("link", { name: "ES", exact: true })
+      .getByRole("link", { name: "Español" })
       .click();
     await page.waitForURL(/\/historia$/);
     await expect(
@@ -223,7 +220,7 @@ test.describe("Site Navigation", () => {
     await page.goto("/");
     await page
       .getByRole("navigation", { name: "Principal" })
-      .getByRole("link", { name: "EN" })
+      .getByRole("link", { name: "English" })
       .click();
     await page.waitForURL("**/en");
     await expect(

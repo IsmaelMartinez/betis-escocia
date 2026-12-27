@@ -22,6 +22,7 @@ const TEXT = {
     },
     showing: (from: number, to: number, total: number) =>
       `Mostrando ${from}-${to} de ${total} partidos`,
+    timeNote: "Horas en hora de Escocia.",
     previous: "Anterior",
     next: "Siguiente",
   },
@@ -41,6 +42,7 @@ const TEXT = {
     },
     showing: (from: number, to: number, total: number) =>
       `Showing ${from}-${to} of ${total} matches`,
+    timeNote: "All times are Scottish time.",
     previous: "Previous",
     next: "Next",
   },
@@ -263,6 +265,7 @@ export default function AllMatches({ className = "" }: AllMatchesProps) {
         </div>
       ) : (
         <>
+          <p className="mb-4 text-sm text-gray-600">{t.timeNote}</p>
           <div className="grid gap-6 md:grid-cols-2">
             {pagedMatches.map((match) => (
               <MatchCard key={match.id} {...match} />

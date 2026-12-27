@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { MapPin, MessageCircle, Camera, Hash, Video } from "lucide-react";
 import BetisLogo from "@/components/BetisLogo";
 import { PUB, SOCIALS, pressLinks } from "@/lib/constants/pena";
-import { ROUTES, localeFromPath, translatePath } from "@/lib/i18n/locale";
+import { ROUTES } from "@/lib/i18n/locale";
+import { useLocale } from "@/lib/i18n/useLocale";
 
 const ICONS: Record<string, typeof Camera> = {
   Facebook: MessageCircle,
@@ -35,9 +35,7 @@ const TEXT = {
 
 /** Tartán bético footer: navy, tartan strip, the essentials. */
 export default function Footer() {
-  const pathname = usePathname() ?? "/";
-  const locale = localeFromPath(pathname);
-  const other = locale === "es" ? "en" : "es";
+  const locale = useLocale();
   const t = TEXT[locale];
   return (
     <footer className="bg-tartan-navy text-white/80">
@@ -103,16 +101,6 @@ export default function Footer() {
                 </a>
               </li>
             ))}
-            <li>
-              <Link
-                href={translatePath(pathname, other)}
-                lang={other}
-                hrefLang={other}
-                className="hover:text-white"
-              >
-                {other === "en" ? "In English" : "En español"}
-              </Link>
-            </li>
           </ul>
         </div>
 

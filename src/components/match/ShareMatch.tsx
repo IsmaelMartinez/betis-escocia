@@ -2,10 +2,12 @@
 
 import { useState } from "react";
 import { Match } from "@/types/match";
-import { format } from "date-fns";
-import { es } from "date-fns/locale";
-import { isKickoffConfirmed } from "@/lib/matches/kickoff";
-import { DATE_FORMAT, TIME_FORMAT } from "@/lib/constants/dateFormats";
+import {
+  SCOTTISH_TIME,
+  isKickoffConfirmed,
+  matchDate,
+  matchTime,
+} from "@/lib/matches/kickoff";
 import { useLocale } from "@/lib/i18n/useLocale";
 
 const TEXT = {
@@ -41,7 +43,8 @@ interface ShareMatchProps {
 }
 
 export default function ShareMatch({ match, opponent }: ShareMatchProps) {
-  const t = TEXT[useLocale()];
+  const locale = useLocale();
+  const t = TEXT[locale];
   const [copied, setCopied] = useState(false);
 
   const getMatchResult = (): string | null => {
@@ -60,20 +63,15 @@ export default function ShareMatch({ match, opponent }: ShareMatchProps) {
 
   const getShareText = (): string => {
     const result = getMatchResult();
-    const matchDate = format(new Date(match.utcDate), DATE_FORMAT, {
-      locale: es,
-    });
+    const date = matchDate(match.utcDate);
 
     if (result) {
-      return `${t.result(`Real Betis ${result} ${opponent.name}`, matchDate)} - Peña Bética Escocesa`;
+      return `${t.result(`Real Betis ${result} ${opponent.name}`, date)} - Peña Bética Escocesa`;
     } else {
       if (!isKickoffConfirmed(match.status)) {
-        return `Real Betis vs ${opponent.name} 🟢⚪ ${matchDate} (${t.unconfirmed}) - Peña Bética Escocesa`;
+        return `Real Betis vs ${opponent.name} 🟢⚪ ${date} (${t.unconfirmed}) - Peña Bética Escocesa`;
       }
-      const matchTime = format(new Date(match.utcDate), TIME_FORMAT, {
-        locale: es,
-      });
-      return `Real Betis vs ${opponent.name} 🟢⚪ ${matchDate} ${t.at} ${matchTime} - Peña Bética Escocesa`;
+      return `Real Betis vs ${opponent.name} 🟢⚪ ${date} ${t.at} ${matchTime(match.utcDate)} (${SCOTTISH_TIME[locale]}) - Peña Bética Escocesa`;
     }
   };
 

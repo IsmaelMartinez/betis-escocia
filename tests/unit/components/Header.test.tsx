@@ -18,7 +18,7 @@ describe("Header", () => {
       ["Clasificación", "/clasificacion"],
       ["La Peña", "/la-pena"],
       ["Historia", "/historia"],
-      ["EN", "/en"],
+      ["esen", "/en"],
     ]);
   });
 
@@ -43,9 +43,12 @@ describe("Header", () => {
     expect(toggle).toHaveAttribute("aria-expanded", "false");
     fireEvent.click(toggle);
     const menu = document.getElementById("mobile-nav")!;
-    expect(
-      within(menu).getByRole("link", { name: "In English" }),
-    ).toHaveAttribute("href", "/en");
+    // The language toggle stays outside the menu.
+    expect(within(menu).queryByRole("link", { name: "English" })).toBeNull();
+    expect(screen.getByRole("link", { name: "English" })).toHaveAttribute(
+      "href",
+      "/en",
+    );
     fireEvent.click(within(menu).getByRole("link", { name: "La Peña" }));
     expect(document.getElementById("mobile-nav")).toBeNull();
   });
@@ -53,14 +56,14 @@ describe("Header", () => {
   it("switches to the same page in the other language", () => {
     vi.mocked(usePathname).mockReturnValue("/historia");
     const { unmount } = render(<Header />);
-    expect(screen.getByRole("link", { name: "EN" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "English" })).toHaveAttribute(
       "href",
       "/en/history",
     );
     unmount();
     vi.mocked(usePathname).mockReturnValue("/en/history");
     render(<Header />);
-    expect(screen.getByRole("link", { name: "ES" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Español" })).toHaveAttribute(
       "href",
       "/historia",
     );
@@ -79,7 +82,7 @@ describe("Header", () => {
       ["Table", "/en/table"],
       ["The Club", "/en/club"],
       ["History", "/en/history"],
-      ["ES", "/clasificacion"],
+      ["esen", "/clasificacion"],
     ]);
     expect(screen.getByRole("link", { name: "Table" })).toHaveAttribute(
       "aria-current",
