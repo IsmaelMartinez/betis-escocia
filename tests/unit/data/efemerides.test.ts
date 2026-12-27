@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import { MORE_EFEMERIDES } from "@/data/efemerides.more";
 import {
   getEfemeridesForDate,
   getCategoryEmoji,
@@ -42,6 +43,7 @@ describe("efemerides data", () => {
         "fundacion",
         "anecdota",
         "europa",
+        "cumple",
         "escocia",
       ];
 
@@ -75,9 +77,47 @@ describe("efemerides data", () => {
     });
   });
 
+  describe("MORE_EFEMERIDES", () => {
+    const all = Object.entries(MORE_EFEMERIDES).flatMap(([key, list]) =>
+      list.map((e) => ({ key, ...e })),
+    );
+
+    it("uses real calendar dates and years", () => {
+      for (const { key, year } of all) {
+        const date = new Date(`${year}-${key}T12:00:00Z`);
+        expect(date.toISOString().slice(5, 10), `${year}-${key}`).toBe(key);
+        expect(year).toBeLessThanOrEqual(2026);
+      }
+    });
+
+    it("has every text in both languages, with no repeated entry", () => {
+      for (const { key, es, en } of all) {
+        for (const text of [es.title, es.description, en.title, en.description])
+          expect(text.length, key).toBeGreaterThan(5);
+        expect(en.description, key).not.toBe(es.description);
+      }
+      expect(new Set(all.map((e) => `${e.year} ${e.es.title}`)).size).toBe(
+        all.length,
+      );
+    });
+
+    it("means most days of the year have something of their own", () => {
+      const days = new Set([
+        ...Object.keys(EFEMERIDES),
+        ...Object.keys(MORE_EFEMERIDES),
+      ]);
+      expect(days.size).toBeGreaterThan(300);
+    });
+
+    it("joins both lists on the same day", () => {
+      const result = getEfemeridesForDate(new Date(2024, 3, 23), "en");
+      expect(result[0].year).toBe(2022);
+    });
+  });
+
   describe("getEfemeridesForDate", () => {
-    it("returns events for a date with data (March 17 - Liga title)", () => {
-      const date = new Date(2024, 2, 17); // March 17
+    it("returns events for a date with data (April 28 - Liga title)", () => {
+      const date = new Date(2024, 3, 28); // April 28
       const result = getEfemeridesForDate(date);
 
       expect(result.length).toBeGreaterThan(0);
@@ -85,16 +125,16 @@ describe("efemerides data", () => {
       expect(result[0].category).toBe("titulo");
     });
 
-    it("returns events for May 28 (Copa del Rey 2005)", () => {
-      const date = new Date(2024, 4, 28); // May 28
+    it("returns events for June 11 (Copa del Rey 2005)", () => {
+      const date = new Date(2024, 5, 11); // June 11
       const result = getEfemeridesForDate(date);
 
       expect(result.length).toBeGreaterThan(0);
-      expect(result[0].title).toContain("Copa del Rey");
+      expect(result.map((e) => e.title)).toContain("BETIS CAMPEÓN DE COPA");
     });
 
     it("returns a monthly Scotland fallback for a date without data", () => {
-      const date = new Date(2024, 0, 5); // January 5 - no specific efeméride
+      const date = new Date(2024, 0, 2); // January 2 - no specific efeméride
       const result = getEfemeridesForDate(date);
 
       expect(result.length).toBe(1);
@@ -103,8 +143,8 @@ describe("efemerides data", () => {
     });
 
     it("returns the correct monthly fallback for the given month", () => {
-      const janDate = new Date(2024, 0, 5); // January
-      const augDate = new Date(2024, 7, 20); // August
+      const janDate = new Date(2024, 0, 2); // January
+      const augDate = new Date(2024, 7, 27); // August
 
       const janResult = getEfemeridesForDate(janDate);
       const augResult = getEfemeridesForDate(augDate);

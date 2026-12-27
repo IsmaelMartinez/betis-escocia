@@ -79,20 +79,6 @@ export const EFEMERIDES_EN: Record<string, EfemerideText[]> = {
         "We start the year as cup holders. While the rest of Spain was recovering from the New Year grapes, we Béticos were still celebrating. We had been at it since April. We had no plans to stop.",
     },
   ],
-  "01-12": [
-    {
-      title: "Dani Ceballos is born",
-      description:
-        "In Utrera, a child is born who would grow up to do illegal things with a ball. Well, legal ones that ought to be illegal for being so beautiful. Academy graduate, champion, legend. In that order.",
-    },
-  ],
-  "01-18": [
-    {
-      title: "Lo Celso runs riot at the Camp Nou",
-      description:
-        "Giovani Lo Celso decides that the Camp Nou is his private garden and scores a stunner that leaves Piqué searching the box for his dignity. A magical night in Barcelona, which is not something Betis fans get to say every day.",
-    },
-  ],
   "02-10": [
     {
       title: "Betis 3-2 Celta at the Villamarín",
@@ -107,27 +93,6 @@ export const EFEMERIDES_EN: Record<string, EfemerideText[]> = {
         "Betis still existed against all odds. As always. The history of Betis is basically an exercise in survival with touches of art. Like cooking with whatever is in the fridge and ending up with a Michelin-starred dish.",
     },
   ],
-  "02-21": [
-    {
-      title: "Betis 3-5 Barcelona (yes, we lost, but...)",
-      description:
-        "Messi scores a hat-trick and the Villamarín gives him a standing ovation. Masochism? No. Class. A Bético recognises art even when it hurts. Then we went home crying, but with class. A LOT of class.",
-    },
-  ],
-  "03-12": [
-    {
-      title: "Fekir's stunner against Real Sociedad",
-      description:
-        "Nabil Fekir decides that physics is only a suggestion and scores a goal from outside the box that is still going in. The opposing keeper is still staring at the sky, wondering what happened.",
-    },
-  ],
-  "03-17": [
-    {
-      title: "Betis win the league",
-      description:
-        "BETIS WIN THE LEAGUE. Yes, the LEAGUE. The top division. The real one. With a squad of 15 and a smaller budget than Madrid's catering. An unrepeatable feat. Literally: we have spent 90 years trying to repeat it.",
-    },
-  ],
   "04-08": [
     {
       title: "The Spanish league is officially founded",
@@ -137,63 +102,9 @@ export const EFEMERIDES_EN: Record<string, EfemerideText[]> = {
   ],
   "04-23": [
     {
-      title: "Betis in the UEFA Cup semi-finals",
-      description:
-        "Betis in a European semi-final. A SE-MI-FI-NAL. It sounds like science fiction, but it happened. All of Seville was turning green. The other half of Seville couldn't believe it. Neither could we, but there we were. GLORIOUS.",
-    },
-    {
       title: "BETIS WIN THE COPA DEL REY",
       description:
         "Penalties against Valencia. Every penalty, a heart attack. Every goal, a resurrection. Claudio Bravo for the last one, and the whole universe turns green. 17 YEARS OF WAITING. Over. CHAMPIOOOONS. Cry, laugh, hug a stranger. Anything goes. ANYTHING.",
-    },
-  ],
-  "05-12": [
-    {
-      title: "A Joaquín hat-trick at 37",
-      description:
-        "Joaquín, with 37 springs behind him, puts THREE past Athletic. The man who defies time, logic and science. There is a statue of him in Portoví. There is one in our hearts too.",
-    },
-  ],
-  "05-28": [
-    {
-      title: "Betis win the Copa del Rey at the Calderón",
-      description:
-        "A goal from Dani in the 37th minute. Betis 2-1 Osasuna. Madrid turns green. One Bético cries in the stands. Another cries at home. Another cries in the pub. Basically, all of Seville crying with joy. Except for half of it, crying with rage.",
-    },
-  ],
-  "06-01": [
-    {
-      title: "Betis return to the top flight",
-      description:
-        "Promotion to the Primera División. We're back. Like the phoenix, but in green and white and with more flair. The second division was a formative journey. Like an Erasmus year, but with more suffering and worse cities.",
-    },
-  ],
-  "06-10": [
-    {
-      title: "Betis sign Ricardo Oliveira",
-      description:
-        "Here comes the Brazilian who would make defences across half of Europe cry. Oliveira: pace, power, goals. And a nutmeg on a Sevilla defender that belongs in the Prado Museum.",
-    },
-  ],
-  "07-01": [
-    {
-      title: "Nabil Fekir signs",
-      description:
-        "Fekir signs for Betis and half of Liverpool weeps. The French magician chooses Seville for the sun, the tapas and the sporting project. Well, mostly for the sun and the tapas, let's be honest.",
-    },
-  ],
-  "07-12": [
-    {
-      title: "Betis Foot-Ball Club is born",
-      description:
-        "Some young men in Seville decide to found a football club. They choose green. Good choice. They choose Betis, after the river. Even better choice. They didn't know they were creating a religion. With its miracles, its martyrs and its processions.",
-    },
-  ],
-  "08-15": [
-    {
-      title: "The Pellegrini season begins",
-      description:
-        "The Engineer starts to build something big. Nobody knew it yet. Well, he did. The man has a plan and a poker face that the Monte Carlo Casino would kill for.",
     },
   ],
   "09-12": [
@@ -203,60 +114,11 @@ export const EFEMERIDES_EN: Record<string, EfemerideText[]> = {
         "The seed is sown of what would later be the REAL Betis Balompié. Students from Seville with a ball and a dream. The dream is still alive 117 years later. A bit battered at times, but alive and kicking.",
     },
   ],
-  "09-17": [
-    {
-      title: "Betis 1-0 Ludogorets (Europa League)",
-      description:
-        "A European win at the Villamarín with the anthem playing. If the Betis anthem at 21:00 on a European Thursday doesn't give you goosebumps, see your doctor. You may not have a pulse.",
-    },
-  ],
-  "10-03": [
-    {
-      title: "Derby: Betis 1-2 Sevilla (but we played better)",
-      description:
-        "We lost the derby but we played better. A sentence every Bético has said at least 47 times in their life. Sometimes it's true. Sometimes it's a defence mechanism. Today it was true. Probably.",
-    },
-  ],
   "10-15": [
     {
       title: "Denilson dribbles past half the other team",
       description:
         "Denilson, the most expensive signing in the world in his day, decides to show why. He goes past five opponents, sits on the ball (metaphorically) and the Villamarín loses its mind. A purely Brazilian moment.",
-    },
-  ],
-  "11-07": [
-    {
-      title: "Betis make their Champions League debut",
-      description:
-        "Betis. In the Champions. LEAGUE. With that anthem and everything. We walked out onto the pitch and for one second we thought: 'Is this real?' It was real. As real as the suffering that followed. But THAT MOMENT. That moment was eternal.",
-    },
-  ],
-  "11-20": [
-    {
-      title: "Denilson arrives at Betis",
-      description:
-        "The most expensive signing in the world lands in Seville. DENILSON. At BETIS. The world was amazed. We were amazed. Denilson was probably amazed too when he saw the dressing room. But hey, world football history.",
-    },
-  ],
-  "12-09": [
-    {
-      title: "Betis thrash Valencia 4-1",
-      description:
-        "Pellegrini-ball in its purest form. Four goals against Valencia with football that should be a World Heritage Site. UNESCO was informed but did not reply. Their loss.",
-    },
-  ],
-  "12-14": [
-    {
-      title: "Betis beat Kaiserslautern in the UEFA Cup",
-      description:
-        "A win in Germany. Betis win in Germany. Sounds strange, doesn't it? But it happened. The Germans didn't understand a thing. Fair enough, Betis is hard to understand. Even for us.",
-    },
-  ],
-  "12-22": [
-    {
-      title: "Derby: Betis 2-0 Sevilla at the Villamarín",
-      description:
-        "The derby is ours. 2-0. Merry Christmas. No better present possible. The carols sounded better that year. Everything tasted better. The turrón, the polvorones, the tears of the Sevilla fan next door. Everything.",
     },
   ],
   "01-28": [
@@ -287,27 +149,6 @@ export const EFEMERIDES_EN: Record<string, EfemerideText[]> = {
         "Almost a year since the Cup. Have we stopped celebrating? No. Do we plan to? Also no. The Bético's capacity for continuous celebration astonishes scientists all over the world.",
     },
   ],
-  "05-01": [
-    {
-      title: "Betis secure a Champions League place",
-      description:
-        "Fourth in the league. Qualified for the Champions League. Betis? In the Champions League? Pinch me. No, wait, don't pinch me: it's true and I don't want to wake up.",
-    },
-  ],
-  "06-25": [
-    {
-      title: "Quique Setién signs for Betis",
-      description:
-        "Here comes the man who plays football as if it were chess. Possession, pass, possession, pass. Sometimes we even scored. Revolutionary. Setién turned Betis into a philosophical experience with a ball.",
-    },
-  ],
-  "07-25": [
-    {
-      title: "Borja Iglesias signs for Betis",
-      description:
-        "The Panda arrives in Heliópolis. A striker who celebrates goals as if they surprised even him. Pure goalscoring humility. The best-loved panda in Seville, and that's with the zoo nearby.",
-    },
-  ],
   "08-01": [
     {
       title: "Pre-season begins",
@@ -327,20 +168,6 @@ export const EFEMERIDES_EN: Record<string, EfemerideText[]> = {
       title: "Beñat Etxebarría scores a direct free kick",
       description:
         "Beñat and free kicks. A love story. The ball went up, came down, swerved and went in. The keeper applauded (on the inside). Physics wept. Beñat smiled. Pure magic in the left foot of a Basque who became a Bético at heart.",
-    },
-  ],
-  "11-15": [
-    {
-      title: "Jorge Molina keeps scoring in the second division",
-      description:
-        "Jorge Molina doesn't care about divisions. He scores in the first, he scores in the second, and he would probably score in a veterans' kickabout. The man is a goal machine with legs. An underrated legend.",
-    },
-  ],
-  "12-01": [
-    {
-      title: "Betis survive in the Champions League",
-      description:
-        "Champions League group stage. Betis are suffering, but they are there. THEY ARE THERE. Among the European elite. With the big boys. Suffering as always, yes, but with the Champions League in the background. Premium suffering.",
     },
   ],
   "01-14": [
@@ -448,7 +275,7 @@ export const EFEMERIDES_EN: Record<string, EfemerideText[]> = {
         "At Edinburgh's Roslin Institute, the first cloned mammal in history is born. Dolly the sheep. Scotland cloned a sheep before anyone knew what cloning was. If they could clone Joaquín, Betis would have been first in the queue.",
     },
   ],
-  "08-13": [
+  "08-24": [
     {
       title: "The first Edinburgh Festival",
       description:

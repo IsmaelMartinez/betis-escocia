@@ -104,12 +104,10 @@ export default function BetisEfemerides() {
       <div className="bg-tartan-green px-6 py-4">
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-xs sm:text-sm text-white/80 uppercase tracking-widest">
+            <h2 className="font-display text-xl font-bold uppercase text-white">
               {t.title}
-            </p>
-            <p className="font-display text-lg sm:text-xl font-black text-white uppercase tracking-tight">
-              {dateStr}
-            </p>
+            </h2>
+            <p className="text-sm text-white/90">{dateStr}</p>
           </div>
           <div className="text-3xl sm:text-4xl" aria-hidden="true">
             📜

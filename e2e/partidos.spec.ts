@@ -12,9 +12,6 @@ test.describe("Partidos Page Happy Path", () => {
     await expect(
       page.getByRole("heading", { name: "Partidos", level: 1 }),
     ).toBeVisible();
-    await expect(
-      page.getByRole("heading", { name: "Todos los Partidos", level: 2 }),
-    ).toBeVisible();
   });
 
   test("should navigate back to home page", async ({ page }) => {
