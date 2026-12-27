@@ -5,6 +5,7 @@ const description =
   "The Real Betis supporters club in Edinburgh, Scotland. We watch every Betis match at the Polwarth Tavern, and everyone is welcome.";
 
 // What the English pages show when shared, in place of the Spanish defaults.
+// No openGraph.url: it would give every page the home page's address.
 export const metadata: Metadata = {
   description,
   openGraph: {
@@ -14,7 +15,6 @@ export const metadata: Metadata = {
     title,
     description,
     siteName: "Peña Bética Escocesa",
-    url: "/en",
     images: [
       {
         url: "/images/logo_no_texto.jpg",

@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
+import SeasonalBanner from "@/components/layout/SeasonalBanner";
 import { useLocale } from "@/lib/i18n/useLocale";
 
 interface LayoutProps {
@@ -25,6 +26,7 @@ export default function Layout({ children }: LayoutProps) {
       className="min-h-screen bg-tartan-page text-tartan-navy flex flex-col"
     >
       <Header />
+      <SeasonalBanner />
       <main className="flex-1">{children}</main>
       <Footer />
     </div>

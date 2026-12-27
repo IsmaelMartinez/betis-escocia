@@ -108,7 +108,6 @@ export const metadata: Metadata = {
     description:
       "La peña del Real Betis en Edimburgo, Escocia. Más de 15 años compartiendo la pasión bética en el Polwarth Tavern.",
     siteName: "Peña Bética Escocesa",
-    url: "https://betis-escocia.vercel.app",
     images: [
       {
         url: "/images/logo_no_texto.jpg",
