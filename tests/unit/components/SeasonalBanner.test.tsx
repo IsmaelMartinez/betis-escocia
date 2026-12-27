@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import { usePathname } from "next/navigation";
 import SeasonalBanner from "@/components/layout/SeasonalBanner";
 
@@ -25,6 +25,17 @@ describe("SeasonalBanner", () => {
       "Happy Hogmanay and a green-and-white 2027!",
     );
     expect(screen.getByRole("note")).toHaveAttribute("lang", "en");
+  });
+
+  it("switches itself off at midnight after Reyes on an open page", () => {
+    vi.mocked(usePathname).mockReturnValue("/");
+    vi.useFakeTimers({ now: new Date("2027-01-06T23:59:30Z") });
+    render(<SeasonalBanner />);
+    expect(screen.getByRole("note")).toHaveTextContent("¡Felices Reyes");
+    act(() => {
+      vi.advanceTimersByTime(60_000);
+    });
+    expect(screen.queryByRole("note")).toBeNull();
   });
 
   it("renders nothing outside the season", () => {

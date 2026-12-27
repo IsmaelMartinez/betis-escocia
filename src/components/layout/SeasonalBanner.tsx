@@ -4,8 +4,16 @@ import { useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import { getSeason, getSeasonalGreeting } from "@/lib/seasonal";
 
-// The date never needs watching while a page is open.
-const subscribe = () => () => {};
+// Recheck the date once a minute and when a hidden tab comes back, so a
+// page left open overnight still switches greetings (and off) on time.
+function subscribe(onChange: () => void) {
+  const timer = setInterval(onChange, 60_000);
+  document.addEventListener("visibilitychange", onChange);
+  return () => {
+    clearInterval(timer);
+    document.removeEventListener("visibilitychange", onChange);
+  };
+}
 
 /**
  * A slim festive strip under the header around Christmas, Hogmanay and
