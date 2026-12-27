@@ -1,25 +1,42 @@
+"use client";
+
 import Link from "next/link";
+import { ROUTES } from "@/lib/i18n/locale";
+import { useLocale } from "@/lib/i18n/useLocale";
+
+const TEXT = {
+  es: {
+    title: "Página no encontrada",
+    text: "Lo sentimos, la página que buscas no existe o ha sido movida.",
+    home: "Volver al inicio",
+  },
+  en: {
+    title: "Page not found",
+    text: "Sorry, the page you are looking for does not exist or has moved.",
+    home: "Back to the home page",
+  },
+};
 
 export default function NotFound() {
+  const locale = useLocale();
+  const t = TEXT[locale];
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center px-4">
       <div className="max-w-md w-full text-center">
         <div className="mb-8">
           <h1 className="text-6xl font-black text-betis-green mb-4">404</h1>
           <h2 className="text-2xl font-bold text-betis-black mb-4">
-            Página no encontrada
+            {t.title}
           </h2>
-          <p className="text-gray-600 mb-8">
-            Lo sentimos, la página que buscas no existe o ha sido movida.
-          </p>
+          <p className="text-gray-600 mb-8">{t.text}</p>
         </div>
 
         <div className="space-y-4">
           <Link
-            href="/"
+            href={ROUTES.home[locale]}
             className="inline-block bg-betis-green text-white px-6 py-3 rounded-lg font-semibold hover:bg-betis-green/90 transition-colors"
           >
-            Volver al inicio
+            {t.home}
           </Link>
         </div>
       </div>

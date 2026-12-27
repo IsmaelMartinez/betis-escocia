@@ -1,37 +1,14 @@
-"use client";
+import type { Metadata } from "next";
+import MatchesView from "@/components/pages/MatchesView";
+import { alternatesFor } from "@/lib/i18n/locale";
 
-import { ApiErrorBoundary } from "@/components/ErrorBoundary";
-import BetisPositionWidget from "@/components/widgets/BetisPositionWidget";
-import AllMatches from "@/components/match/AllMatches";
-import SidebarCard from "@/components/SidebarCard";
-import PageHeader from "@/components/layout/PageHeader";
+export const metadata: Metadata = {
+  title: "Partidos",
+  description:
+    "Próximos partidos y resultados del Real Betis. Los vemos todos en el Polwarth Tavern de Edimburgo.",
+  alternates: alternatesFor("matches", "es"),
+};
 
 export default function MatchesPage() {
-  return (
-    <div className="min-h-screen">
-      <PageHeader
-        eyebrow="Todos los vemos en el Polwarth Tavern"
-        title="Partidos"
-      />
-
-      <section className="py-10">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-4">
-            <div className="lg:col-span-3">
-              <ApiErrorBoundary>
-                <AllMatches />
-              </ApiErrorBoundary>
-            </div>
-            <div className="lg:col-span-1">
-              <div className="sticky top-24 space-y-6">
-                <SidebarCard>
-                  <BetisPositionWidget />
-                </SidebarCard>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
-  );
+  return <MatchesView locale="es" />;
 }

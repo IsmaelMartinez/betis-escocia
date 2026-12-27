@@ -49,6 +49,11 @@ describe("sitemap", () => {
         `${BASE_URL}/visita`,
         `${BASE_URL}/historia`,
         `${BASE_URL}/en`,
+        `${BASE_URL}/en/matches`,
+        `${BASE_URL}/en/table`,
+        `${BASE_URL}/en/club`,
+        `${BASE_URL}/en/visit`,
+        `${BASE_URL}/en/history`,
       ].sort(),
     );
   });

@@ -3,7 +3,6 @@ import { render, screen, fireEvent, within } from "@testing-library/react";
 import LaPenaPage from "@/app/la-pena/page";
 import HistoriaPage from "@/app/historia/page";
 import VisitaPage from "@/app/visita/page";
-import EnglishPage, { metadata as enMetadata } from "@/app/en/page";
 import { LEYENDAS } from "@/data/leyendas";
 import { JOAQUIN_MOMENTS } from "@/data/joaquin";
 
@@ -79,24 +78,5 @@ describe("/visita", () => {
       "href",
       expect.stringContaining("Polwarth+Tavern"),
     );
-  });
-});
-
-describe("/en", () => {
-  it("is in English, says the essentials and links back to Spanish", () => {
-    const { container } = render(<EnglishPage />);
-    expect(container.firstChild).toHaveAttribute("lang", "en");
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      "Real Betis in Scotland",
-    );
-    expect(screen.getByText("Every Betis match")).toBeInTheDocument();
-    expect(
-      screen.getByRole("link", { name: "Ir a la web en español" }),
-    ).toHaveAttribute("href", "/");
-    expect(enMetadata.alternates?.languages).toEqual({ es: "/", en: "/en" });
-    // English link text pointing at a Spanish page: hrefLang, not lang.
-    const matches = screen.getByRole("link", { name: "Upcoming matches" });
-    expect(matches).toHaveAttribute("hreflang", "es");
-    expect(matches).not.toHaveAttribute("lang");
   });
 });

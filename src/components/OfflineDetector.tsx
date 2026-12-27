@@ -2,12 +2,19 @@
 
 import React from "react";
 import { useOnlineStatus } from "@/hooks/useOnlineStatus";
+import { useLocale } from "@/lib/i18n/useLocale";
+
+const TEXT = {
+  es: "Sin conexión a internet - Mostrando información guardada",
+  en: "No internet connection - Showing saved information",
+};
 
 interface OfflineMessageProps {
   readonly isOnline: boolean;
 }
 
 export function OfflineMessage({ isOnline }: OfflineMessageProps) {
+  const locale = useLocale();
   if (isOnline) return null;
 
   return (
@@ -26,7 +33,7 @@ export function OfflineMessage({ isOnline }: OfflineMessageProps) {
             d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
           />
         </svg>
-        <span>Sin conexión a internet - Mostrando información guardada</span>
+        <span>{TEXT[locale]}</span>
       </div>
     </div>
   );
