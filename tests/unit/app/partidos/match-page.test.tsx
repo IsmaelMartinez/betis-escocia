@@ -106,6 +106,9 @@ describe("/partidos/[matchId]", () => {
 
     expect(getCachedMatchById).toHaveBeenCalledWith(501);
     expect(screen.getAllByText("2 - 2").length).toBeGreaterThan(0);
+    expect(
+      screen.getByText("04/01/2027 · 20:00 (hora de Escocia)"),
+    ).toBeInTheDocument();
     expect(screen.getByText("1 - 0")).toBeInTheDocument();
     expect(screen.getByText("4 - 3")).toBeInTheDocument();
     expect(screen.getByText("Estadio Benito Villamarín")).toBeInTheDocument();
@@ -127,7 +130,7 @@ describe("/partidos/[matchId]", () => {
     );
     await renderPage("501");
 
-    expect(screen.getAllByText("Hora por confirmar")).toHaveLength(2);
+    expect(screen.getAllByText("Hora por confirmar")).toHaveLength(1);
     expect(screen.queryByText(/00:00/)).toBeNull();
     expect(screen.getByText("Estadio visitante")).toBeInTheDocument();
     expect(screen.getAllByText("24/01/2027").length).toBeGreaterThan(0);
@@ -137,7 +140,7 @@ describe("/partidos/[matchId]", () => {
     vi.mocked(getCachedMatchById).mockResolvedValue(match({ status: "TIMED" }));
     await renderPage("501");
     expect(
-      screen.getByText(/^\d\d:\d\d \(hora de Escocia\)$/),
+      screen.getByText("04/01/2027 · hora de Escocia"),
     ).toBeInTheDocument();
     expect(screen.queryByText(/Hora por confirmar/)).toBeNull();
   });
@@ -147,8 +150,10 @@ describe("/partidos/[matchId]", () => {
       match({ utcDate: "2027-05-15T23:30:00Z" }),
     );
     await renderPage("501");
-    expect(screen.getByText("00:30 (hora de Escocia)")).toBeInTheDocument();
-    expect(screen.getAllByText("16/05/2027").length).toBeGreaterThan(0);
+    expect(screen.getByText("00:30")).toBeInTheDocument();
+    expect(
+      screen.getByText("16/05/2027 · hora de Escocia"),
+    ).toBeInTheDocument();
   });
 
   it("marks a match being played", async () => {
@@ -175,7 +180,7 @@ describe("/en/matches/[matchId]", () => {
     expect(screen.getByText("Matchday 18")).toBeInTheDocument();
     expect(screen.getByText("Scheduled")).toBeInTheDocument();
     expect(screen.getAllByText("Kick-off time to be confirmed")).toHaveLength(
-      2,
+      1,
     );
     expect(
       screen.getByRole("link", { name: "Back to matches" }),

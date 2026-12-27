@@ -21,14 +21,13 @@ describe("English texts cover all the Spanish content", () => {
   });
 
   it("keeps year and category and changes the text", () => {
-    const [uefa, copa] = getEfemeridesForDate(new Date(2026, 3, 23), "en");
-    expect(uefa.year).toBe(2005);
+    const [copa] = getEfemeridesForDate(new Date(2026, 3, 23), "en");
     expect(copa).toMatchObject({
       year: 2022,
       category: "titulo",
       title: "BETIS WIN THE COPA DEL REY",
     });
-    const [fallback] = getEfemeridesForDate(new Date(2026, 11, 27), "en");
+    const [fallback] = getEfemeridesForDate(new Date(2026, 11, 29), "en");
     expect(fallback.title).toBe("December: Edinburgh lights up");
     expect(getCategoryLabel("escocia", "en")).toBe("Scotland");
   });

@@ -35,14 +35,10 @@ describe("Home page", () => {
     ).toHaveAttribute("href", "/la-pena");
   });
 
-  it("keeps standings, «Tal día como hoy», the join steps and photos", () => {
+  it("keeps standings, «Tal día como hoy» and photos", () => {
     render(<Home />);
     expect(screen.getByTestId("standings")).toBeInTheDocument();
-    expect(screen.getByText("Tal día como hoy")).toBeInTheDocument();
     expect(screen.getByTestId("efemerides")).toBeInTheDocument();
-    for (const step of ["Aparece", "Conéctate", "Disfruta"]) {
-      expect(screen.getByRole("heading", { name: step })).toBeInTheDocument();
-    }
     expect(
       screen.getByRole("link", { name: "Ver fotos en Instagram" }),
     ).toHaveAttribute("href", "https://www.instagram.com/rbetisescocia/");

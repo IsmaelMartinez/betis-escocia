@@ -9,6 +9,7 @@
 
 import type { Locale } from "@/lib/i18n/locale";
 import { EFEMERIDES_EN, EFEMERIDES_FALLBACKS_EN } from "./efemerides.en";
+import { MORE_EFEMERIDES } from "./efemerides.more";
 
 export interface Efemeride {
   /** Año del evento */
@@ -25,6 +26,7 @@ export interface Efemeride {
     | "fundacion"
     | "anecdota"
     | "europa"
+    | "cumple"
     | "escocia";
 }
 
@@ -131,24 +133,6 @@ export const EFEMERIDES: Record<string, Efemeride[]> = {
       category: "titulo",
     },
   ],
-  "01-12": [
-    {
-      year: 1993,
-      title: "Nace Dani Ceballos",
-      description:
-        "En Utrera nace un niño que de mayor haría cosas ilegales con un balón. Bueno, legales pero que deberían ser ilegales por lo bonitas. Canterano, campeón, leyenda. En ese orden.",
-      category: "anecdota",
-    },
-  ],
-  "01-18": [
-    {
-      year: 2019,
-      title: "Lo Celso la lía en el Camp Nou",
-      description:
-        "Giovani Lo Celso decide que el Camp Nou es su jardín particular y marca un golazo que deja a Piqué buscando su dignidad por el área. Noche mágica en Barcelona, cosa que no se dice todos los días si eres del Betis.",
-      category: "gol",
-    },
-  ],
 
   // === FEBRERO ===
   "02-10": [
@@ -169,35 +153,8 @@ export const EFEMERIDES: Record<string, Efemeride[]> = {
       category: "anecdota",
     },
   ],
-  "02-21": [
-    {
-      year: 2018,
-      title: "Betis 3-5 Barcelona (sí, perdimos, pero...)",
-      description:
-        "Messi marca un hat-trick y el Villamarín le aplaude de pie. ¿Masoquismo? No. Señorío. El bético reconoce el arte aunque le duela. Luego fuimos a casa llorando, pero con clase. MUCHA clase.",
-      category: "anecdota",
-    },
-  ],
 
   // === MARZO ===
-  "03-12": [
-    {
-      year: 2022,
-      title: "Fekir golazo contra la Real Sociedad",
-      description:
-        "Nabil Fekir decide que la física es una sugerencia y mete un gol desde fuera del área que aún está entrando. El portero rival todavía sigue mirando al cielo preguntándose qué ha pasado.",
-      category: "gol",
-    },
-  ],
-  "03-17": [
-    {
-      year: 1935,
-      title: "El Betis campeón de Liga",
-      description:
-        "EL BETIS CAMPEÓN DE LIGA. Sí, de LIGA. Primera división. La buena. Con 15 plantilla y menos presupuesto que el catering del Madrid. Hazaña irrepetible. Literalmente, llevamos 90 años intentando repetirla.",
-      category: "titulo",
-    },
-  ],
 
   // === ABRIL ===
   "04-08": [
@@ -211,13 +168,6 @@ export const EFEMERIDES: Record<string, Efemeride[]> = {
   ],
   "04-23": [
     {
-      year: 2005,
-      title: "Betis en semifinales de Copa de la UEFA",
-      description:
-        "El Betis en semifinales europeas. SEMI-FI-NA-LES. Suena a ciencia ficción, pero pasó. Toda Sevilla verdecía. La otra mitad de Sevilla no se lo creía. Nosotros tampoco, pero ahí estábamos. GLORIOSO.",
-      category: "europa",
-    },
-    {
       year: 2022,
       title: "BETIS CAMPEÓN DE COPA DEL REY",
       description:
@@ -227,75 +177,12 @@ export const EFEMERIDES: Record<string, Efemeride[]> = {
   ],
 
   // === MAYO ===
-  "05-12": [
-    {
-      year: 2019,
-      title: "Joaquín hat-trick con 37 años",
-      description:
-        "Joaquín, con 37 primaveras a cuestas, le mete TRES goles al Athletic. El hombre que desafía al tiempo, a la lógica y a la ciencia. En Portoví hay una estatua suya. En nuestros corazones también.",
-      category: "gol",
-    },
-  ],
-  "05-28": [
-    {
-      year: 2005,
-      title: "Betis gana la Copa del Rey en el Calderón",
-      description:
-        "Gol de Dani en el minuto 37. Betis 2-1 Osasuna. Madrid se tiñe de verde. Un bético cualquiera llora en la grada. Otro llora en su casa. Otro llora en el bar. Básicamente, toda Sevilla llorando de alegría. Menos la mitad, que lloraba de rabia.",
-      category: "titulo",
-    },
-  ],
 
   // === JUNIO ===
-  "06-01": [
-    {
-      year: 2015,
-      title: "El Betis vuelve a Primera",
-      description:
-        "Ascenso a Primera División. Volvemos. Como el Ave Fénix pero en verdiblanco y con más arte. Segunda División fue un viaje formativo. Como un Erasmus pero con más sufrimiento y peores ciudades.",
-      category: "anecdota",
-    },
-  ],
-  "06-10": [
-    {
-      year: 2003,
-      title: "El Betis ficha a Ricardo Oliveira",
-      description:
-        "Llega el brasileño que haría llorar a las defensas de media Europa. Oliveira: velocidad, potencia, gol. Y un caño al defensa del Sevilla que debería estar en el Museo del Prado.",
-      category: "fichaje",
-    },
-  ],
 
   // === JULIO ===
-  "07-01": [
-    {
-      year: 2020,
-      title: "Fichaje de Nabil Fekir",
-      description:
-        "Fekir firma por el Betis y medio Liverpool llora. El mago francés elige Sevilla por el sol, las tapas y el proyecto deportivo. Bueno, sobre todo por el sol y las tapas, seamos honestos.",
-      category: "fichaje",
-    },
-  ],
-  "07-12": [
-    {
-      year: 1914,
-      title: "Nace el Betis Foot-Ball Club",
-      description:
-        "Unos jóvenes de Sevilla deciden fundar un club de fútbol. Eligen el verde. Buena elección. Eligen Betis, por el río. Mejor elección aún. No sabían que estaban creando una religión. Con sus milagros, sus mártires y sus procesiones.",
-      category: "fundacion",
-    },
-  ],
 
   // === AGOSTO ===
-  "08-15": [
-    {
-      year: 2021,
-      title: "Arranca la temporada de Pellegrini",
-      description:
-        "El Ingeniero empieza a construir algo grande. Nadie lo sabía todavía. Bueno, él sí. El hombre tiene un plan y una cara de póker que ya la quisiera el Casino de Montecarlo.",
-      category: "anecdota",
-    },
-  ],
 
   // === SEPTIEMBRE ===
   "09-12": [
@@ -307,26 +194,8 @@ export const EFEMERIDES: Record<string, Efemeride[]> = {
       category: "fundacion",
     },
   ],
-  "09-17": [
-    {
-      year: 2022,
-      title: "Betis 1-0 Ludogorets (Europa League)",
-      description:
-        "Victoria europea en el Villamarín con el himno sonando. Si no se te pone la piel de gallina con el himno del Betis a las 21:00 un jueves europeo, consulta a su médico. Puede que no tenga pulso.",
-      category: "europa",
-    },
-  ],
 
   // === OCTUBRE ===
-  "10-03": [
-    {
-      year: 2019,
-      title: "Derbi Betis 1-2 Sevilla (pero jugamos mejor)",
-      description:
-        "Perdimos el derbi pero jugamos mejor. Frase que todo bético ha dicho al menos 47 veces en su vida. A veces es verdad. A veces es mecanismo de defensa. Hoy era verdad. Probablemente.",
-      category: "anecdota",
-    },
-  ],
   "10-15": [
     {
       year: 2002,
@@ -338,53 +207,8 @@ export const EFEMERIDES: Record<string, Efemeride[]> = {
   ],
 
   // === NOVIEMBRE ===
-  "11-07": [
-    {
-      year: 2004,
-      title: "Betis debuta en Champions League",
-      description:
-        "El Betis. En la Champions. LEAGUE. Con el himno ese y todo. Salimos al campo y durante un segundo pensamos: '¿Esto es real?'. Era real. Tan real como el sufrimiento posterior. Pero ESE MOMENTO. Ese momento fue eterno.",
-      category: "europa",
-    },
-  ],
-  "11-20": [
-    {
-      year: 1997,
-      title: "Llega Denilson al Betis",
-      description:
-        "El fichaje más caro del mundo aterriza en Sevilla. DENILSON. En el BETIS. El mundo flipaba. Nosotros flipábamos. Denilson probablemente también flipaba viendo el vestuario. Pero oye, historia del fútbol mundial.",
-      category: "fichaje",
-    },
-  ],
 
   // === DICIEMBRE ===
-  "12-09": [
-    {
-      year: 2021,
-      title: "Betis golea al Valencia 4-1",
-      description:
-        "Pellegrini-ball en estado puro. Cuatro goles al Valencia con un fútbol que debería ser patrimonio de la humanidad. La UNESCO fue informada pero no contestó. Su pérdida.",
-      category: "gol",
-    },
-  ],
-  "12-14": [
-    {
-      year: 2003,
-      title: "Betis gana al Kaiserslautern en UEFA",
-      description:
-        "Victoria en Alemania. El Betis gana en Alemania. Suena raro, ¿verdad? Pero pasó. Los alemanes no entendían nada. Normal, es difícil entender al Betis. Hasta para nosotros.",
-      category: "europa",
-    },
-  ],
-  "12-22": [
-    {
-      year: 2002,
-      title: "Derbi Betis 2-0 Sevilla en Villamarín",
-      description:
-        "Derbi nuestro. 2-0. Feliz Navidad. Mejor regalo imposible. Los villancicos sonaban mejor ese año. Todo sabía mejor. El turrón, el polvorón, las lágrimas del vecino sevillista. Todo.",
-      category: "anecdota",
-    },
-  ],
 
   // Extra dates to cover more of the calendar
   "01-28": [
@@ -423,33 +247,6 @@ export const EFEMERIDES: Record<string, Efemeride[]> = {
       category: "titulo",
     },
   ],
-  "05-01": [
-    {
-      year: 2004,
-      title: "El Betis cierra plaza Champions",
-      description:
-        "Cuartos en Liga. Clasificados para la Champions League. ¿El Betis? ¿En la Champions? Pellízquenme. No, espera, no me pellizquen que es verdad y no quiero despertarme.",
-      category: "europa",
-    },
-  ],
-  "06-25": [
-    {
-      year: 2018,
-      title: "Quique Setién firma con el Betis",
-      description:
-        "Llega el hombre que juega al fútbol como si fuera ajedrez. Posesión, toque, posesión, toque. A veces hasta metíamos gol. Revolucionario. Setién convirtió el Betis en una experiencia filosófica con balón.",
-      category: "fichaje",
-    },
-  ],
-  "07-25": [
-    {
-      year: 2019,
-      title: "Borja Iglesias ficha por el Betis",
-      description:
-        "El Panda llega a Heliópolis. Un delantero que celebra los goles como si le sorprendieran a él mismo. Pura humildad goleadora. El panda más querido de Sevilla, y mira que el zoo está cerca.",
-      category: "fichaje",
-    },
-  ],
   "08-01": [
     {
       year: 2017,
@@ -475,24 +272,6 @@ export const EFEMERIDES: Record<string, Efemeride[]> = {
       description:
         "Beñat y las faltas. Una historia de amor. El balón subía, bajaba, giraba y entraba. El portero aplaudía (por dentro). La física lloraba. Beñat sonreía. Magia pura en el pie izquierdo de un vasco que se hizo bético de corazón.",
       category: "gol",
-    },
-  ],
-  "11-15": [
-    {
-      year: 2014,
-      title: "Jorge Molina golea en Segunda",
-      description:
-        "Jorge Molina no entiende de categorías. Mete goles en Primera, en Segunda, probablemente los metería en una pachanga de veteranos. El hombre es una máquina de marcar con patas. Leyenda infravalorada.",
-      category: "gol",
-    },
-  ],
-  "12-01": [
-    {
-      year: 2005,
-      title: "Betis sobrevive en Champions",
-      description:
-        "Fase de grupos de Champions. El Betis sufre, pero está ahí. ESTÁ AHÍ. En la élite europea. Con los grandes. Sufriendo como siempre, sí, pero con Champions League de fondo. El sufrimiento premium.",
-      category: "europa",
     },
   ],
 
@@ -650,7 +429,7 @@ export const EFEMERIDES: Record<string, Efemeride[]> = {
   ],
 
   // === AGOSTO (Escocia) ===
-  "08-13": [
+  "08-24": [
     {
       year: 1947,
       title: "Primer Festival de Edimburgo",
@@ -755,11 +534,16 @@ export function getEfemeridesForDate(
   const day = String(date.getDate()).padStart(2, "0");
   const key = `${month}-${day}`;
 
-  const events = EFEMERIDES[key];
-  if (events && events.length > 0) {
-    return locale === "en"
-      ? events.map((e, i) => ({ ...e, ...EFEMERIDES_EN[key]?.[i] }))
-      : events;
+  const events = (EFEMERIDES[key] ?? []).map((e, i) =>
+    locale === "en" ? { ...e, ...EFEMERIDES_EN[key]?.[i] } : e,
+  );
+  const more = (MORE_EFEMERIDES[key] ?? []).map((e) => ({
+    year: e.year,
+    category: e.category,
+    ...e[locale],
+  }));
+  if (events.length + more.length > 0) {
+    return [...events, ...more];
   }
 
   // Fallback: show Scotland-themed content for the current month
@@ -782,6 +566,7 @@ export function getCategoryEmoji(category: Efemeride["category"]): string {
     fundacion: "🏛️",
     anecdota: "📖",
     europa: "🌍",
+    cumple: "🎂",
     escocia: "🏴󠁧󠁢󠁳󠁣󠁴󠁿",
   };
   return emojis[category];
@@ -802,6 +587,7 @@ export function getCategoryLabel(
       fundacion: "Foundation",
       anecdota: "Pure Betis",
       europa: "Europe",
+      cumple: "Birthday",
       escocia: "Scotland",
     };
     return english[category];
@@ -813,6 +599,7 @@ export function getCategoryLabel(
     fundacion: "Fundación",
     anecdota: "Bético",
     europa: "Europa",
+    cumple: "Cumpleaños",
     escocia: "Escocia",
   };
   return labels[category];

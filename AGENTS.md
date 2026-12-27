@@ -54,7 +54,7 @@ Pre-commit hooks run before each commit: ESLint, Prettier, TypeScript. They inst
 src/
 ├── app/                 # Next.js App Router (pages & two API routes)
 ├── components/          # Reusable React components
-├── data/                # Static content (leyendas, efemérides)
+├── data/                # Static content (leyendas, efemérides; add new dates to efemerides.more.ts)
 ├── lib/                 # Utilities, constants, the API handler wrapper
 ├── services/            # FootballDataService (axios-rate-limited client)
 └── types/               # TypeScript type definitions

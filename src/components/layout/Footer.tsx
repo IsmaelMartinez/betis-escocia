@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { MapPin, MessageCircle, Camera, Hash, Video } from "lucide-react";
 import BetisLogo from "@/components/BetisLogo";
-import { PUB, SOCIALS, pressLinks } from "@/lib/constants/pena";
+import { PUB, SOCIALS } from "@/lib/constants/pena";
 import { ROUTES } from "@/lib/i18n/locale";
 import { useLocale } from "@/lib/i18n/useLocale";
 
@@ -20,7 +20,6 @@ const TEXT = {
     where: "Dónde estamos",
     directions: "Cómo llegar",
     guide: "Guía para visitantes",
-    more: "Más",
     follow: "Síguenos",
   },
   en: {
@@ -28,7 +27,6 @@ const TEXT = {
     where: "Where we are",
     directions: "Directions",
     guide: "Visitors' guide",
-    more: "More",
     follow: "Follow us",
   },
 };
@@ -40,7 +38,7 @@ export default function Footer() {
   return (
     <footer className="bg-tartan-navy text-white/80">
       <div className="bg-tartan h-3" aria-hidden="true" />
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-3 sm:px-6">
         <div>
           <div className="flex items-center gap-3">
             <BetisLogo
@@ -52,9 +50,7 @@ export default function Footer() {
               Peña Bética Escocesa
             </p>
           </div>
-          <p className="mt-3 text-sm">
-            {t.about} <span lang="es">No busques más que no hay.</span>
-          </p>
+          <p className="mt-3 text-sm">{t.about}</p>
         </div>
 
         <div>
@@ -82,26 +78,6 @@ export default function Footer() {
               {t.guide}
             </Link>
           </p>
-        </div>
-
-        <div>
-          <h2 className="font-display text-sm uppercase tracking-wider text-white">
-            {t.more}
-          </h2>
-          <ul className="mt-3 space-y-1.5 text-sm">
-            {pressLinks(locale).map((l) => (
-              <li key={l.href}>
-                <a
-                  href={l.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-white"
-                >
-                  {l.label}
-                </a>
-              </li>
-            ))}
-          </ul>
         </div>
 
         <div>

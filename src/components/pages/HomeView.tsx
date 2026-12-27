@@ -3,7 +3,7 @@ import dynamic from "next/dynamic";
 import Thistle from "@/components/Thistle";
 import NextMatchCard from "@/components/home/NextMatchCard";
 import StandingsSnippet from "@/components/home/StandingsSnippet";
-import { INSTAGRAM, JOIN_STEPS, PUB } from "@/lib/constants/pena";
+import { INSTAGRAM, PUB } from "@/lib/constants/pena";
 import { ROUTES, type Locale } from "@/lib/i18n/locale";
 
 const BetisEfemerides = dynamic(
@@ -15,12 +15,6 @@ const BetisEfemerides = dynamic(
   },
 );
 
-const stepTones = [
-  "border-tartan-green bg-tartan-green",
-  "border-tartan-blue bg-tartan-blue",
-  "border-tartan-purple bg-tartan-purple",
-];
-
 const TEXT = {
   es: {
     badge: "Edimburgo · desde 2010",
@@ -29,8 +23,6 @@ const TEXT = {
     intro: `Vemos todos los partidos del Betis en el ${PUB.name}. Sin cuotas, sin reservas y con los niños bienvenidos.`,
     visit: "¿Vienes de visita?",
     club: "Conoce la peña",
-    onThisDay: "Tal día como hoy",
-    join: "Únete en tres pasos",
     photos: "Fotos de la peña",
     photosText:
       "Partidos en el Polwarth, celebraciones y visitas de béticos de todas partes. Las subimos a Instagram.",
@@ -43,8 +35,6 @@ const TEXT = {
     intro: `We are the Real Betis supporters club in Edinburgh, and we watch every match at the ${PUB.name}. No fees, no booking, and children are welcome.`,
     visit: "Visiting Edinburgh?",
     club: "Meet the club",
-    onThisDay: "On this day",
-    join: "Join in three steps",
     photos: "Club photos",
     photosText:
       "Matches at the Polwarth, celebrations and visits from Betis fans from all over. We post them on Instagram.",
@@ -99,37 +89,7 @@ export default function HomeView({ locale }: { locale: Locale }) {
 
       <section className="mx-auto grid max-w-6xl gap-5 px-4 py-10 sm:px-6 md:grid-cols-2 md:items-start">
         <StandingsSnippet />
-        <div>
-          <h2 className="mb-3 font-display text-2xl font-bold uppercase">
-            {t.onThisDay}
-          </h2>
-          <BetisEfemerides />
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-4 pb-10 sm:px-6">
-        <h2 className="font-display text-3xl font-bold uppercase">{t.join}</h2>
-        <ol className="mt-5 grid gap-5 md:grid-cols-3">
-          {JOIN_STEPS[locale].map((s, i) => {
-            const [border, bg] = stepTones[i].split(" ");
-            return (
-              <li
-                key={s.title}
-                className={`rounded-lg border-t-8 ${border} bg-white p-6 shadow-sm`}
-              >
-                <span
-                  className={`flex h-10 w-10 items-center justify-center rounded-full ${bg} font-display text-lg font-bold text-white`}
-                >
-                  {i + 1}
-                </span>
-                <h3 className="mt-3 font-display text-2xl font-bold uppercase">
-                  {s.title}
-                </h3>
-                <p className="mt-1 text-tartan-muted">{s.text}</p>
-              </li>
-            );
-          })}
-        </ol>
+        <BetisEfemerides />
       </section>
 
       <section className="bg-tartan-purple text-white">

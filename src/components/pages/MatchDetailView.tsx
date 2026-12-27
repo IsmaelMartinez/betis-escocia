@@ -34,7 +34,6 @@ const TEXT = {
     matchday: "Jornada",
     homeTeam: "Local",
     awayTeam: "Visitante",
-    dateAndTime: "Fecha y Hora",
     stadium: "Estadio",
     awayStadiumOf: (opponent: string) => `Estadio del ${opponent}`,
     sevilla: "Sevilla, España",
@@ -70,7 +69,6 @@ const TEXT = {
     matchday: "Matchday",
     homeTeam: "Home",
     awayTeam: "Away",
-    dateAndTime: "Date and time",
     stadium: "Stadium",
     awayStadiumOf: (opponent: string) => `${opponent} stadium`,
     sevilla: "Seville, Spain",
@@ -198,6 +196,12 @@ async function MatchDetailContent({
   const opponent = getOpponent(match);
   const result = getMatchResult(match);
   const betisHome = isBetisHome(match);
+  const zone = SCOTTISH_TIME[locale];
+  // The big figure is the score or the kick-off time; this line completes it.
+  let when = date;
+  if (timeConfirmed) {
+    when += result ? ` · ${time} (${zone})` : ` · ${zone}`;
+  }
 
   return (
     <div className="min-h-screen bg-tartan-page">
@@ -304,7 +308,7 @@ async function MatchDetailContent({
                   {timeConfirmed ? time : KICKOFF_TBC[locale]}
                 </div>
               )}
-              <p className="text-sm text-gray-600 capitalize">{date}</p>
+              <p className="text-sm text-gray-600">{when}</p>
             </div>
 
             {/* Visitor Team (always on right) */}
@@ -336,33 +340,7 @@ async function MatchDetailContent({
 
           {/* Match Details */}
           <div className="border-t pt-6">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-              {/* Date and Time */}
-              <div className="bg-gray-50 rounded-lg p-4">
-                <h3 className="font-semibold text-gray-900 mb-2 flex items-center">
-                  <svg
-                    className="w-5 h-5 mr-2 text-gray-600"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
-                    />
-                  </svg>
-                  {t.dateAndTime}
-                </h3>
-                <p className="text-gray-700 capitalize">{date}</p>
-                <p className="text-gray-700">
-                  {timeConfirmed
-                    ? `${time} (${SCOTTISH_TIME[locale]})`
-                    : KICKOFF_TBC[locale]}
-                </p>
-              </div>
-
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
               {/* Stadium */}
               <div className="bg-gray-50 rounded-lg p-4">
                 <h3 className="font-semibold text-gray-900 mb-2 flex items-center">
@@ -399,7 +377,7 @@ async function MatchDetailContent({
 
               {/* Competition Stage */}
               {match.stage && (
-                <div className="bg-gray-50 rounded-lg p-4 sm:col-span-2 lg:col-span-1">
+                <div className="bg-gray-50 rounded-lg p-4">
                   <h3 className="font-semibold text-gray-900 mb-2 flex items-center">
                     <svg
                       className="w-5 h-5 mr-2 text-gray-600"

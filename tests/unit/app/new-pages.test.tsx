@@ -12,7 +12,10 @@ describe("/la-pena", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
       "La Peña",
     );
-    expect(screen.getByText(/4 de diciembre de 2010/)).toBeInTheDocument();
+    // The founding story is told once, on Historia.
+    expect(
+      screen.getByRole("link", { name: /Cómo empezó todo/ }),
+    ).toHaveAttribute("href", "/historia");
     expect(screen.getAllByText("Polwarth Tavern").length).toBeGreaterThan(0);
     expect(
       screen.getByRole("link", { name: "Guía para visitantes" }),
@@ -28,6 +31,7 @@ describe("/historia", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
       "Historia",
     );
+    expect(screen.getByText(/4 de diciembre de 2010/)).toBeInTheDocument();
     expect(screen.getByText("2010")).toBeInTheDocument();
     const joaquin = document.getElementById("joaquin")!;
     expect(within(joaquin).getAllByRole("listitem")).toHaveLength(

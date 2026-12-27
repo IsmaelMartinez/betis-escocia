@@ -7,12 +7,10 @@ import MatchCard, { convertFootballDataMatchToCardProps } from "./MatchCard";
 
 const TEXT = {
   es: {
-    title: "Todos los Partidos",
     errorTitle: "Error al cargar partidos",
     error: "Error al cargar los partidos",
     retry: "Reintentar",
     empty: "No hay partidos disponibles",
-    count: { all: "total", upcoming: "próximos", past: "pasados" },
     filters: { all: "Todos", upcoming: "Próximos", past: "Pasados" },
     allCompetitions: "Todas",
     noneInCompetition: {
@@ -27,12 +25,10 @@ const TEXT = {
     next: "Siguiente",
   },
   en: {
-    title: "All matches",
     errorTitle: "Could not load the matches",
     error: "There was a problem loading the matches",
     retry: "Try again",
     empty: "No matches available",
-    count: { all: "total", upcoming: "upcoming", past: "past" },
     filters: { all: "All", upcoming: "Upcoming", past: "Past" },
     allCompetitions: "All competitions",
     noneInCompetition: {
@@ -141,7 +137,6 @@ export default function AllMatches({ className = "" }: AllMatchesProps) {
   if (isLoading) {
     return (
       <div className={className}>
-        <h2 className="text-2xl font-bold text-gray-900 mb-6">{t.title}</h2>
         <div className="space-y-4">
           {Array.from({ length: 3 }).map((_, index) => (
             <div
@@ -162,12 +157,11 @@ export default function AllMatches({ className = "" }: AllMatchesProps) {
   if (failed) {
     return (
       <div className={className}>
-        <h2 className="text-2xl font-bold text-gray-900 mb-6">{t.title}</h2>
         <div className="bg-red-50 border border-red-200 rounded-lg p-6 text-center">
           <div className="text-red-600 text-lg mb-2">⚠️</div>
-          <h3 className="text-lg font-medium text-red-800 mb-2">
+          <h2 className="text-lg font-medium text-red-800 mb-2">
             {t.errorTitle}
-          </h3>
+          </h2>
           <p className="text-red-600 mb-4">{t.error}</p>
           <button
             onClick={() => {
@@ -187,10 +181,9 @@ export default function AllMatches({ className = "" }: AllMatchesProps) {
   if (matches.length === 0) {
     return (
       <div className={className}>
-        <h2 className="text-2xl font-bold text-gray-900 mb-6">{t.title}</h2>
         <div className="bg-gray-50 border border-gray-200 rounded-lg p-8 text-center">
           <div className="text-gray-400 text-4xl mb-4">📅</div>
-          <h3 className="text-lg font-medium text-gray-900 mb-2">{t.empty}</h3>
+          <h2 className="text-lg font-medium text-gray-900 mb-2">{t.empty}</h2>
         </div>
       </div>
     );
@@ -199,13 +192,6 @@ export default function AllMatches({ className = "" }: AllMatchesProps) {
   return (
     <div className={className}>
       <div className="mb-6">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4">
-          {t.title}
-          <span className="text-lg font-normal text-gray-600 ml-2">
-            ({counts[filter]} {t.count[filter]})
-          </span>
-        </h2>
-
         <div className="flex flex-wrap gap-2 mb-4">
           {(["all", "upcoming", "past"] as Filter[]).map((value) => (
             <button
