@@ -10,6 +10,7 @@ export function getPositionStyle(position: number): string {
 // Helper function to get position badge
 export function getPositionBadge(
   position: number,
+  relegationText = "DESC",
 ): { text: string; color: string } | null {
   if (position <= 4)
     return { text: "UCL", color: "bg-betis-verde-light text-betis-verde-dark" };
@@ -17,7 +18,8 @@ export function getPositionBadge(
     return { text: "UEL", color: "bg-blue-100 text-scotland-blue" };
   if (position <= 7)
     return { text: "UECL", color: "bg-orange-100 text-orange-800" };
-  if (position >= 18) return { text: "DESC", color: "bg-red-100 text-red-800" };
+  if (position >= 18)
+    return { text: relegationText, color: "bg-red-100 text-red-800" };
   return null;
 }
 

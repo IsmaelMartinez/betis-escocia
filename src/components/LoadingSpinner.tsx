@@ -1,5 +1,7 @@
 "use client";
 
+import { useLocale } from "@/lib/i18n/useLocale";
+
 interface LoadingSpinnerProps {
   readonly size?: "sm" | "md" | "lg";
   readonly className?: string;
@@ -9,8 +11,16 @@ interface LoadingSpinnerProps {
 export default function LoadingSpinner({
   size = "md",
   className = "",
-  label = "Cargando...",
+  label,
 }: LoadingSpinnerProps) {
+  const locale = useLocale();
+  // null or "" hides the text; leaving it out shows the default.
+  const text =
+    label === undefined
+      ? locale === "es"
+        ? "Cargando..."
+        : "Loading..."
+      : label;
   const sizeClasses = {
     sm: "h-4 w-4",
     md: "h-8 w-8",
@@ -21,9 +31,9 @@ export default function LoadingSpinner({
     <div className={`flex flex-col items-center justify-center ${className}`}>
       <div
         className={`${sizeClasses[size]} animate-spin rounded-full border-4 border-gray-300 border-t-betis-green`}
-        aria-label={label}
+        aria-label={text}
       />
-      {label && <p className="mt-2 text-sm text-gray-600">{label}</p>}
+      {text && <p className="mt-2 text-sm text-gray-600">{text}</p>}
     </div>
   );
 }

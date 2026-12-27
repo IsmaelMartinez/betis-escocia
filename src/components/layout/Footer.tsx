@@ -1,7 +1,11 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { MapPin, MessageCircle, Camera, Hash, Video } from "lucide-react";
 import BetisLogo from "@/components/BetisLogo";
-import { PRESS_LINKS, PUB, SOCIALS } from "@/lib/constants/pena";
+import { PUB, SOCIALS, pressLinks } from "@/lib/constants/pena";
+import { ROUTES, localeFromPath, translatePath } from "@/lib/i18n/locale";
 
 const ICONS: Record<string, typeof Camera> = {
   Facebook: MessageCircle,
@@ -10,8 +14,31 @@ const ICONS: Record<string, typeof Camera> = {
   YouTube: Video,
 };
 
+const TEXT = {
+  es: {
+    about: "La peña del Real Betis en Edimburgo desde 2010.",
+    where: "Dónde estamos",
+    directions: "Cómo llegar",
+    guide: "Guía para visitantes",
+    more: "Más",
+    follow: "Síguenos",
+  },
+  en: {
+    about: "The Real Betis supporters club in Edinburgh since 2010.",
+    where: "Where we are",
+    directions: "Directions",
+    guide: "Visitors' guide",
+    more: "More",
+    follow: "Follow us",
+  },
+};
+
 /** Tartán bético footer: navy, tartan strip, the essentials. */
 export default function Footer() {
+  const pathname = usePathname() ?? "/";
+  const locale = localeFromPath(pathname);
+  const other = locale === "es" ? "en" : "es";
+  const t = TEXT[locale];
   return (
     <footer className="bg-tartan-navy text-white/80">
       <div className="bg-tartan h-3" aria-hidden="true" />
@@ -28,14 +55,13 @@ export default function Footer() {
             </p>
           </div>
           <p className="mt-3 text-sm">
-            La peña del Real Betis en Edimburgo desde 2010. No busques más que
-            no hay.
+            {t.about} <span lang="es">No busques más que no hay.</span>
           </p>
         </div>
 
         <div>
           <h2 className="font-display text-sm uppercase tracking-wider text-white">
-            Dónde estamos
+            {t.where}
           </h2>
           <p className="mt-3 flex gap-2 text-sm">
             <MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
@@ -49,20 +75,23 @@ export default function Footer() {
           </p>
           <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
             <a href={PUB.maps} className="underline hover:text-white">
-              Cómo llegar
+              {t.directions}
             </a>
-            <Link href="/visita" className="underline hover:text-white">
-              Guía para visitantes
+            <Link
+              href={ROUTES.visit[locale]}
+              className="underline hover:text-white"
+            >
+              {t.guide}
             </Link>
           </p>
         </div>
 
         <div>
           <h2 className="font-display text-sm uppercase tracking-wider text-white">
-            Más
+            {t.more}
           </h2>
           <ul className="mt-3 space-y-1.5 text-sm">
-            {PRESS_LINKS.map((l) => (
+            {pressLinks(locale).map((l) => (
               <li key={l.href}>
                 <a
                   href={l.href}
@@ -75,8 +104,13 @@ export default function Footer() {
               </li>
             ))}
             <li>
-              <Link href="/en" lang="en" className="hover:text-white">
-                In English
+              <Link
+                href={translatePath(pathname, other)}
+                lang={other}
+                hrefLang={other}
+                className="hover:text-white"
+              >
+                {other === "en" ? "In English" : "En español"}
               </Link>
             </li>
           </ul>
@@ -84,7 +118,7 @@ export default function Footer() {
 
         <div>
           <h2 className="font-display text-sm uppercase tracking-wider text-white">
-            Síguenos
+            {t.follow}
           </h2>
           <ul className="mt-3 flex gap-2">
             {SOCIALS.map((s) => {
@@ -108,9 +142,14 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t border-white/10">
-        <p className="mx-auto max-w-6xl px-4 py-4 text-xs sm:px-6">
-          © {new Date().getFullYear()} Peña Bética Escocesa · ¡Viva er Betis
-          manque pierda!
+        {/* Prerendered pages keep the year of the last deploy; at New Year
+            the browser's may differ, which is harmless. */}
+        <p
+          lang="es"
+          suppressHydrationWarning
+          className="mx-auto max-w-6xl px-4 py-4 text-xs sm:px-6"
+        >
+          {`© ${new Date().getFullYear()} Peña Bética Escocesa · ¡Viva er Betis manque pierda!`}
         </p>
       </div>
     </footer>

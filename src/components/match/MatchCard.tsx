@@ -7,12 +7,38 @@ import type { Match, MatchCardProps } from "@/types/match";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
 import { DATE_FORMAT, DATETIME_FORMAT } from "@/lib/constants/dateFormats";
-import { HORA_POR_CONFIRMAR, isKickoffConfirmed } from "@/lib/matches/kickoff";
+import { KICKOFF_TBC, isKickoffConfirmed } from "@/lib/matches/kickoff";
 import {
   getCompetitionBadge,
   getCompetitionDisplayName,
 } from "@/lib/constants/competitions";
 import { REAL_BETIS_TEAM_ID } from "@/lib/constants/team";
+import { useLocale } from "@/lib/i18n/useLocale";
+
+const TEXT = {
+  es: {
+    matchday: "J",
+    live: "EN VIVO",
+    halfTime: "DESCANSO",
+    finished: "FINALIZADO",
+    postponed: "APLAZADO",
+    suspended: "SUSPENDIDO",
+    cancelled: "CANCELADO",
+    awarded: "OTORGADO",
+    upcoming: "PRÓXIMO",
+  },
+  en: {
+    matchday: "MD",
+    live: "LIVE",
+    halfTime: "HALF TIME",
+    finished: "FULL TIME",
+    postponed: "POSTPONED",
+    suspended: "SUSPENDED",
+    cancelled: "CANCELLED",
+    awarded: "AWARDED",
+    upcoming: "UPCOMING",
+  },
+};
 
 export function convertFootballDataMatchToCardProps(
   match: Match,
@@ -55,11 +81,14 @@ const MatchCard: React.FC<MatchCardProps> = (props) => {
     score,
   } = props;
 
-  // Format date with Spanish locale
+  const locale = useLocale();
+  const t = TEXT[locale];
+
+  // The formats are numeric, so they read the same in both languages
   const formatDate = (dateString: string): string => {
     const matchDate = new Date(dateString);
     if (!isKickoffConfirmed(status)) {
-      return `${format(matchDate, DATE_FORMAT, { locale: es })} · ${HORA_POR_CONFIRMAR}`;
+      return `${format(matchDate, DATE_FORMAT, { locale: es })} · ${KICKOFF_TBC[locale]}`;
     }
     return format(matchDate, DATETIME_FORMAT, { locale: es });
   };
@@ -72,25 +101,25 @@ const MatchCard: React.FC<MatchCardProps> = (props) => {
     switch (status) {
       case "IN_PLAY":
         return {
-          text: "EN VIVO",
+          text: t.live,
           color: "bg-red-500 text-white animate-pulse",
         };
       case "PAUSED":
-        return { text: "DESCANSO", color: "bg-orange-500 text-white" };
+        return { text: t.halfTime, color: "bg-orange-500 text-white" };
       case "FINISHED":
-        return { text: "FINALIZADO", color: "bg-gray-500 text-white" };
+        return { text: t.finished, color: "bg-gray-500 text-white" };
       case "POSTPONED":
-        return { text: "APLAZADO", color: "bg-yellow-500 text-white" };
+        return { text: t.postponed, color: "bg-yellow-500 text-white" };
       case "SUSPENDED":
-        return { text: "SUSPENDIDO", color: "bg-red-600 text-white" };
+        return { text: t.suspended, color: "bg-red-600 text-white" };
       case "CANCELLED":
-        return { text: "CANCELADO", color: "bg-gray-600 text-white" };
+        return { text: t.cancelled, color: "bg-gray-600 text-white" };
       case "AWARDED":
-        return { text: "OTORGADO", color: "bg-purple-500 text-white" };
+        return { text: t.awarded, color: "bg-purple-500 text-white" };
       case "SCHEDULED":
       case "TIMED":
       default:
-        return { text: "PRÓXIMO", color: "bg-betis-verde text-white" };
+        return { text: t.upcoming, color: "bg-betis-verde text-white" };
     }
   };
 
@@ -152,7 +181,8 @@ const MatchCard: React.FC<MatchCardProps> = (props) => {
         </div>
         {matchday && (
           <span className="text-xs bg-white/20 px-2 py-1 rounded-full">
-            J{matchday}
+            {t.matchday}
+            {matchday}
           </span>
         )}
       </div>

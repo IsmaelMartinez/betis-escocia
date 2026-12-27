@@ -7,19 +7,35 @@ import {
   getCategoryLabel,
   type Efemeride,
 } from "@/data/efemerides";
+import type { Locale } from "@/lib/i18n/locale";
+import { useLocale } from "@/lib/i18n/useLocale";
+
+const TEXT = {
+  es: {
+    region: "Tal día como hoy en la historia del Betis y de Escocia",
+    title: "Tal día como hoy",
+    tagline: "Historia del Real Betis Balompié y de Escocia",
+  },
+  en: {
+    region: "On this day in the history of Betis and Scotland",
+    title: "On this day",
+    tagline: "The history of Real Betis Balompié and Scotland",
+  },
+};
 
 const subscribeToNothing = () => () => {};
 
-function formatDateSpanish(date: Date): string {
-  return new Intl.DateTimeFormat("es-ES", {
+function formatDay(date: Date, locale: Locale): string {
+  return new Intl.DateTimeFormat(locale === "es" ? "es-ES" : "en-GB", {
     day: "numeric",
     month: "long",
   }).format(date);
 }
 
 function EfemerideCard({ efemeride }: { efemeride: Efemeride }) {
+  const locale = useLocale();
   const emoji = getCategoryEmoji(efemeride.category);
-  const label = getCategoryLabel(efemeride.category);
+  const label = getCategoryLabel(efemeride.category, locale);
 
   return (
     <div className="relative">
@@ -53,6 +69,8 @@ function EfemerideCard({ efemeride }: { efemeride: Efemeride }) {
 }
 
 export default function BetisEfemerides() {
+  const locale = useLocale();
+  const t = TEXT[locale];
   // The page is prerendered, so "today" must come from the visitor's browser.
   // The server snapshot is empty, which renders nothing until hydration.
   const todayKey = useSyncExternalStore(
@@ -65,10 +83,10 @@ export default function BetisEfemerides() {
     [todayKey],
   );
   const efemerides = useMemo<Efemeride[]>(
-    () => (today ? getEfemeridesForDate(today) : []),
-    [today],
+    () => (today ? getEfemeridesForDate(today, locale) : []),
+    [today, locale],
   );
-  const dateStr = today ? formatDateSpanish(today) : "";
+  const dateStr = today ? formatDay(today, locale) : "";
 
   if (efemerides.length === 0) {
     return null;
@@ -78,7 +96,7 @@ export default function BetisEfemerides() {
     <div
       className="relative bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden"
       role="region"
-      aria-label="Tal día como hoy en la historia del Betis y de Escocia"
+      aria-label={t.region}
     >
       {/* Decorative pattern corner */}
 
@@ -87,7 +105,7 @@ export default function BetisEfemerides() {
         <div className="flex items-center justify-between">
           <div>
             <p className="text-xs sm:text-sm text-white/80 uppercase tracking-widest">
-              Tal día como hoy
+              {t.title}
             </p>
             <p className="font-display text-lg sm:text-xl font-black text-white uppercase tracking-tight">
               {dateStr}
@@ -113,7 +131,7 @@ export default function BetisEfemerides() {
         {/* Footer tagline */}
         <div className="mt-5 pt-4 border-t border-gray-100">
           <p className="font-body text-xs text-gray-500 italic text-center">
-            Historia del Real Betis Balompié y de Escocia &middot; Manque pierda
+            {t.tagline} &middot; <span lang="es">Manque pierda</span>
           </p>
         </div>
       </div>

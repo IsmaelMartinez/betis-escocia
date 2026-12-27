@@ -122,7 +122,6 @@ test.describe("Site Navigation", () => {
       "/la-pena",
       "/historia",
       "/visita",
-      "/en",
     ];
 
     for (const link of navigationLinks) {
@@ -169,6 +168,55 @@ test.describe("Site Navigation", () => {
     // Should start at top of new page
     const scrollY = await page.evaluate(() => window.scrollY);
     expect(scrollY).toBe(0);
+  });
+
+  test("English readers stay in English on every section", async ({ page }) => {
+    await page.goto("/en");
+    const nav = page.getByRole("navigation", { name: "Main" });
+    for (const [name, path] of [
+      ["Matches", "/en/matches"],
+      ["Table", "/en/table"],
+      ["The Club", "/en/club"],
+      ["History", "/en/history"],
+    ]) {
+      await nav.getByRole("link", { name, exact: true }).click();
+      await page.waitForURL(`**${path}`);
+      await expect(
+        page.getByRole("heading", { name, level: 1, exact: true }),
+      ).toBeVisible();
+      await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    }
+  });
+
+  test("the language switch keeps you on the same page", async ({ page }) => {
+    await page.goto("/historia");
+    await page
+      .getByRole("navigation", { name: "Principal" })
+      .getByRole("link", { name: "EN" })
+      .click();
+    await page.waitForURL("**/en/history");
+    await expect(
+      page.getByRole("heading", { name: "Betis legends" }),
+    ).toBeVisible();
+    await page
+      .getByRole("navigation", { name: "Main" })
+      .getByRole("link", { name: "ES", exact: true })
+      .click();
+    await page.waitForURL(/\/historia$/);
+    await expect(
+      page.getByRole("heading", { name: "Leyendas béticas" }),
+    ).toBeVisible();
+    await expect(page.locator("html")).toHaveAttribute("lang", "es");
+  });
+
+  test("unknown English addresses get an English 404", async ({
+    page,
+    expectErrorFrom,
+  }) => {
+    expectErrorFrom("/en/nope");
+    const response = await page.goto("/en/nope");
+    expect(response?.status()).toBe(404);
+    await expect(page.getByText("Page not found")).toBeVisible();
   });
 
   test("should offer the English page", async ({ page }) => {

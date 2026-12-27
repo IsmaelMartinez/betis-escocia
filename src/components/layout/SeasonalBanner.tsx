@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { usePathname } from "next/navigation";
+import { useLocale } from "@/lib/i18n/useLocale";
 import { getSeason, getSeasonalGreeting } from "@/lib/seasonal";
 
 // Recheck the date once a minute and when a hidden tab comes back, so a
@@ -22,8 +22,7 @@ function subscribe(onChange: () => void) {
  * dates it renders nothing.
  */
 export default function SeasonalBanner() {
-  const pathname = usePathname() ?? "/";
-  const lang = pathname === "/en" || pathname.startsWith("/en/") ? "en" : "es";
+  const lang = useLocale();
   const season = useSyncExternalStore(
     subscribe,
     () => getSeason(new Date()),

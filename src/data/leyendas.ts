@@ -1,3 +1,6 @@
+import type { Locale } from "@/lib/i18n/locale";
+import { ERA_CONFIG_EN, LEYENDAS_EN } from "./leyendas.en";
+
 export type PlayerEra =
   "clasicos" | "era-dorada" | "corazon-verdiblanco" | "nuevo-betis";
 
@@ -317,3 +320,14 @@ export const LEYENDAS: Player[] = [
     stats: "Copa del Rey 2022 · +150 partidos",
   },
 ];
+
+export function eraConfig(locale: Locale) {
+  return locale === "en" ? ERA_CONFIG_EN : ERA_CONFIG;
+}
+
+/** The legends with their texts in the given language. */
+export function legends(locale: Locale): Player[] {
+  return locale === "en"
+    ? LEYENDAS.map((p) => ({ ...p, ...LEYENDAS_EN[p.id] }))
+    : LEYENDAS;
+}
