@@ -136,8 +136,19 @@ describe("/partidos/[matchId]", () => {
   it("shows the kick-off time once it is set", async () => {
     vi.mocked(getCachedMatchById).mockResolvedValue(match({ status: "TIMED" }));
     await renderPage("501");
-    expect(screen.getByText(/^\d\d:\d\d \(hora local\)$/)).toBeInTheDocument();
+    expect(
+      screen.getByText(/^\d\d:\d\d \(hora de Escocia\)$/),
+    ).toBeInTheDocument();
     expect(screen.queryByText(/Hora por confirmar/)).toBeNull();
+  });
+
+  it("shows summer kick-offs in Scottish time, not the server's", async () => {
+    vi.mocked(getCachedMatchById).mockResolvedValue(
+      match({ utcDate: "2027-05-15T23:30:00Z" }),
+    );
+    await renderPage("501");
+    expect(screen.getByText("00:30 (hora de Escocia)")).toBeInTheDocument();
+    expect(screen.getAllByText("16/05/2027").length).toBeGreaterThan(0);
   });
 
   it("marks a match being played", async () => {

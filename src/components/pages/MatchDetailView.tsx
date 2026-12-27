@@ -9,10 +9,13 @@ import LoadingSpinner from "@/components/LoadingSpinner";
 import ShareMatch from "@/components/match/ShareMatch";
 import BetisLogo from "@/components/BetisLogo";
 import { Suspense } from "react";
-import { format } from "date-fns";
-import { es } from "date-fns/locale";
-import { KICKOFF_TBC, isKickoffConfirmed } from "@/lib/matches/kickoff";
-import { DATE_FORMAT, TIME_FORMAT } from "@/lib/constants/dateFormats";
+import {
+  KICKOFF_TBC,
+  SCOTTISH_TIME,
+  isKickoffConfirmed,
+  matchDate,
+  matchTime,
+} from "@/lib/matches/kickoff";
 import { ROUTES, alternatesFor, type Locale } from "@/lib/i18n/locale";
 
 export interface MatchDetailPageProps {
@@ -32,7 +35,6 @@ const TEXT = {
     homeTeam: "Local",
     awayTeam: "Visitante",
     dateAndTime: "Fecha y Hora",
-    localTime: "hora local",
     stadium: "Estadio",
     awayStadiumOf: (opponent: string) => `Estadio del ${opponent}`,
     sevilla: "Sevilla, España",
@@ -69,7 +71,6 @@ const TEXT = {
     homeTeam: "Home",
     awayTeam: "Away",
     dateAndTime: "Date and time",
-    localTime: "local time",
     stadium: "Stadium",
     awayStadiumOf: (opponent: string) => `${opponent} stadium`,
     sevilla: "Seville, Spain",
@@ -122,13 +123,11 @@ export async function matchDetailMetadata(
 
     const opponent =
       match.homeTeam.id === 90 ? match.awayTeam.name : match.homeTeam.name;
-    const matchDate = format(new Date(match.utcDate), DATE_FORMAT, {
-      locale: es,
-    });
+    const date = matchDate(match.utcDate);
 
     return {
-      title: `Real Betis vs ${opponent} - ${matchDate} - Peña Bética Escocesa`,
-      description: t.description(opponent, matchDate),
+      title: `Real Betis vs ${opponent} - ${date} - Peña Bética Escocesa`,
+      description: t.description(opponent, date),
       alternates: alternatesFor("matches", locale, `/${matchId}`),
     };
   } catch (error) {
@@ -137,15 +136,6 @@ export async function matchDetailMetadata(
       title: t.fallbackTitle,
     };
   }
-}
-
-// Format date and time for display
-function formatMatchDateTime(utcDate: string): { date: string; time: string } {
-  const matchDate = new Date(utcDate);
-  const date = format(matchDate, DATE_FORMAT, { locale: es });
-  const time = format(matchDate, TIME_FORMAT, { locale: es });
-
-  return { date, time };
 }
 
 // Get status badge styles
@@ -202,7 +192,8 @@ async function MatchDetailContent({
     notFound();
   }
 
-  const { date, time } = formatMatchDateTime(match.utcDate);
+  const date = matchDate(match.utcDate);
+  const time = matchTime(match.utcDate);
   const timeConfirmed = isKickoffConfirmed(match.status);
   const opponent = getOpponent(match);
   const result = getMatchResult(match);
@@ -367,7 +358,7 @@ async function MatchDetailContent({
                 <p className="text-gray-700 capitalize">{date}</p>
                 <p className="text-gray-700">
                   {timeConfirmed
-                    ? `${time} (${t.localTime})`
+                    ? `${time} (${SCOTTISH_TIME[locale]})`
                     : KICKOFF_TBC[locale]}
                 </p>
               </div>
