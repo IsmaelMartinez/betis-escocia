@@ -83,7 +83,7 @@ The peña voted for the "Tartán bético" design in December 2026. Build new UI 
 
 - Colours: `tartan-blue` (#0065bd, saltire blue: header, section heads), `tartan-green` (#007f40, Betis green darkened for 4.5:1 text contrast: primary buttons, active nav, Betis row; the `.bg-tartan` pattern keeps the vivid #00954c), `tartan-purple` (#6b2c91, thistle: eyebrows, highlight bands), `tartan-navy` (#0e1b3d: text, footer), `tartan-page` (#f2f5fb: page background), `tartan-muted` (#4b5a7a: secondary text). Use them as Tailwind classes, e.g. `bg-tartan-blue`, `text-tartan-muted`.
 - One tartan treatment: `.bg-tartan` (and `.bg-saltire` for the flag band) as a frame only (header strip, page hero band, footer strip). Never put running text on it: titles sit on white cards (`PageHeader`).
-- No decorative layers: no `pattern-*` overlays, glows or hero-fusion gradients.
+- No decorative layers: no `pattern-*` overlays, glows or hero-fusion gradients. The one exception is seasonal: from 1 December to 6 January `SeasonalBanner` shows a greeting (dates in `src/lib/seasonal.ts`) with light snow, plus fireworks on 31 December and 1 January. Visitors can switch the effects off for two days, and they never run with `prefers-reduced-motion`.
 - Two typefaces: Oswald (`font-display`) for headings, Source Sans 3 for everything else. `font-accent` now maps to the body face.
 
 The older brand colours below still exist and remain valid for existing components.
