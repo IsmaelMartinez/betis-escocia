@@ -1,3 +1,5 @@
+import { subscribeToClock } from "@/lib/clock";
+
 /**
  * Whether the festive effects (snow, plus fireworks on Hogmanay) run for
  * this visitor. Switching them off is remembered in this browser for two
@@ -10,7 +12,8 @@ export type EffectsState = "on" | "off" | "unavailable";
 
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 const listeners = new Set<() => void>();
-// Used when the browser blocks localStorage, so the button still works.
+// Used only when the browser blocks localStorage, so the button still works.
+// Otherwise storage is the single source, and all open tabs agree.
 let offUntilInMemory = 0;
 
 function offUntil(): number {
@@ -27,22 +30,26 @@ export function getEffectsState(): EffectsState {
 }
 
 export function setEffects(on: boolean): void {
-  offUntilInMemory = on ? 0 : Date.now() + OFF_FOR_MS;
+  const until = on ? 0 : Date.now() + OFF_FOR_MS;
   try {
     if (on) localStorage.removeItem(STORAGE_KEY);
-    else localStorage.setItem(STORAGE_KEY, String(offUntilInMemory));
+    else localStorage.setItem(STORAGE_KEY, String(until));
+    offUntilInMemory = 0;
   } catch {
     // Remembered for this page only.
+    offUntilInMemory = until;
   }
   listeners.forEach((listener) => listener());
 }
 
 export function subscribeToEffects(onChange: () => void): () => void {
   const motion = window.matchMedia?.(REDUCED_MOTION);
+  const stopClock = subscribeToClock(onChange); // the two days running out
   listeners.add(onChange);
   window.addEventListener("storage", onChange);
   motion?.addEventListener("change", onChange);
   return () => {
+    stopClock();
     listeners.delete(onChange);
     window.removeEventListener("storage", onChange);
     motion?.removeEventListener("change", onChange);

@@ -2,7 +2,49 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { Match, MatchCardProps } from "@/types/match";
+import { useLocale } from "@/lib/i18n/useLocale";
 import MatchCard, { convertFootballDataMatchToCardProps } from "./MatchCard";
+
+const TEXT = {
+  es: {
+    title: "Todos los Partidos",
+    errorTitle: "Error al cargar partidos",
+    error: "Error al cargar los partidos",
+    retry: "Reintentar",
+    empty: "No hay partidos disponibles",
+    count: { all: "total", upcoming: "próximos", past: "pasados" },
+    filters: { all: "Todos", upcoming: "Próximos", past: "Pasados" },
+    allCompetitions: "Todas",
+    noneInCompetition: {
+      all: "No hay partidos en esta competición.",
+      upcoming: "No hay partidos próximos en esta competición.",
+      past: "No hay partidos pasados en esta competición.",
+    },
+    showing: (from: number, to: number, total: number) =>
+      `Mostrando ${from}-${to} de ${total} partidos`,
+    previous: "Anterior",
+    next: "Siguiente",
+  },
+  en: {
+    title: "All matches",
+    errorTitle: "Could not load the matches",
+    error: "There was a problem loading the matches",
+    retry: "Try again",
+    empty: "No matches available",
+    count: { all: "total", upcoming: "upcoming", past: "past" },
+    filters: { all: "All", upcoming: "Upcoming", past: "Past" },
+    allCompetitions: "All competitions",
+    noneInCompetition: {
+      all: "No matches in this competition.",
+      upcoming: "No upcoming matches in this competition.",
+      past: "No past matches in this competition.",
+    },
+    showing: (from: number, to: number, total: number) =>
+      `Showing ${from}-${to} of ${total} matches`,
+    previous: "Previous",
+    next: "Next",
+  },
+};
 
 type Filter = "upcoming" | "past" | "all";
 
@@ -13,9 +55,10 @@ interface AllMatchesProps {
 const MATCHES_PER_PAGE = 6;
 
 export default function AllMatches({ className = "" }: AllMatchesProps) {
+  const t = TEXT[useLocale()];
   const [matches, setMatches] = useState<MatchCardProps[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [failed, setFailed] = useState(false);
   const [filter, setFilter] = useState<Filter>("upcoming");
   const [competitionFilter, setCompetitionFilter] = useState<string>("all");
   const [currentPage, setCurrentPage] = useState(1);
@@ -36,7 +79,7 @@ export default function AllMatches({ className = "" }: AllMatchesProps) {
         })
         .catch((err) => {
           console.error("Error fetching matches:", err);
-          setError("Error al cargar los partidos");
+          setFailed(true);
         })
         .finally(() => setIsLoading(false)),
     [],
@@ -96,9 +139,7 @@ export default function AllMatches({ className = "" }: AllMatchesProps) {
   if (isLoading) {
     return (
       <div className={className}>
-        <h2 className="text-2xl font-bold text-gray-900 mb-6">
-          Todos los Partidos
-        </h2>
+        <h2 className="text-2xl font-bold text-gray-900 mb-6">{t.title}</h2>
         <div className="space-y-4">
           {Array.from({ length: 3 }).map((_, index) => (
             <div
@@ -116,27 +157,25 @@ export default function AllMatches({ className = "" }: AllMatchesProps) {
     );
   }
 
-  if (error) {
+  if (failed) {
     return (
       <div className={className}>
-        <h2 className="text-2xl font-bold text-gray-900 mb-6">
-          Todos los Partidos
-        </h2>
+        <h2 className="text-2xl font-bold text-gray-900 mb-6">{t.title}</h2>
         <div className="bg-red-50 border border-red-200 rounded-lg p-6 text-center">
           <div className="text-red-600 text-lg mb-2">⚠️</div>
           <h3 className="text-lg font-medium text-red-800 mb-2">
-            Error al cargar partidos
+            {t.errorTitle}
           </h3>
-          <p className="text-red-600 mb-4">{error}</p>
+          <p className="text-red-600 mb-4">{t.error}</p>
           <button
             onClick={() => {
               setIsLoading(true);
-              setError(null);
+              setFailed(false);
               void fetchAllMatches();
             }}
             className="bg-betis-verde hover:bg-betis-verde-dark text-white px-4 py-2 rounded-md font-medium transition-colors"
           >
-            Reintentar
+            {t.retry}
           </button>
         </div>
       </div>
@@ -146,14 +185,10 @@ export default function AllMatches({ className = "" }: AllMatchesProps) {
   if (matches.length === 0) {
     return (
       <div className={className}>
-        <h2 className="text-2xl font-bold text-gray-900 mb-6">
-          Todos los Partidos
-        </h2>
+        <h2 className="text-2xl font-bold text-gray-900 mb-6">{t.title}</h2>
         <div className="bg-gray-50 border border-gray-200 rounded-lg p-8 text-center">
           <div className="text-gray-400 text-4xl mb-4">📅</div>
-          <h3 className="text-lg font-medium text-gray-900 mb-2">
-            No hay partidos disponibles
-          </h3>
+          <h3 className="text-lg font-medium text-gray-900 mb-2">{t.empty}</h3>
         </div>
       </div>
     );
@@ -163,15 +198,9 @@ export default function AllMatches({ className = "" }: AllMatchesProps) {
     <div className={className}>
       <div className="mb-6">
         <h2 className="text-2xl font-bold text-gray-900 mb-4">
-          Todos los Partidos
+          {t.title}
           <span className="text-lg font-normal text-gray-600 ml-2">
-            ({counts[filter]}{" "}
-            {filter === "all"
-              ? "total"
-              : filter === "upcoming"
-                ? "próximos"
-                : "pasados"}
-            )
+            ({counts[filter]} {t.count[filter]})
           </span>
         </h2>
 
@@ -189,12 +218,7 @@ export default function AllMatches({ className = "" }: AllMatchesProps) {
                   : "bg-gray-200 text-gray-700 hover:bg-gray-300"
               }`}
             >
-              {value === "all"
-                ? "Todos"
-                : value === "upcoming"
-                  ? "Próximos"
-                  : "Pasados"}{" "}
-              ({counts[value]})
+              {t.filters[value]} ({counts[value]})
             </button>
           ))}
         </div>
@@ -211,7 +235,7 @@ export default function AllMatches({ className = "" }: AllMatchesProps) {
                 : "bg-gray-200 text-gray-700 hover:bg-gray-300"
             }`}
           >
-            Todas
+            {t.allCompetitions}
           </button>
           {availableCompetitions.map((competition) => (
             <button
@@ -235,10 +259,7 @@ export default function AllMatches({ className = "" }: AllMatchesProps) {
       {pagedMatches.length === 0 ? (
         <div className="bg-gray-50 border border-gray-200 rounded-lg p-8 text-center">
           <div className="text-gray-400 text-4xl mb-4">📅</div>
-          <p className="text-gray-600">
-            No hay partidos {filter === "upcoming" ? "próximos" : "pasados"} en
-            esta competición.
-          </p>
+          <p className="text-gray-600">{t.noneInCompetition[filter]}</p>
         </div>
       ) : (
         <>
@@ -251,8 +272,11 @@ export default function AllMatches({ className = "" }: AllMatchesProps) {
           {totalPages > 1 && (
             <div className="mt-8 px-4">
               <div className="text-sm text-gray-600 text-center mb-4">
-                Mostrando {startIndex + 1}-{Math.min(endIndex, totalMatches)} de{" "}
-                {totalMatches} partidos
+                {t.showing(
+                  startIndex + 1,
+                  Math.min(endIndex, totalMatches),
+                  totalMatches,
+                )}
               </div>
               <div className="flex items-center justify-center space-x-2">
                 <button
@@ -264,7 +288,7 @@ export default function AllMatches({ className = "" }: AllMatchesProps) {
                       : "bg-gray-200 text-gray-700 hover:bg-gray-300"
                   }`}
                 >
-                  ← Anterior
+                  ← {t.previous}
                 </button>
                 <span className="text-sm text-gray-700">
                   {currentPage} / {totalPages}
@@ -278,7 +302,7 @@ export default function AllMatches({ className = "" }: AllMatchesProps) {
                       : "bg-gray-200 text-gray-700 hover:bg-gray-300"
                   }`}
                 >
-                  Siguiente →
+                  {t.next} →
                 </button>
               </div>
             </div>

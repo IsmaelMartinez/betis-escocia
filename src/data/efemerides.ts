@@ -7,6 +7,9 @@
  * Formato: clave "MM-DD" → array de eventos para ese día.
  */
 
+import type { Locale } from "@/lib/i18n/locale";
+import { EFEMERIDES_EN, EFEMERIDES_FALLBACKS_EN } from "./efemerides.en";
+
 export interface Efemeride {
   /** Año del evento */
   year: number;
@@ -741,20 +744,31 @@ export const EFEMERIDES: Record<string, Efemeride[]> = {
 /**
  * Obtiene las efemérides para una fecha concreta.
  * @param date - Fecha para buscar (por defecto, hoy)
+ * @param locale - Idioma de los textos
  * @returns Array de efemérides para ese día, o un fallback chanante
  */
-export function getEfemeridesForDate(date: Date = new Date()): Efemeride[] {
+export function getEfemeridesForDate(
+  date: Date = new Date(),
+  locale: Locale = "es",
+): Efemeride[] {
   const month = String(date.getMonth() + 1).padStart(2, "0");
   const day = String(date.getDate()).padStart(2, "0");
   const key = `${month}-${day}`;
 
   const events = EFEMERIDES[key];
   if (events && events.length > 0) {
-    return events;
+    return locale === "en"
+      ? events.map((e, i) => ({ ...e, ...EFEMERIDES_EN[key]?.[i] }))
+      : events;
   }
 
   // Fallback: show Scotland-themed content for the current month
-  return [EFEMERIDES_FALLBACKS[date.getMonth()]];
+  const fallback = EFEMERIDES_FALLBACKS[date.getMonth()];
+  return [
+    locale === "en"
+      ? { ...fallback, ...EFEMERIDES_FALLBACKS_EN[date.getMonth()] }
+      : fallback,
+  ];
 }
 
 /**
@@ -776,7 +790,22 @@ export function getCategoryEmoji(category: Efemeride["category"]): string {
 /**
  * Etiqueta para cada categoría
  */
-export function getCategoryLabel(category: Efemeride["category"]): string {
+export function getCategoryLabel(
+  category: Efemeride["category"],
+  locale: Locale = "es",
+): string {
+  if (locale === "en") {
+    const english: Record<Efemeride["category"], string> = {
+      titulo: "Trophy",
+      gol: "Great goal",
+      fichaje: "Signing",
+      fundacion: "Foundation",
+      anecdota: "Pure Betis",
+      europa: "Europe",
+      escocia: "Scotland",
+    };
+    return english[category];
+  }
   const labels: Record<Efemeride["category"], string> = {
     titulo: "Título",
     gol: "Golazo",

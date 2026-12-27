@@ -2,6 +2,7 @@
  * Joaquín's best moments, shown as a short section of /historia (the peña
  * voted to fold the Joaquín page into Historia in December 2026).
  */
+import type { Locale } from "@/lib/i18n/locale";
 
 export type MomentCategory =
   "instagram" | "tv" | "vestuario" | "prensa" | "copa" | "despedida";
@@ -71,3 +72,46 @@ export const JOAQUIN_MOMENTS: JoaquinMoment[] = [
     year: "2023",
   },
 ];
+
+/** English texts, by moment id. */
+const JOAQUIN_MOMENTS_EN: Record<
+  number,
+  Pick<JoaquinMoment, "title" | "description">
+> = {
+  1: {
+    title: "The King of Lockdown",
+    description:
+      "During the 2020 lockdown, Joaquín became Spain's favourite showman with his Instagram lives. Hundreds of thousands of people tuned in every night for dressing-room stories, impressions of his team-mates and jokes about life in quarantine. He broke every viewing record in Spain.",
+  },
+  2: {
+    title: "El Hormiguero",
+    description:
+      "Every visit Joaquín made to the TV show El Hormiguero was an event. Its host, Pablo Motos, could not stop laughing. From impressions of team-mates to tales from the Betis dressing room, Joaquín turned every interview into a stand-up routine that went viral on the spot.",
+  },
+  3: {
+    title: "Dressing-Room Birthdays",
+    description:
+      "No team-mate was safe from a birthday celebration made in Joaquín. Armed with a cake and in the mood for mischief, he staged dressing-room ambushes that were shared thousands of times on social media. The Betis media team knew it well: Joaquín + birthday = guaranteed viral content.",
+  },
+  4: {
+    title: "Memorable Press Conferences",
+    description:
+      "Journalists counted the days until they could interview Joaquín. His press conferences were more fun than many comedy shows. What began as tactical analysis always ended in roars of laughter, with reporters struggling to keep a straight face.",
+  },
+  5: {
+    title: "A Champion with a Sense of Humour",
+    description:
+      "When Betis lifted the Copa del Rey in 2022 after beating Valencia on penalties, Joaquín was at the heart of the party. At 40, he was dancing on the open-top bus through Seville, microphone in hand, leading half a million Betis fans in song. He proved you can lift a trophy and do stand-up at the same time.",
+  },
+  6: {
+    title: "A Legend Says Goodbye",
+    description:
+      "His farewell at the Villamarín in June 2023 was pure Joaquín. 60,000 people came to say goodbye, and even at his most emotional moment he could not help making the whole stadium laugh. A career that ended exactly as it should: between tears and laughter.",
+  },
+};
+
+export function joaquinMoments(locale: Locale): JoaquinMoment[] {
+  return locale === "en"
+    ? JOAQUIN_MOMENTS.map((m) => ({ ...m, ...JOAQUIN_MOMENTS_EN[m.id] }))
+    : JOAQUIN_MOMENTS;
+}

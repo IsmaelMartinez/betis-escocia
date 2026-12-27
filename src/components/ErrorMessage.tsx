@@ -1,6 +1,22 @@
 "use client";
 
 import { AlertCircle, RefreshCw, WifiOff } from "lucide-react";
+import { useLocale } from "@/lib/i18n/useLocale";
+
+const TEXT = {
+  es: {
+    retry: "Intentar de nuevo",
+    title: "¡Ups! Algo ha salido mal",
+    unexpected: "Ha ocurrido un error inesperado",
+    reload: "Recargar página",
+  },
+  en: {
+    retry: "Try again",
+    title: "Oops! Something went wrong",
+    unexpected: "An unexpected error has occurred",
+    reload: "Reload page",
+  },
+};
 
 interface ErrorMessageProps {
   readonly title?: string;
@@ -16,9 +32,10 @@ export default function ErrorMessage({
   message,
   type = "error",
   onRetry,
-  retryLabel = "Intentar de nuevo",
+  retryLabel,
   className = "",
 }: ErrorMessageProps) {
+  const t = TEXT[useLocale()];
   const getStyles = () => {
     switch (type) {
       case "warning":
@@ -64,7 +81,7 @@ export default function ErrorMessage({
               className={`mt-3 inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md ${styles.button} focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 transition-colors`}
             >
               <RefreshCw className="h-4 w-4 mr-1" />
-              {retryLabel}
+              {retryLabel ?? t.retry}
             </button>
           )}
         </div>
@@ -81,14 +98,15 @@ export function ErrorBoundaryFallback({
   readonly error: Error;
   readonly resetError: () => void;
 }) {
+  const t = TEXT[useLocale()];
   return (
     <div className="min-h-screen flex items-center justify-center p-4">
       <div className="max-w-md w-full">
         <ErrorMessage
-          title="¡Ups! Algo ha salido mal"
-          message={`Ha ocurrido un error inesperado: ${error.message}`}
+          title={t.title}
+          message={`${t.unexpected}: ${error.message}`}
           onRetry={resetError}
-          retryLabel="Recargar página"
+          retryLabel={t.reload}
           className="text-center"
         />
       </div>

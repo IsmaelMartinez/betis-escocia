@@ -2,6 +2,20 @@
 
 import React from "react";
 import { ErrorBoundaryFallback } from "./ErrorMessage";
+import { useLocale } from "@/lib/i18n/useLocale";
+
+const TEXT = {
+  es: {
+    title: "Error al cargar los datos",
+    text: "Ha ocurrido un problema al obtener la información de los partidos.",
+    retry: "Intentar de nuevo",
+  },
+  en: {
+    title: "The data could not be loaded",
+    text: "There was a problem getting the match information.",
+    retry: "Try again",
+  },
+};
 
 interface ErrorBoundaryState {
   hasError: boolean;
@@ -56,6 +70,7 @@ export class ErrorBoundary extends React.Component<
 
 // API Error Fallback Component
 function ApiErrorFallback({ resetError }: { readonly resetError: () => void }) {
+  const t = TEXT[useLocale()];
   return (
     <div className="min-h-[200px] flex items-center justify-center p-4">
       <div className="bg-red-50 border border-red-200 rounded-lg p-6 max-w-md w-full text-center">
@@ -74,17 +89,13 @@ function ApiErrorFallback({ resetError }: { readonly resetError: () => void }) {
             />
           </svg>
         </div>
-        <h3 className="text-lg font-semibold text-red-900 mb-2">
-          Error al cargar los datos
-        </h3>
-        <p className="text-red-700 mb-4 text-sm">
-          Ha ocurrido un problema al obtener la información de los partidos.
-        </p>
+        <h3 className="text-lg font-semibold text-red-900 mb-2">{t.title}</h3>
+        <p className="text-red-700 mb-4 text-sm">{t.text}</p>
         <button
           onClick={resetError}
           className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-md text-sm font-medium transition-colors"
         >
-          Intentar de nuevo
+          {t.retry}
         </button>
       </div>
     </div>

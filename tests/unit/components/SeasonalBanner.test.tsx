@@ -98,6 +98,31 @@ describe("SeasonalBanner", () => {
     expect(screen.getByTestId("effects")).toBeInTheDocument();
   });
 
+  it("brings the snow back on an open page when the two days run out", () => {
+    vi.useFakeTimers({ now: new Date("2026-12-27T12:00:00Z") });
+    render(<SeasonalBanner />);
+    fireEvent.click(screen.getByRole("button", { name: "Quitar la nieve" }));
+    act(() => {
+      vi.advanceTimersByTime(OFF_FOR_MS - 60_000);
+    });
+    expect(screen.queryByTestId("effects")).toBeNull();
+    act(() => {
+      vi.advanceTimersByTime(120_000);
+    });
+    expect(screen.getByTestId("effects")).toBeInTheDocument();
+  });
+
+  it("follows another tab that switches the snow back on", () => {
+    vi.useFakeTimers({ now: new Date("2026-12-27T12:00:00Z") });
+    render(<SeasonalBanner />);
+    fireEvent.click(screen.getByRole("button", { name: "Quitar la nieve" }));
+    act(() => {
+      localStorage.clear();
+      window.dispatchEvent(new StorageEvent("storage"));
+    });
+    expect(screen.getByTestId("effects")).toBeInTheDocument();
+  });
+
   it("still switches off when the browser blocks storage", () => {
     const blocked = () => {
       throw new Error("blocked");

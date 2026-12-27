@@ -2,6 +2,43 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { ROUTES, ordinal } from "@/lib/i18n/locale";
+import { useLocale } from "@/lib/i18n/useLocale";
+
+const TEXT = {
+  es: {
+    errorTitle: "Clasificación del Betis",
+    error: "No se pudo cargar la información",
+    fullStandings: "Ver clasificación completa",
+    title: "Posición en La Liga",
+    fullTable: "Ver tabla completa",
+    position: "Posición",
+    points: "Puntos",
+    played: "jugados",
+    won: "G",
+    drawn: "E",
+    lost: "P",
+    lastFive: "Últimos 5:",
+    relegation: "Zona de descenso",
+    midTable: "Zona media",
+  },
+  en: {
+    errorTitle: "Betis in the table",
+    error: "The information could not be loaded",
+    fullStandings: "See the full table",
+    title: "LaLiga position",
+    fullTable: "See the full table",
+    position: "Position",
+    points: "Points",
+    played: "played",
+    won: "W",
+    drawn: "D",
+    lost: "L",
+    lastFive: "Last 5:",
+    relegation: "Relegation zone",
+    midTable: "Mid-table",
+  },
+};
 
 interface BetisPosition {
   position: number;
@@ -15,16 +52,18 @@ interface BetisPosition {
 }
 
 export default function BetisPositionWidget() {
+  const locale = useLocale();
+  const t = TEXT[locale];
   const [betisData, setBetisData] = useState<BetisPosition | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     const fetchBetisPosition = async () => {
       try {
         const response = await fetch("/api/standings");
         if (!response.ok) {
-          throw new Error("Error al obtener la clasificación");
+          throw new Error(`HTTP ${response.status}`);
         }
 
         const apiResponse = await response.json();
@@ -48,8 +87,8 @@ export default function BetisPositionWidget() {
             });
           }
         }
-      } catch (err) {
-        setError(err instanceof Error ? err.message : "Error desconocido");
+      } catch {
+        setFailed(true);
       } finally {
         setIsLoading(false);
       }
@@ -70,20 +109,16 @@ export default function BetisPositionWidget() {
     );
   }
 
-  if (error) {
+  if (failed) {
     return (
       <div className="bg-gray-50 border border-gray-200 rounded-lg p-6">
-        <h3 className="font-semibold text-gray-900 mb-2">
-          Clasificación del Betis
-        </h3>
-        <p className="text-sm text-gray-600">
-          No se pudo cargar la información
-        </p>
+        <h3 className="font-semibold text-gray-900 mb-2">{t.errorTitle}</h3>
+        <p className="text-sm text-gray-600">{t.error}</p>
         <Link
-          href="/clasificacion"
+          href={ROUTES.standings[locale]}
           className="text-betis-verde hover:text-betis-verde-dark text-sm font-medium"
         >
-          Ver clasificación completa →
+          {t.fullStandings} →
         </Link>
       </div>
     );
@@ -117,9 +152,8 @@ export default function BetisPositionWidget() {
       return { text: "Europa League", color: "text-scotland-blue" };
     if (position <= 7)
       return { text: "Conference League", color: "text-orange-600" };
-    if (position >= 18)
-      return { text: "Zona de descenso", color: "text-red-600" };
-    return { text: "Zona media", color: "text-gray-600" };
+    if (position >= 18) return { text: t.relegation, color: "text-red-600" };
+    return { text: t.midTable, color: "text-gray-600" };
   };
 
   // Form can be "W,D,L,W,D" or "WDLWD" - handle both formats
@@ -134,21 +168,21 @@ export default function BetisPositionWidget() {
   return (
     <div className="bg-betis-verde-pale border border-betis-verde/20 rounded-lg p-6">
       <div className="flex items-center justify-between mb-4">
-        <h3 className="font-semibold text-gray-900">Posición en La Liga</h3>
+        <h3 className="font-semibold text-gray-900">{t.title}</h3>
         <Link
-          href="/clasificacion"
+          href={ROUTES.standings[locale]}
           className="text-betis-verde hover:text-betis-verde-dark text-sm font-medium"
         >
-          Ver tabla completa →
+          {t.fullTable} →
         </Link>
       </div>
 
       <div className="grid grid-cols-2 gap-4 mb-4">
         <div className="text-center">
           <div className="text-3xl font-bold text-betis-verde-dark">
-            {betisData.position}º
+            {ordinal(betisData.position, locale)}
           </div>
-          <div className="text-sm text-gray-600">Posición</div>
+          <div className="text-sm text-gray-600">{t.position}</div>
           <div className={`text-xs ${positionContext.color} font-medium`}>
             {positionContext.text}
           </div>
@@ -158,9 +192,9 @@ export default function BetisPositionWidget() {
           <div className="text-3xl font-bold text-betis-verde-dark">
             {betisData.points}
           </div>
-          <div className="text-sm text-gray-600">Puntos</div>
+          <div className="text-sm text-gray-600">{t.points}</div>
           <div className="text-xs text-gray-500">
-            {betisData.playedGames} jugados
+            {betisData.playedGames} {t.played}
           </div>
         </div>
       </div>
@@ -168,21 +202,21 @@ export default function BetisPositionWidget() {
       <div className="grid grid-cols-3 gap-2 mb-4 text-xs">
         <div className="text-center bg-white rounded p-2">
           <div className="font-bold text-betis-verde">{betisData.won}</div>
-          <div className="text-gray-600">G</div>
+          <div className="text-gray-600">{t.won}</div>
         </div>
         <div className="text-center bg-white rounded p-2">
           <div className="font-bold text-betis-oro-dark">{betisData.draw}</div>
-          <div className="text-gray-600">E</div>
+          <div className="text-gray-600">{t.drawn}</div>
         </div>
         <div className="text-center bg-white rounded p-2">
           <div className="font-bold text-red-600">{betisData.lost}</div>
-          <div className="text-gray-600">P</div>
+          <div className="text-gray-600">{t.lost}</div>
         </div>
       </div>
 
       {formResults.length > 0 && (
         <div className="flex items-center justify-between">
-          <span className="text-sm text-gray-600">Últimos 5:</span>
+          <span className="text-sm text-gray-600">{t.lastFive}</span>
           <div className="flex space-x-1">
             {formResults.map((result, index) => (
               <span

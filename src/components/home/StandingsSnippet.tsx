@@ -3,10 +3,35 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { REAL_BETIS_TEAM_ID } from "@/lib/constants/team";
+import { ROUTES } from "@/lib/i18n/locale";
+import { useLocale } from "@/lib/i18n/useLocale";
 import type { StandingEntry } from "@/services/footballDataService";
+
+const TEXT = {
+  es: {
+    title: "Clasificación",
+    loading: "Cargando clasificación",
+    unavailable: "La clasificación no está disponible ahora mismo.",
+    position: "Posición",
+    team: "Equipo",
+    points: "Puntos",
+    full: "Clasificación completa",
+  },
+  en: {
+    title: "LaLiga table",
+    loading: "Loading table",
+    unavailable: "The table is not available right now.",
+    position: "Position",
+    team: "Team",
+    points: "Points",
+    full: "Full table",
+  },
+};
 
 /** LaLiga table around Betis: two places above and below. */
 export default function StandingsSnippet() {
+  const locale = useLocale();
+  const t = TEXT[locale];
   const [table, setTable] = useState<StandingEntry[] | null>(null);
   const [failed, setFailed] = useState(false);
 
@@ -36,27 +61,25 @@ export default function StandingsSnippet() {
   return (
     <div className="overflow-hidden rounded-lg bg-white shadow-sm">
       <h2 className="bg-tartan-blue px-5 py-3 font-display text-xl font-bold uppercase text-white">
-        Clasificación
+        {t.title}
       </h2>
       {!table && !failed && (
-        <div className="space-y-2 p-5" aria-label="Cargando clasificación">
+        <div className="space-y-2 p-5" aria-label={t.loading}>
           {Array.from({ length: 5 }).map((_, k) => (
             <div key={k} className="h-5 animate-pulse rounded bg-gray-100" />
           ))}
         </div>
       )}
       {(failed || (table && rows.length === 0)) && (
-        <p className="p-5 text-sm text-tartan-muted">
-          La clasificación no está disponible ahora mismo.
-        </p>
+        <p className="p-5 text-sm text-tartan-muted">{t.unavailable}</p>
       )}
       {rows.length > 0 && (
         <table className="w-full text-sm">
           <thead className="sr-only">
             <tr>
-              <th scope="col">Posición</th>
-              <th scope="col">Equipo</th>
-              <th scope="col">Puntos</th>
+              <th scope="col">{t.position}</th>
+              <th scope="col">{t.team}</th>
+              <th scope="col">{t.points}</th>
             </tr>
           </thead>
           <tbody>
@@ -83,10 +106,10 @@ export default function StandingsSnippet() {
         </table>
       )}
       <Link
-        href="/clasificacion"
+        href={ROUTES.standings[locale]}
         className="block px-5 py-3 text-sm font-semibold text-tartan-blue underline"
       >
-        Clasificación completa →
+        {t.full} →
       </Link>
     </div>
   );

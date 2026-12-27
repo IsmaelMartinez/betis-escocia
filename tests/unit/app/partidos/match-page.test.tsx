@@ -5,6 +5,9 @@ import type { Match } from "@/types/match";
 import MatchDetailPage, {
   generateMetadata,
 } from "@/app/partidos/[matchId]/page";
+import EnglishMatchDetailPage, {
+  generateMetadata as generateEnglishMetadata,
+} from "@/app/en/matches/[matchId]/page";
 import { getCachedMatchById } from "@/lib/matches/cachedMatches";
 
 vi.mock("@/lib/matches/cachedMatches", async (importOriginal) => ({
@@ -12,6 +15,7 @@ vi.mock("@/lib/matches/cachedMatches", async (importOriginal) => ({
   getCachedMatchById: vi.fn(),
 }));
 vi.mock("next/navigation", () => ({
+  usePathname: vi.fn(() => "/partidos/501"),
   notFound: vi.fn(() => {
     throw new Error("NEXT_NOT_FOUND");
   }),
@@ -64,8 +68,8 @@ function match(overrides: Partial<Match> = {}): Match {
 }
 
 /** Renders the page: the async match content sits inside ErrorBoundary > Suspense. */
-async function renderPage(id: string) {
-  const page = (await MatchDetailPage({
+async function renderPage(id: string, Page = MatchDetailPage) {
+  const page = (await Page({
     params: Promise.resolve({ matchId: id }),
   })) as ReactElement<{ children: ReactElement<{ children: ReactElement }> }>;
   const content = page.props.children.props.children as ReactElement<{
@@ -148,6 +152,35 @@ describe("/partidos/[matchId]", () => {
     vi.mocked(getCachedMatchById).mockResolvedValue(null);
     await expect(renderPage("999")).rejects.toThrow("NEXT_NOT_FOUND");
     await expect(renderPage("12abc")).rejects.toThrow("NEXT_NOT_FOUND");
+  });
+});
+
+describe("/en/matches/[matchId]", () => {
+  it("is in English and links to English pages", async () => {
+    vi.mocked(getCachedMatchById).mockResolvedValue(
+      match({ status: "SCHEDULED" }),
+    );
+    await renderPage("501", EnglishMatchDetailPage);
+    expect(screen.getByText("Matchday 18")).toBeInTheDocument();
+    expect(screen.getByText("Scheduled")).toBeInTheDocument();
+    expect(screen.getAllByText("Kick-off time to be confirmed")).toHaveLength(
+      2,
+    );
+    expect(
+      screen.getByRole("link", { name: "Back to matches" }),
+    ).toHaveAttribute("href", "/en/matches");
+  });
+
+  it("has English metadata and points at the Spanish page", async () => {
+    vi.mocked(getCachedMatchById).mockResolvedValue(match());
+    const m = await generateEnglishMetadata({
+      params: Promise.resolve({ matchId: "501" }),
+    });
+    expect(m.description).toContain("full match details");
+    expect(m.alternates).toEqual({
+      canonical: "/en/matches/501",
+      languages: { es: "/partidos/501", en: "/en/matches/501" },
+    });
   });
 });
 

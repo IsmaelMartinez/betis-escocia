@@ -1,13 +1,14 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { usePathname } from "next/navigation";
 import FestiveEffects from "@/components/layout/FestiveEffects";
+import { subscribeToClock } from "@/lib/clock";
 import {
   getEffectsState,
   setEffects,
   subscribeToEffects,
 } from "@/lib/festiveEffects";
+import { useLocale } from "@/lib/i18n/useLocale";
 import { getSeason, getSeasonalGreeting } from "@/lib/seasonal";
 
 const BUTTON_LABELS = {
@@ -21,17 +22,6 @@ const BUTTON_LABELS = {
   },
 };
 
-// Recheck the date once a minute and when a hidden tab comes back, so a
-// page left open overnight still switches greetings (and off) on time.
-function subscribeToDate(onChange: () => void) {
-  const timer = setInterval(onChange, 60_000);
-  document.addEventListener("visibilitychange", onChange);
-  return () => {
-    clearInterval(timer);
-    document.removeEventListener("visibilitychange", onChange);
-  };
-}
-
 /**
  * A slim festive strip under the header around Christmas, Hogmanay and
  * Reyes. The pages are built ahead of time, so the date is read in the
@@ -42,10 +32,9 @@ function subscribeToDate(onChange: () => void) {
  * a button to switch them off (remembered for two days).
  */
 export default function SeasonalBanner() {
-  const pathname = usePathname() ?? "/";
-  const lang = pathname === "/en" || pathname.startsWith("/en/") ? "en" : "es";
+  const lang = useLocale();
   const season = useSyncExternalStore(
-    subscribeToDate,
+    subscribeToClock,
     () => getSeason(new Date()),
     () => null,
   );
