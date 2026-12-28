@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { afterEach, describe, it, expect } from "vitest";
 import { EFEMERIDES_EN } from "@/data/efemerides.en";
 import { MORE_EFEMERIDES } from "@/data/efemerides.more";
 import {
@@ -116,12 +116,16 @@ describe("efemerides data", () => {
       }
     });
 
-    it("means most days of the year have something of their own", () => {
-      const days = new Set([
-        ...Object.keys(EFEMERIDES),
-        ...Object.keys(MORE_EFEMERIDES),
-      ]);
-      expect(days.size).toBeGreaterThan(300);
+    it("means every day of the year has something to tell", () => {
+      const empty: string[] = [];
+      // A leap year, so that 29 February counts too
+      for (let i = 0; i < 366; i++) {
+        const date = new Date(2024, 0, 1 + i);
+        if (EFEMERIDES_FALLBACKS.includes(getEfemeridesForDate(date)[0])) {
+          empty.push(date.toDateString());
+        }
+      }
+      expect(empty).toEqual([]);
     });
 
     it("joins both lists on the same day", () => {
@@ -131,6 +135,15 @@ describe("efemerides data", () => {
   });
 
   describe("getEfemeridesForDate", () => {
+    const original = { ...MORE_EFEMERIDES };
+    afterEach(() => {
+      Object.assign(MORE_EFEMERIDES, original);
+    });
+
+    // Every day has an entry, so empty some to see the fallback
+    const emptyDays = (...keys: string[]) =>
+      keys.forEach((key) => (MORE_EFEMERIDES[key] = []));
+
     it("returns events for a date with data (April 28 - Liga title)", () => {
       const date = new Date(2024, 3, 28); // April 28
       const result = getEfemeridesForDate(date);
@@ -149,7 +162,8 @@ describe("efemerides data", () => {
     });
 
     it("returns a monthly Scotland fallback for a date without data", () => {
-      const date = new Date(2024, 0, 2); // January 2 - no specific efeméride
+      emptyDays("01-02");
+      const date = new Date(2024, 0, 2); // January 2
       const result = getEfemeridesForDate(date);
 
       expect(result.length).toBe(1);
@@ -158,6 +172,7 @@ describe("efemerides data", () => {
     });
 
     it("returns the correct monthly fallback for the given month", () => {
+      emptyDays("01-02", "08-27");
       const janDate = new Date(2024, 0, 2); // January
       const augDate = new Date(2024, 7, 27); // August
 
