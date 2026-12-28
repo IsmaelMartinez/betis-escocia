@@ -6,6 +6,7 @@ import {
   getEfemeridesForDate,
 } from "@/data/efemerides";
 import { EFEMERIDES_EN, EFEMERIDES_FALLBACKS_EN } from "@/data/efemerides.en";
+import { MORE_EFEMERIDES } from "@/data/efemerides.more";
 import { JOAQUIN_MOMENTS } from "@/data/joaquin";
 import { ERAS } from "@/data/leyendas";
 import { CHAPTERS, PROPOSAL } from "@/data/pena-historia";
@@ -27,7 +28,10 @@ describe("English texts cover all the Spanish content", () => {
       category: "titulo",
       title: "BETIS WIN THE COPA DEL REY",
     });
+    const lottery = MORE_EFEMERIDES["12-22"];
+    MORE_EFEMERIDES["12-22"] = [];
     const [fallback] = getEfemeridesForDate(new Date(2026, 11, 22), "en");
+    MORE_EFEMERIDES["12-22"] = lottery;
     expect(fallback.title).toBe("December: Edinburgh lights up");
     expect(getCategoryLabel("escocia", "en")).toBe("Scotland");
   });

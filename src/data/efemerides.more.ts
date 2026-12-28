@@ -23,6 +23,22 @@ export interface BilingualEfemeride extends Pick<
  * The voice is La Hora Chanante: a very serious narrator saying nonsense.
  */
 export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
+  "01-02": [
+    {
+      year: 1920,
+      category: "curiosidad",
+      es: {
+        title: "Nace Isaac Asimov, el de los robots",
+        description:
+          "Escribió que un robot jamás hará daño a un ser humano. Bonito. Luego llegó el robot aspirador y me esperó de noche en el pasillo. Dos dedos del pie. Y ni se disculpó.",
+      },
+      en: {
+        title: "Isaac Asimov is born, the robots man",
+        description:
+          "He wrote that a robot may never harm a human being. Lovely. Then the robot hoover arrived and waited for me in the hallway at night. Two toes. It didn't even apologise.",
+      },
+    },
+  ],
   "01-03": [
     {
       year: 1987,
@@ -914,6 +930,22 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       },
     },
   ],
+  "02-29": [
+    {
+      year: 1792,
+      category: "curiosidad",
+      es: {
+        title: "Nace Rossini, el de El barbero de Sevilla",
+        description:
+          "Nació un 29 de febrero, así que cumplía años cada cuatro. Le puso ópera a un barbero de Sevilla antes de que ninguno le contara quién tenía que jugar de lateral. De saberlo, le salen seis actos.",
+      },
+      en: {
+        title: "Rossini is born, the man behind The Barber of Seville",
+        description:
+          "He was born on 29 February, so he had a birthday every four years. He wrote an opera about a barber in Seville before one could tell him who should play left-back. Otherwise it would have had six acts.",
+      },
+    },
+  ],
   "03-01": [
     {
       year: 2025,
@@ -927,6 +959,22 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
         title: "Betis 2-1 Real Madrid",
         description:
           "A comeback, with a goal from Cardoso and a penalty from Isco, who had won everything there was to win at Madrid. Football can be tender like that.",
+      },
+    },
+  ],
+  "03-02": [
+    {
+      year: 1904,
+      category: "curiosidad",
+      es: {
+        title: "Nace el Dr. Seuss, el de los huevos verdes con jamón",
+        description:
+          "Un libro entero para convencer a un señor de que pruebe algo verde. Al final lo prueba y le encanta. Es, palabra por palabra, cómo hicimos socio a mi cuñado.",
+      },
+      en: {
+        title: "Dr. Seuss is born, the green eggs and ham man",
+        description:
+          "A whole book spent trying to get a man to try something green. In the end he tries it and loves it. That is, word for word, how we signed up my brother-in-law.",
       },
     },
   ],
@@ -1072,6 +1120,22 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       },
     },
   ],
+  "03-14": [
+    {
+      year: 1879,
+      category: "curiosidad",
+      es: {
+        title: "Nace Albert Einstein",
+        description:
+          "Demostró que el tiempo es relativo. Ejemplo práctico: tres minutos de descuento ganando por uno duran lo mismo que una mudanza. El peinado, por cierto, es de verlos.",
+      },
+      en: {
+        title: "Albert Einstein is born",
+        description:
+          "He proved that time is relative. A practical example: three minutes of stoppage time when you are one goal up last as long as moving house. The hair, by the way, comes from watching them.",
+      },
+    },
+  ],
   "03-15": [
     {
       year: 2015,
@@ -1184,6 +1248,22 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       },
     },
   ],
+  "03-22": [
+    {
+      year: 1931,
+      category: "curiosidad",
+      es: {
+        title: "Nace William Shatner, el capitán Kirk",
+        description:
+          "Mandaba una nave espacial entera y, cuando algo se rompía, llamaba al escocés. Año dos mil doscientos y pico, tecnología extraterrestre, y sigue bajando un tal Scotty con una llave inglesa. Orgullo nacional.",
+      },
+      en: {
+        title: "William Shatner is born, Captain Kirk",
+        description:
+          "He ran an entire starship and, whenever something broke, he called the Scotsman. The twenty-third century, alien technology, and it's still a man called Scotty going down with a spanner. National pride.",
+      },
+    },
+  ],
   "03-23": [
     {
       year: 1976,
@@ -1197,6 +1277,22 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
         title: "Chris Hoy is born in Edinburgh",
         description:
           "Six Olympic golds in track cycling. A man going round and round at full speed: like us with the league table.",
+      },
+    },
+  ],
+  "03-25": [
+    {
+      year: 1947,
+      category: "curiosidad",
+      es: {
+        title: "Nace Elton John",
+        description:
+          "Estrella del rock, gafas del tamaño de un parabrisas y, además, presidente del Watford. Un hombre con ese armario, tragándose empates a cero bajo la lluvia. Eso es amor. O que con esas gafas no veía nada.",
+      },
+      en: {
+        title: "Elton John is born",
+        description:
+          "A rock star with glasses the size of a windscreen who was also chairman of Watford. A man who owned a wardrobe like that sat through 0-0 draws in the rain. That is love. Or he couldn't see a thing.",
       },
     },
   ],
@@ -1437,6 +1533,22 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
         title: "Damien Perquis is born",
         description:
           "A centre-back born in France who played for Poland and for Betis. Passport control always took him a wee bit longer.",
+      },
+    },
+  ],
+  "04-11": [
+    {
+      year: 2001,
+      category: "gol",
+      es: {
+        title: "Australia 31, Samoa Americana 0",
+        description:
+          "Récord mundial. Archie Thompson metió trece. El del marcador se hizo un lío y puso 32. ¡Se le escapó uno de más! Con treinta y uno. Hombre, por favor, un poquito de seriedad.",
+      },
+      en: {
+        title: "Australia 31, American Samoa 0",
+        description:
+          "A world record. Archie Thompson scored thirteen. The man on the scoreboard lost count and put up 32. One extra! On top of thirty-one. Come on, man, some respect.",
       },
     },
   ],
@@ -1982,6 +2094,22 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       },
     },
   ],
+  "05-16": [
+    {
+      year: 1929,
+      category: "curiosidad",
+      es: {
+        title: "Primera gala de los Óscar",
+        description:
+          "La entrega duró unos quince minutos. Quince. Hoy, en quince minutos, el primer premiado todavía está dando las gracias a su dentista. Mi tía da discursos más largos para pedir la sal.",
+      },
+      en: {
+        title: "The first Oscars ceremony",
+        description:
+          "Handing out the awards took about fifteen minutes. Fifteen. These days, after fifteen minutes, the first winner is still thanking his dentist. My aunt makes longer speeches to ask for the salt.",
+      },
+    },
+  ],
   "05-17": [
     {
       year: 1985,
@@ -2043,6 +2171,22 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
         title: "Juanmi is born",
         description:
           "The man from Málaga who scored the winner at the Camp Nou in 2021, in a season when he couldn't stop scoring.",
+      },
+    },
+  ],
+  "05-21": [
+    {
+      year: 1904,
+      category: "fundacion",
+      es: {
+        title: "Se funda la FIFA en París",
+        description:
+          "Siete países se reúnen para poner orden en el fútbol. Los inventores, los británicos, no fueron: dijeron que aquello no iba a durar. Lo mismo que dijo mi padre de la freidora de aire.",
+      },
+      en: {
+        title: "FIFA is founded in Paris",
+        description:
+          "Seven countries meet to bring some order to football. The British, who invented it, didn't turn up: it didn't look like it would last. My dad said the same about the air fryer.",
       },
     },
   ],
@@ -2142,6 +2286,38 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       },
     },
   ],
+  "05-29": [
+    {
+      year: 1953,
+      category: "curiosidad",
+      es: {
+        title: "Hillary y Tenzing coronan el Everest",
+        description:
+          "Llegaron arriba, estuvieron un cuarto de hora, se comieron unos dulces y para abajo. Ocho mil ochocientos metros para un picnic. Y luego uno se queja de las escaleras de Gol Norte.",
+      },
+      en: {
+        title: "Hillary and Tenzing reach the top of Everest",
+        description:
+          "They got to the top, stayed a quarter of an hour, had some sweets and went back down. Nearly nine kilometres up for a picnic. And I complain about carrying the shopping to a top-floor flat in Marchmont.",
+      },
+    },
+  ],
+  "05-30": [
+    {
+      year: 1908,
+      category: "curiosidad",
+      es: {
+        title: "Nace Mel Blanc, la voz de Bugs Bunny",
+        description:
+          "También era el Pato Lucas, Porky y Piolín. Discutían los cuatro y era él solo, en una habitación, a gritos. Lo mismo que hago yo viendo el fútbol, y a mí no me paga nadie.",
+      },
+      en: {
+        title: "Mel Blanc is born, the voice of Bugs Bunny",
+        description:
+          "He was also Daffy Duck, Porky Pig and Tweety. The four of them would argue and it was just him, alone in a room, shouting. I do exactly that during the football, and nobody pays me.",
+      },
+    },
+  ],
   "05-31": [
     {
       year: 1910,
@@ -2187,6 +2363,22 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
         title: "Takashi Inui is born",
         description:
           "The Japanese winger with the smile and the dribble. He wasn't at Betis long, but some child in Japan surely sleeps in green and white.",
+      },
+    },
+  ],
+  "06-03": [
+    {
+      year: 1986,
+      category: "curiosidad",
+      es: {
+        title: "Nace Rafa Nadal",
+        description:
+          "Catorce Roland Garros. Antes de cada saque se tocaba el pantalón, la nariz, una oreja, la otra, y colocaba las botellas. Mi abuelo hace lo mismo antes de sentarse a ver al Betis y no le dan copa ninguna.",
+      },
+      en: {
+        title: "Rafa Nadal is born",
+        description:
+          "Fourteen French Opens. Before every serve he adjusted his shorts, his nose, one ear, the other, and lined up his bottles. My grandad does the same before he sits down to watch Betis, and nobody gives him a cup.",
       },
     },
   ],
@@ -2382,6 +2574,22 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       },
     },
   ],
+  "06-16": [
+    {
+      year: 1890,
+      category: "escocia",
+      es: {
+        title: "Nace Stan Laurel, el Flaco",
+        description:
+          "El flaco de El Gordo y el Flaco debutó de chaval en un teatro de Glasgow, con el traje de su padre. Su padre se enteró esa misma noche. No se conoce regañina mejor aprovechada en la historia del espectáculo.",
+      },
+      en: {
+        title: "Stan Laurel is born",
+        description:
+          "The thin half of Laurel and Hardy made his stage debut as a lad in a Glasgow music hall, wearing his father's suit. His father found out that same night. No telling-off in show business has ever paid off better.",
+      },
+    },
+  ],
   "06-17": [
     {
       year: 1985,
@@ -2427,6 +2635,22 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
         title: "The women's team go up",
         description:
           "Betis Féminas win the play-off and are promoted to the first division. Same badge, same nerves, same manque pierda.",
+      },
+    },
+  ],
+  "06-20": [
+    {
+      year: 1975,
+      category: "curiosidad",
+      es: {
+        title: "Se estrena Tiburón",
+        description:
+          "El tiburón mecánico se averiaba tanto que Spielberg tuvo que rodar media película sin él. Un delantero que no aparece en todo el partido y aun así todo el mundo le tiene miedo. Hemos fichado a tres así.",
+      },
+      en: {
+        title: "Jaws opens in cinemas",
+        description:
+          "The mechanical shark broke down so often that Spielberg had to shoot half the film without it. A striker who doesn't show up all match and still terrifies everyone. We have signed three of those.",
       },
     },
   ],
@@ -2556,6 +2780,22 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       },
     },
   ],
+  "06-28": [
+    {
+      year: 1926,
+      category: "curiosidad",
+      es: {
+        title: "Nace Mel Brooks",
+        description:
+          "El de El jovencito Frankenstein. Un doctor junta trozos de varios señores, le da a una palanca y sale uno que baila claqué. Es un mercado de invierno. Con mejor resultado, pero es un mercado de invierno.",
+      },
+      en: {
+        title: "Mel Brooks is born",
+        description:
+          "The man behind Young Frankenstein. A doctor stitches together bits of several gentlemen, pulls a lever and gets one who can tap dance. That is a January transfer window. A successful one, but a January transfer window.",
+      },
+    },
+  ],
   "06-29": [
     {
       year: 1920,
@@ -2588,6 +2828,38 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       },
     },
   ],
+  "07-01": [
+    {
+      year: 1979,
+      category: "curiosidad",
+      es: {
+        title: "Sale a la venta el Walkman",
+        description:
+          "Por primera vez se podía andar por la calle cantando a gritos sin oírse uno mismo. Los demás sí nos oían. Desde aquí, perdón a la señora del autobús número 10.",
+      },
+      en: {
+        title: "The Walkman goes on sale",
+        description:
+          "For the first time you could walk down the street singing at the top of your voice without hearing yourself. Everyone else could hear. We would like to apologise to the lady on the number 10 bus.",
+      },
+    },
+  ],
+  "07-02": [
+    {
+      year: 1900,
+      category: "curiosidad",
+      es: {
+        title: "Primer vuelo de un zepelín",
+        description:
+          "Ciento veintiocho metros de globo, dieciocho minutos de vuelo y al agua. Grande, caro, lento de giro y duró dieciocho minutos. No vamos a decir nombres. Llevaba el nueve.",
+      },
+      en: {
+        title: "The first zeppelin takes off",
+        description:
+          "A hundred and twenty-eight metres of balloon, about eighteen minutes in the air and down onto the lake. Big, expensive, slow to turn and gone after eighteen minutes. We won't name names. He wore number nine.",
+      },
+    },
+  ],
   "07-03": [
     {
       year: 1728,
@@ -2601,6 +2873,23 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
         title: "Architect Robert Adam is born",
         description:
           "Born in Kirkcaldy, he designed Charlotte Square in Edinburgh. All symmetry and calm. He never watched one of our matches.",
+      },
+    },
+  ],
+  "07-04": [
+    {
+      year: 1862,
+      category: "curiosidad",
+      es: {
+        title:
+          "A Lewis Carroll se le ocurre Alicia en el País de las Maravillas",
+        description:
+          "Se lo inventó sobre la marcha, en una barca, para entretener a unas niñas. Un conejo con prisa, un gato que desaparece y una reina dando gritos. O sea, llegar tarde al Villamarín.",
+      },
+      en: {
+        title: "Lewis Carroll comes up with Alice in Wonderland",
+        description:
+          "He made it up as he went along, in a rowing boat, to entertain some children. A rabbit in a hurry, a cat that vanishes and a queen shouting at everybody. In other words, any queue at Edinburgh Airport.",
       },
     },
   ],
@@ -2729,6 +3018,22 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
         title: "Ché Adams is born",
         description:
           "A Scotland striker born in England. You are from wherever your heart says. Ask any Betis fan born in Nervión.",
+      },
+    },
+  ],
+  "07-14": [
+    {
+      year: 1910,
+      category: "curiosidad",
+      es: {
+        title: "Nace William Hanna, el de Hanna-Barbera",
+        description:
+          "Con su amigo Barbera creó a Tom y Jerry: un gato que lleva desde 1940 intentándolo y no lo consigue, y al día siguiente vuelve. Que alguien le mande ya el carné a ese gato.",
+      },
+      en: {
+        title: "William Hanna is born, half of Hanna-Barbera",
+        description:
+          "With his friend Barbera he created Tom and Jerry: a cat who has been trying since 1940, never manages it and is back the next day. Somebody please send that cat a membership card.",
       },
     },
   ],
@@ -2908,6 +3213,22 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       },
     },
   ],
+  "07-26": [
+    {
+      year: 1943,
+      category: "curiosidad",
+      es: {
+        title: "Nace Mick Jagger",
+        description:
+          "Con más de ochenta años corre por el escenario más que muchos por la banda. Lleva desde los sesenta cantando que no consigue satisfacción. Mick, primo, tú tranquilo. Aquí tienes un sitio.",
+      },
+      en: {
+        title: "Mick Jagger is born",
+        description:
+          "Past eighty, he still covers more ground on stage than some wingers do on grass. He has been singing since the sixties that he can't get no satisfaction. Mick, pal, relax. We have kept you a seat.",
+      },
+    },
+  ],
   "07-27": [
     {
       year: 1965,
@@ -2921,6 +3242,22 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
         title: "Trifon Ivanov is born",
         description:
           "The Bulgarian Wolf: beard, mullet and shots from places nobody shoots from. He frightened strikers, referees and cameras. We adored him.",
+      },
+    },
+  ],
+  "07-28": [
+    {
+      year: 1866,
+      category: "escocia",
+      es: {
+        title: "Nace Beatrix Potter, la de Perico el conejo",
+        description:
+          "Perico nació en una carta que ella escribió desde Dunkeld, en Escocia. Un conejo con chaqueta azul y sin pantalones, en Perthshire, con el fresco que hace. De ahí la prisa que lleva siempre.",
+      },
+      en: {
+        title: "Beatrix Potter is born, Peter Rabbit's mum",
+        description:
+          "Peter began in a letter she wrote from Dunkeld, in Scotland. A rabbit in a blue jacket and no trousers, in Perthshire, with that wind. No wonder he is always running.",
       },
     },
   ],
@@ -3372,6 +3709,22 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       },
     },
   ],
+  "08-27": [
+    {
+      year: 1955,
+      category: "curiosidad",
+      es: {
+        title: "Sale de imprenta el primer Libro Guinness",
+        description:
+          "Todo empezó porque el jefe de la cerveza Guinness discutió sobre qué pájaro volaba más rápido y nadie supo contestar. Una discusión de bar que acabó en libro. Nosotros llevamos ya para doce tomos.",
+      },
+      en: {
+        title: "The first Guinness Book of Records comes off the press",
+        description:
+          "It all began because the boss of Guinness got into an argument about which bird flew fastest and nobody knew. A pub argument that turned into a book. By our count, we have enough for twelve volumes.",
+      },
+    },
+  ],
   "08-28": [
     {
       year: 1968,
@@ -3449,6 +3802,22 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
         title: "Joaquín wins the derby",
         description:
           "Joaquín scores in the 80th minute. Betis 1-0 Sevilla. With his head, of all things. The man had always kept that part for the jokes.",
+      },
+    },
+  ],
+  "09-03": [
+    {
+      year: 1967,
+      category: "curiosidad",
+      es: {
+        title: "Suecia cambia de carril",
+        description:
+          "A las cinco de la mañana, todo el país pasó de conducir por la izquierda a hacerlo por la derecha. A la vez. Sin gritar. Yo, el primer mes en Edimburgo, hice lo contrario y gritó todo el mundo.",
+      },
+      en: {
+        title: "Sweden switches sides",
+        description:
+          "At five in the morning, the whole country went from driving on the left to driving on the right. All at once. Nobody shouted. In my first month in Edinburgh I tried it the other way round and everybody shouted.",
       },
     },
   ],
@@ -3655,6 +4024,22 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
         title: "Betis 4-3 Celtic",
         description:
           "From 2-0 down, a comeback with goals from Miranda, Borja Iglesias and two from Juanmi. Seven goals between this club's two homelands. We suffered from both sides.",
+      },
+    },
+  ],
+  "09-17": [
+    {
+      year: 1683,
+      category: "curiosidad",
+      es: {
+        title: "Un señor mira la porquería de los dientes y encuentra bichos",
+        description:
+          "Leeuwenhoek puso sarro en el microscopio, vio un gentío moviéndose y lo contó por carta. También miró el de un viejo que no se había lavado la boca en su vida. Aquello era la Feria de Abril.",
+      },
+      en: {
+        title: "A man looks at the muck on teeth and finds wee beasties",
+        description:
+          "Leeuwenhoek put some plaque under his microscope, saw a crowd moving about and wrote a letter about it. He also tried an old man who had never cleaned his teeth. That one was the Royal Mile in August.",
       },
     },
   ],
@@ -3880,6 +4265,22 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       },
     },
   ],
+  "10-01": [
+    {
+      year: 1908,
+      category: "curiosidad",
+      es: {
+        title: "Sale el Ford T",
+        description:
+          "Henry Ford acabó diciendo que podías tenerlo del color que quisieras, siempre que fuera negro. Así perdió a la afición del Betis entera. Un bote de pintura verde, Henry. Uno.",
+      },
+      en: {
+        title: "The Ford Model T goes on sale",
+        description:
+          "Henry Ford ended up saying you could have it in any colour you wanted, as long as it was black. That is how he lost every Betis fan at once. One tin of green paint, Henry. One.",
+      },
+    },
+  ],
   "10-02": [
     {
       year: 1925,
@@ -3893,6 +4294,22 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
         title: "The first TV star is a dummy",
         description:
           "John Logie Baird transmits the first television picture with shades of grey: the head of Stooky Bill, a ventriloquist's dummy. He coped with the lights better than many pundits.",
+      },
+    },
+  ],
+  "10-03": [
+    {
+      year: 1981,
+      category: "curiosidad",
+      es: {
+        title: "Nace Zlatan Ibrahimović",
+        description:
+          "Habla de sí mismo en tercera persona y se compara con los leones. Lo probé en casa: «Paco no friega. Paco es un león». El león cenó un yogur y durmió en el sofá.",
+      },
+      en: {
+        title: "Zlatan Ibrahimović is born",
+        description:
+          "He talks about himself in the third person and compares himself to a lion. I tried it at home: 'Paco does not wash up. Paco is a lion.' The lion had a yoghurt for dinner and slept on the sofa.",
       },
     },
   ],
@@ -3992,6 +4409,38 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       },
     },
   ],
+  "10-11": [
+    {
+      year: 1937,
+      category: "curiosidad",
+      es: {
+        title: "Nace Bobby Charlton",
+        description:
+          "Campeón del mundo, campeón de Europa y dueño de la cortinilla más valiente del fútbol. Cuatro pelos cruzando el campo de banda a banda. Eso es un cambio de juego y lo demás son tonterías.",
+      },
+      en: {
+        title: "Bobby Charlton is born",
+        description:
+          "World champion, European champion and owner of the bravest comb-over in football. Four hairs crossing the pitch from touchline to touchline. Now that is what you call switching the play.",
+      },
+    },
+  ],
+  "10-12": [
+    {
+      year: 1935,
+      category: "curiosidad",
+      es: {
+        title: "Nace Luciano Pavarotti",
+        description:
+          "De joven quiso ser portero. Al final se hizo tenor y puso a medio mundo a llorar de gusto en Italia 90 con el Nessun dorma. Mejor así. Aunque una portería con Pavarotti dentro no la bate nadie.",
+      },
+      en: {
+        title: "Luciano Pavarotti is born",
+        description:
+          "As a young man he dreamed of being a goalkeeper. He became a tenor instead and gave us goosebumps at Italia 90 with Nessun dorma. Just as well. Although good luck finding a gap in a goal with Pavarotti in it.",
+      },
+    },
+  ],
   "10-13": [
     {
       year: 1927,
@@ -4008,6 +4457,22 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       },
     },
   ],
+  "10-14": [
+    {
+      year: 1926,
+      category: "curiosidad",
+      es: {
+        title: "Se publica Winnie the Pooh",
+        description:
+          "Un oso con camiseta, sin pantalones, que solo piensa en comer y se queda atascado en la puerta por glotón. No es un cuento para niños. Es un documental sobre el día de la barbacoa.",
+      },
+      en: {
+        title: "Winnie-the-Pooh is published",
+        description:
+          "A bear who thinks only about food and gets stuck in the door because he ate too much. That is not a children's story. That is a documentary about our barbecue.",
+      },
+    },
+  ],
   "10-16": [
     {
       year: 2010,
@@ -4021,6 +4486,22 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
         title: "The Villamarín gets its name back",
         description:
           "The members vote, and the stadium is called Benito Villamarín again. That December our own peña was born. A good year for names.",
+      },
+    },
+  ],
+  "10-17": [
+    {
+      year: 1918,
+      category: "curiosidad",
+      es: {
+        title: "Nace Rita Hayworth",
+        description:
+          "Se llamaba Margarita Cansino y tenía un abuelo sevillano. Gilda. La que se quitó un guante y paró el mundo. Un guante. Yo me quité el abrigo, la bufanda y dos jerséis en la Polwarth y nadie levantó la vista.",
+      },
+      en: {
+        title: "Rita Hayworth is born",
+        description:
+          "Her real name was Margarita Cansino and she had a grandfather from Seville. Gilda. She took off one glove and the world stopped. One glove. I took off a coat, a scarf and two jumpers in the Polwarth and nobody looked up.",
       },
     },
   ],
@@ -4056,6 +4537,22 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       },
     },
   ],
+  "10-20": [
+    {
+      year: 1973,
+      category: "curiosidad",
+      es: {
+        title: "Se inaugura la Ópera de Sídney",
+        description:
+          "Diez años tarde y catorce veces más cara de lo previsto. Con ese currículum, en Edimburgo el arquitecto habría hecho el tranvía. Eso sí: la cubierta, preciosa. Parece un paso de cebra con viento.",
+      },
+      en: {
+        title: "The Sydney Opera House opens",
+        description:
+          "Ten years late and fourteen times over budget. With that CV, the architect could have done the Edinburgh trams. Lovely roof, though. It looks like someone left the washing-up to dry.",
+      },
+    },
+  ],
   "10-21": [
     {
       year: 2017,
@@ -4085,6 +4582,22 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
         title: "Aïssa Mandi is born",
         description:
           "A serious, reliable Algerian defender. The sort of person you'd trust with your house keys and your six-yard box.",
+      },
+    },
+  ],
+  "10-23": [
+    {
+      year: 1940,
+      category: "curiosidad",
+      es: {
+        title: "Nace Pelé",
+        description:
+          "Tres Mundiales. Tres. Uno de ellos con diecisiete años. Yo con diecisiete años perdí un autobús, lo volví a coger, y era en sentido contrario.",
+      },
+      en: {
+        title: "Pelé is born",
+        description:
+          "Three World Cups. Three. One of them at seventeen. When I was seventeen I missed a bus, caught the next one, and it was going the other way.",
       },
     },
   ],
@@ -4232,6 +4745,54 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       },
     },
   ],
+  "11-04": [
+    {
+      year: 1972,
+      category: "curiosidad",
+      es: {
+        title: "Nace Luís Figo",
+        description:
+          "Se fue del Barça al Madrid y, cuando volvió al Camp Nou, le tiraron una cabeza de cochinillo. En Sevilla eso no pasa. Aquí un cochinillo no llega entero al descanso.",
+      },
+      en: {
+        title: "Luís Figo is born",
+        description:
+          "He left Barça for Madrid and, when he went back to the Camp Nou, someone threw a pig's head at him. That would never happen in Seville. No roast pig there would make it to half-time.",
+      },
+    },
+  ],
+  "11-05": [
+    {
+      year: 1605,
+      category: "curiosidad",
+      es: {
+        title: "Pillan a Guy Fawkes en el sótano",
+        description:
+          "Estaba debajo del Parlamento, de madrugada, con treinta y seis barriles de pólvora. Le preguntaron cómo se llamaba y dijo que John Johnson. John Johnson. Con treinta y seis barriles y no preparó el nombre.",
+      },
+      en: {
+        title: "Guy Fawkes is caught in the cellar",
+        description:
+          "He was under Parliament, in the middle of the night, with thirty-six barrels of gunpowder. They asked for his name and he said John Johnson. John Johnson. Thirty-six barrels and he hadn't prepared a name.",
+      },
+    },
+  ],
+  "11-06": [
+    {
+      year: 1861,
+      category: "curiosidad",
+      es: {
+        title: "Nace James Naismith, inventor del baloncesto",
+        description:
+          "Colgó dos cestas de melocotones y a jugar. Pero no les quitó el fondo. Cada canasta, un señor subía por una escalera a por la pelota. El mejor en ataque era el de la escalera.",
+      },
+      en: {
+        title: "James Naismith is born, inventor of basketball",
+        description:
+          "He hung up two peach baskets and off they went. But he left the bottoms in. After every basket, a man had to climb a ladder to fetch the ball. The man with the ladder was the fittest on the team.",
+      },
+    },
+  ],
   "11-07": [
     {
       year: 1973,
@@ -4261,6 +4822,38 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
         title: "José Manuel Pinto is born",
         description:
           "A goalkeeper with braids who came through at Betis and later became a music producer. From gloves to the mixing desk.",
+      },
+    },
+  ],
+  "11-09": [
+    {
+      year: 1989,
+      category: "curiosidad",
+      es: {
+        title: "Cae el Muro de Berlín por un papel mal leído",
+        description:
+          "A un portavoz le preguntan desde cuándo se puede cruzar. Rebusca entre los papeles, duda y dice: «Desde ya». No era desde ya. Pero media ciudad estaba ya en la puerta con el abrigo puesto. Bendito despiste.",
+      },
+      en: {
+        title: "The Berlin Wall opens because someone misread a note",
+        description:
+          "A spokesman is asked when people can cross. He shuffles his papers, hesitates and says: 'Immediately.' It wasn't immediately. But half the city was already at the gate with its coat on. The best mistake ever made.",
+      },
+    },
+  ],
+  "11-10": [
+    {
+      year: 1969,
+      category: "curiosidad",
+      es: {
+        title: "Se estrena Barrio Sésamo en Estados Unidos",
+        description:
+          "Un monstruo que se come las galletas, un gruñón que vive en un cubo de basura y dos compañeros de piso que no se aguantan. Lo llaman programa infantil. Es un piso compartido en Leith.",
+      },
+      en: {
+        title: "Sesame Street is on for the first time",
+        description:
+          "A monster who eats all the biscuits, a grump who lives in a bin and two flatmates who can't stand each other. They call it a children's programme. It's a shared flat in Leith.",
       },
     },
   ],
@@ -4344,6 +4937,38 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       },
     },
   ],
+  "11-16": [
+    {
+      year: 1952,
+      category: "curiosidad",
+      es: {
+        title: "Nace Shigeru Miyamoto, el padre de Super Mario",
+        description:
+          "Inventó a un fontanero que come setas, se mete por las tuberías y salva a una princesa. El nuestro vino, miró la caldera, dijo «uy» y no lo hemos vuelto a ver. Ni ha salvado a nadie.",
+      },
+      en: {
+        title: "Shigeru Miyamoto is born, the father of Super Mario",
+        description:
+          "He invented a plumber who eats mushrooms, travels by pipe and rescues a princess. Ours came round, looked at the boiler, said 'ooh' and was never seen again. No princesses were rescued.",
+      },
+    },
+  ],
+  "11-17": [
+    {
+      year: 1970,
+      category: "curiosidad",
+      es: {
+        title: "Se patenta el ratón de ordenador",
+        description:
+          "El primero era una caja de madera con dos ruedas. Lo llamaron ratón porque tenía cola. Horas y horas de ingeniería punta y el nombre se lo puso, por lo visto, un gato.",
+      },
+      en: {
+        title: "The computer mouse is patented",
+        description:
+          "The first one was a wooden box with two wheels. They called it a mouse because it had a tail. Years of cutting-edge engineering and the name, apparently, was left to the cat.",
+      },
+    },
+  ],
   "11-18": [
     {
       year: 2025,
@@ -4357,6 +4982,22 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
         title: "Scotland reach the World Cup after 28 years",
         description:
           "Scotland 4-2 Denmark at Hampden, with two goals in stoppage time, and a first World Cup since 1998. In Edinburgh, people hugged who had never even said hello.",
+      },
+    },
+  ],
+  "11-19": [
+    {
+      year: 2001,
+      category: "escocia",
+      es: {
+        title: "Primer Día Mundial del Retrete",
+        description:
+          "Existe y es hoy. Recordemos a Alexander Cumming, relojero de Edimburgo, que patentó en 1775 el váter de cisterna con su curvita para el olor. Relojero. Por eso siempre hay alguien aporreando la puerta y preguntando cuánto te queda.",
+      },
+      en: {
+        title: "The first World Toilet Day",
+        description:
+          "It exists and it is today. Let us remember Alexander Cumming, an Edinburgh watchmaker who patented a flushing toilet in 1775, bend in the pipe and all. A watchmaker. That is why there is always someone at the door asking how long you'll be.",
       },
     },
   ],
@@ -4472,6 +5113,22 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       },
     },
   ],
+  "11-27": [
+    {
+      year: 1940,
+      category: "curiosidad",
+      es: {
+        title: "Nace Bruce Lee",
+        description:
+          "Decía: «Sé agua, amigo mío». En Escocia no hace falta esforzarse: sales a la calle y en cuatro minutos ya eres agua.",
+      },
+      en: {
+        title: "Bruce Lee is born",
+        description:
+          "He used to say: 'Be water, my friend.' In Scotland it takes no effort: you step outside and in four minutes you are water.",
+      },
+    },
+  ],
   "11-28": [
     {
       year: 1960,
@@ -4533,6 +5190,22 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
         title: "Joseph Bell, the real Sherlock, is born",
         description:
           "The Edinburgh doctor who could read a patient's life at a glance. Conan Doyle was his student, and took notes. He'd have spotted a Betis fan on a Monday instantly.",
+      },
+    },
+  ],
+  "12-03": [
+    {
+      year: 1992,
+      category: "curiosidad",
+      es: {
+        title: "Se envía el primer SMS",
+        description:
+          "Decía «Feliz Navidad». Un 3 de diciembre. El primer mensaje de la historia y ya era de un pesado que se adelantaba. Ese hombre hoy administra el grupo de WhatsApp de tu familia.",
+      },
+      en: {
+        title: "The first text message is sent",
+        description:
+          "It said 'Merry Christmas'. On 3 December. The first text in history and it already came from someone who couldn't wait. That man now runs your family WhatsApp group.",
       },
     },
   ],
@@ -4774,6 +5447,22 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       },
     },
   ],
+  "12-18": [
+    {
+      year: 2022,
+      category: "titulo",
+      es: {
+        title: "Dos béticos, campeones del mundo",
+        description:
+          "Argentina gana el Mundial con Guido Rodríguez y Germán Pezzella, los dos del Betis. Cuarenta y tantos millones de argentinos celebrándolo. Bueno, y los de Heliópolis, que técnicamente también lo ganamos. Hemos hecho las cuentas. Sale.",
+      },
+      en: {
+        title: "Two Betis players are world champions",
+        description:
+          "Argentina win the World Cup with Guido Rodríguez and Germán Pezzella, both of them Betis players. So, technically, Betis won the World Cup. We have done the sums. We used a pencil and everything. It works out.",
+      },
+    },
+  ],
   "12-19": [
     {
       year: 1986,
@@ -4822,6 +5511,22 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       },
     },
   ],
+  "12-22": [
+    {
+      year: 2011,
+      category: "curiosidad",
+      es: {
+        title: "A Sodeto le toca el Gordo. A todos menos a uno",
+        description:
+          "El pueblo entero llevaba participaciones, menos Costis, un cineasta griego al que nadie llamó a la puerta. ¿Qué hizo? Grabar cómo lo celebraban los demás. Costis, hermano: eso es ser del Betis y no lo sabes.",
+      },
+      en: {
+        title: "A whole village wins the Christmas lottery. Except one man",
+        description:
+          "Everyone in Sodeto had a share of the winning number, apart from Costis, a Greek film-maker whose door nobody had knocked on. What did he do? He filmed the others celebrating. Costis, brother: you are a Betis fan and you don't know it.",
+      },
+    },
+  ],
   "12-23": [
     {
       year: 1914,
@@ -4835,6 +5540,22 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
         title: "Real Betis Balompié gets its name",
         description:
           "The Royal Household approves the merger and the new name. Four days later came the first match. A Christmas present for life.",
+      },
+    },
+  ],
+  "12-24": [
+    {
+      year: 1818,
+      category: "curiosidad",
+      es: {
+        title: "Se canta por primera vez Noche de paz",
+        description:
+          "En un pueblito de Austria, con una guitarra. Cuentan que el órgano estaba estropeado. Dos señores, una guitarra y todo el mundo callado. En nuestra peña hay guitarra. Lo de callarse lo seguimos ensayando.",
+      },
+      en: {
+        title: "Silent Night is sung for the first time",
+        description:
+          "In a small Austrian village, with a guitar. They say the organ was broken. Two men, one guitar and everybody quiet. Our peña has a guitar. We are still rehearsing the quiet part.",
       },
     },
   ],
