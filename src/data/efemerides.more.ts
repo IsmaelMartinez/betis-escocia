@@ -5454,7 +5454,7 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       es: {
         title: "Dos béticos, campeones del mundo",
         description:
-          "Argentina gana el Mundial con Guido Rodríguez y Germán Pezzella, los dos del Betis. Ochenta y tantos millones de argentinos y los demás, celebrándolo. Bueno, y los de Heliópolis, que técnicamente también lo ganamos. Hemos hecho las cuentas. Sale.",
+          "Argentina gana el Mundial con Guido Rodríguez y Germán Pezzella, los dos del Betis. Cuarenta y tantos millones de argentinos celebrándolo. Bueno, y los de Heliópolis, que técnicamente también lo ganamos. Hemos hecho las cuentas. Sale.",
       },
       en: {
         title: "Two Betis players are world champions",
