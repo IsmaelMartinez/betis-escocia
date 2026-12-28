@@ -1271,7 +1271,7 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       es: {
         title: "Nace Chris Hoy en Edimburgo",
         description:
-          "Seis oros olímpicos dando vueltas en bici al mismo sitio. En Edimburgo le pusieron su nombre al velódromo. A mí, por dar vueltas al mismo sitio buscando aparcamiento, me pusieron una multa.",
+          "Seis oros olímpicos dando vueltas en bici al mismo sitio. En Glasgow le pusieron su nombre al velódromo. A mí, por dar vueltas al mismo sitio buscando aparcamiento, me pusieron una multa.",
       },
       en: {
         title: "Chris Hoy is born in Edinburgh",
@@ -2597,7 +2597,7 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       es: {
         title: "Nace Rafael Sóbis",
         description:
-          "Ganó la Libertadores en Brasil y se vino al Betis. Trajo la zurda, la sonrisa y un abrigo, por si acaso. El abrigo sigue en Sevilla, sin estrenar.",
+          "Ganó la Libertadores en Brasil y se vino al Betis. Trajo los goles, la sonrisa y un abrigo, por si acaso. El abrigo sigue en Sevilla, sin estrenar.",
       },
       en: {
         title: "Rafael Sóbis is born",
@@ -5566,12 +5566,12 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       es: {
         title: "Cuatro estudiantes roban la Piedra del Destino",
         description:
-          "Cuatro estudiantes escoceses se cuelan en Westminster en Nochebuena y se llevan una piedra de ciento cincuenta kilos. Se les rompe por la mitad. «¿Tú la tenías cogida?» «Yo pensaba que la tenías tú.»",
+          "Cuatro estudiantes escoceses se cuelan en Westminster la madrugada de Navidad y se llevan una piedra de ciento cincuenta kilos. Se les rompe por la mitad. «¿Tú la tenías cogida?» «Yo pensaba que la tenías tú.»",
       },
       en: {
         title: "Four students take the Stone of Destiny",
         description:
-          "Four Scottish students sneak into Westminster on Christmas Eve and walk off with a stone weighing a hundred and fifty kilos. It breaks in two. 'Did you have hold of it?' 'I thought you had hold of it.'",
+          "Four Scottish students sneak into Westminster in the early hours of Christmas Day and walk off with a stone weighing a hundred and fifty kilos. It breaks in two. 'Did you have hold of it?' 'I thought you had hold of it.'",
       },
     },
   ],
