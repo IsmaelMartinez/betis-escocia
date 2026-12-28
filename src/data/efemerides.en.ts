@@ -83,14 +83,14 @@ export const EFEMERIDES_EN: Record<string, EfemerideText[]> = {
     {
       title: "Betis 3-2 Celta at the Villamarín",
       description:
-        "One of those comebacks that takes years off your life. The Villamarín roared so loudly that they heard it in Triana. They say a gentleman from Nervión, Sevilla FC's neighbourhood, complained about the noise. He was kindly invited to move.",
+        "We won 3-2 and the whole ground roared. A gentleman across town rang to complain about the noise. We told him to turn his telly down. He said it wasn't the telly, it was us. Well, exactly.",
     },
   ],
   "04-08": [
     {
       title: "The Spanish league is officially founded",
       description:
-        "The league is born and Betis were already there, as much a founder as anyone. While other teams boasted about money, we boasted about heart. Not much has changed, to be honest.",
+        "Someone decides there will be a Spanish league and that everyone will play everyone, twice. One man put his hand up and asked: 'But what will people do on Sunday afternoons?' This, my friend. This.",
     },
   ],
   "04-23": [
@@ -104,63 +104,63 @@ export const EFEMERIDES_EN: Record<string, EfemerideText[]> = {
     {
       title: "Sevilla Balompié is founded",
       description:
-        "The seed is sown of what would later be the REAL Betis Balompié. Students from Seville with a ball and a dream. The dream is still alive 117 years later. A bit battered at times, but alive and kicking.",
+        "Some students in Seville buy a ball and found a club. We suspect it was the last day any of them did any studying. Thank you, lads. It was worth it.",
     },
   ],
   "10-15": [
     {
       title: "Denilson dribbles past half the other team",
       description:
-        "Denilson, the most expensive signing in the world in his day, decides to show why. He goes past five opponents, sits on the ball (metaphorically) and the Villamarín loses its mind. A purely Brazilian moment.",
+        "Denilson starts dribbling. He goes past five. He goes past the fifth one again because he enjoyed it. There was a defender in the car park later, still looking for him.",
     },
   ],
   "01-28": [
     {
       title: "Joaquín reaches 600 official matches",
       description:
-        "Six hundred matches. SIX HUNDRED. This man has more matches than most footballers have excuses. Joaquín isn't a player, he's a weather phenomenon. Like El Niño, but from Portoví.",
+        "Six hundred matches. Played back to back, that is thirty-seven and a half days of non-stop Joaquín. Some people have suggested it as a treatment.",
     },
   ],
   "02-05": [
     {
       title: "Betis in Europe, defying the statistics",
       description:
-        "Another European Thursday. Another impossible trip. Another Bético asking for the day off work 'for family reasons'. Technically true: Betis IS family.",
+        "A European Thursday. Half the fan base asks for the day off 'for family reasons'. The boss asks how many cousins can possibly get married on a Thursday. Eleven. Plus seven on the bench.",
     },
   ],
   "03-05": [
     {
       title: "Finidi George lights up the Villamarín",
       description:
-        "The Nigerian produces a move that breaks several laws of physics and the odd council by-law. Finidi came from Ajax bringing total football and found football that was total... ly mad. He fitted in perfectly.",
+        "Finidi went past one man, then another, then went back for the first one because he'd seemed nice. By the end, the left-back was asking for directions to his own dressing room.",
     },
   ],
   "04-15": [
     {
       title: "Betis celebrate the anniversary of the 2022 Cup",
       description:
-        "Almost a year since the Cup. Have we stopped celebrating? No. Do we plan to? Also no. The Bético's capacity for continuous celebration astonishes scientists all over the world.",
+        "One week to go until the anniversary of the cup win and we are celebrating already. When do we stop? We asked a doctor and he said he was on his way.",
     },
   ],
   "08-01": [
     {
       title: "Pre-season begins",
       description:
-        "The Bético's annual bout of hope begins. 'This is our year.' A sentence repeated since 1935. Sometimes it works out (2005, 2022). Sometimes not so much (the rest). But hope is NON-NEGOTIABLE.",
+        "Pre-season is back and with it the phrase: 'This is our year.' In August you say it standing up, finger in the air. In September, sitting down. In November, to your shoes. Next August, standing up again.",
     },
   ],
   "09-01": [
     {
       title: "Transfer deadline day",
       description:
-        "The window closes and the Bético nervously checks whether they have sold anyone important. An annual ritual. Like looking under the bed as a child, but with multi-million transfers and more fear.",
+        "Transfer deadline day. A Betis fan checks the phone every four seconds. At one minute to midnight we breathe: nobody has been sold. At one minute past we realise nobody has arrived either.",
     },
   ],
   "10-28": [
     {
       title: "Beñat Etxebarría scores a direct free kick",
       description:
-        "Beñat and free kicks. A love story. The ball went up, came down, swerved and went in. The keeper applauded (on the inside). Physics wept. Beñat smiled. Pure magic in the left foot of a Basque who became a Bético at heart.",
+        "Beñat puts the ball down, takes three steps back and looks at the top corner the way you look at a flat you like. The ball moved in.",
     },
   ],
   "01-19": [
@@ -181,21 +181,21 @@ export const EFEMERIDES_EN: Record<string, EfemerideText[]> = {
     {
       title: "Alexander Graham Bell is born in Edinburgh",
       description:
-        "The inventor of the telephone is born in the Scottish capital. Without Bell, we couldn't ring home to say 'WE WON' or 'we lost again'. Edinburgh: city of inventors, poets and now Béticos too.",
+        "An Edinburgh man invents the telephone. The first call was to his assistant, who was in the next room. The telephone was invented and, in the same second, so was not getting up off the sofa.",
     },
   ],
   "03-04": [
     {
       title: "The Forth Bridge opens",
       description:
-        "The most iconic railway bridge in the world opens to traffic. 54,000 tonnes of steel crossing the Firth of Forth. A masterpiece of Victorian engineering that still works perfectly. Like Joaquín, but in bridge form.",
+        "More than fifty thousand tonnes of steel to get across to Fife. And what is in Fife? Well, the other end of the bridge. That alone is worth the trip.",
     },
   ],
   "03-13": [
     {
       title: "The Scottish Football Association is founded",
       description:
-        "The SFA is born, the second-oldest football association in the world. Scotland didn't only invent golf, whisky and penicillin. It also helped invent modern football. They had to do something with all that rain.",
+        "The second-oldest football association in the world. The English one was first. They had already played an international the year before, with no association at all. They set one up so they would have somewhere to complain.",
     },
   ],
   "03-24": [
@@ -209,84 +209,84 @@ export const EFEMERIDES_EN: Record<string, EfemerideText[]> = {
     {
       title: "The Declaration of Arbroath",
       description:
-        "The Scottish nobles send the Pope a letter declaring Scotland's independence. 'It is not for glory, nor riches, but for freedom.' Basically, the first 'manque pierda' in history. With Latin and wax seals.",
+        "The Scottish nobles write to the Pope to tell him they are free. In Latin, with wax seals hanging off it everywhere. Today it would be a seven-minute voice message and the Pope would play it at double speed.",
     },
   ],
   "05-22": [
     {
       title: "Arthur Conan Doyle is born in Edinburgh",
       description:
-        "The creator of Sherlock Holmes is born in Edinburgh. The world's most famous detective came from the mind of a Scot. Holmes never said 'Elementary, my dear Watson', but every Bético says it when asked why they suffer: it's elementary.",
+        "From Edinburgh. He created a detective who can tell where you've been by the mud on your shoes. So can my mother. And she doesn't need the violin.",
     },
   ],
   "06-05": [
     {
       title: "Adam Smith is born in Kirkcaldy",
       description:
-        "The father of modern economics is born in a town in Fife. His book 'The Wealth of Nations' changed the world. If Smith saw today's transfer market, he would probably write a second volume. Titled 'The Madness of Nations'.",
+        "From Kirkcaldy, father of economics. He wrote about an invisible hand that sorts everything out. There is one in my house too. It takes the remote, one sock from every pair and the last croqueta.",
     },
   ],
   "06-11": [
     {
       title: "Archie Gemmill's wonder goal against the Netherlands",
       description:
-        "World Cup in Argentina. Scotland 3-2 Netherlands. Gemmill picks up the ball, goes past three Dutchmen and buries it. One of the most beautiful goals in World Cup history. Scotland went out anyway. All very Betis.",
+        "Scotland 3-2 the Netherlands. He went past one, two, three, and dinked it over the keeper. So beautiful that Trainspotting used it in the middle of a scene we can't describe before the watershed.",
     },
   ],
   "07-05": [
     {
       title: "Dolly the sheep is born in Edinburgh",
       description:
-        "At Edinburgh's Roslin Institute, the first cloned mammal in history is born. Dolly the sheep. Scotland cloned a sheep before anyone knew what cloning was. If they could clone Joaquín, Betis would have been first in the queue.",
+        "In Edinburgh they clone a sheep. Some scientists look out at Scotland, where there are millions of sheep that all look the same, and say: 'We need one more.'",
     },
   ],
   "08-24": [
     {
       title: "The first Edinburgh Festival",
       description:
-        "The Edinburgh International Festival begins, and would turn the city into the world capital of the arts every August. Theatre, music, comedy. Edinburgh in August is like Seville at Feria time, but with raincoats and more Shakespeare.",
+        "The Edinburgh Festival begins. The whole city fills up with people dressed as things. I went out for milk and got a round of applause. I did an encore.",
     },
   ],
   "08-25": [
     {
       title: "Sean Connery is born in Edinburgh",
       description:
-        "Thomas Sean Connery is born in Fountainbridge, Edinburgh. The best James Bond. The best Scot in cinema. The man who proved you can be from Edinburgh and have more style than an entire city. Shaken, not shtirred.",
+        "From Fountainbridge. Before James Bond he was a milkman in Edinburgh. Imagine opening the door in your dressing gown and finding that with a pint in its hand. Shaken, not stirred.",
     },
   ],
   "09-04": [
     {
       title: "The Forth Road Bridge opens",
       description:
-        "The suspension bridge over the Firth of Forth opens, joining the 1890 railway bridge. Two iconic bridges side by side. Scotland and its bridges: always connecting shores. Just as Betis connects Seville with Edinburgh.",
+        "There was already a bridge, a beautiful one, and they put another beside it. In 2017 they added a third. Three bridges in a row. Scots don't throw anything away. They get a new one and keep the old one for visitors.",
     },
   ],
   "10-09": [
     {
       title: "The Scottish Parliament building opens at Holyrood",
       description:
-        "The Scottish Parliament building opens its doors at Holyrood, Edinburgh. Designed by Enric Miralles, a Catalan. A Catalan designing the symbol of Scottish democracy. Globalisation has its lovely side.",
+        "Designed by Enric Miralles, a Catalan, and it came in three years late and about ten times over budget. In Scotland. You can still hear the sigh on a calm day.",
     },
   ],
   "10-31": [
     {
       title: "Samhain: Halloween was born in Scotland",
       description:
-        "Halloween has its roots in the Gaelic festival of Samhain, celebrated in Scotland and Ireland. Robert Burns wrote a poem about it in 1785. Long before the Americans filled it with sweets, the Scots were already dressing up. With more cold and more dignity.",
+        "Before pumpkins, Scottish children hollowed out a turnip and put a candle in it. A turnip. Have you ever tried to hollow out a turnip? Now that is scary.",
     },
   ],
   "11-30": [
     {
       title: "St Andrew's Day and the first football international",
       description:
-        "Scotland's national day, St Andrew's. And in 1872, Scotland and England play the FIRST football international in history, in Glasgow. It ends 0-0. That's how it all began. No VAR, no artificial turf, no excuses. Pure football.",
+        "Scotland and England play the first international in history, in Glasgow, on St Andrew's Day. It finished 0-0. A century and a half of football ahead of them and they opened with 0-0. You have to admire the confidence.",
     },
   ],
   "12-06": [
     {
       title: "First edition of the Encyclopaedia Britannica in Edinburgh",
       description:
-        "The first modern encyclopaedia is published in Edinburgh. All human knowledge in three volumes. The Scots didn't just invent things: they documented them, explained them and sold them. Marketing was probably invented here too.",
+        "The Encyclopaedia Britannica comes out in Edinburgh. Three volumes with all human knowledge. The entry for 'woman' said: 'the female of man'. That was it. Then, presumably, they went to lunch.",
     },
   ],
 };
