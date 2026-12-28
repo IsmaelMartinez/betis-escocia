@@ -13,18 +13,6 @@ vi.mock("@/components/match/AllMatches", () => ({
   default: () => <div data-testid="all-matches">All Matches Component</div>,
 }));
 
-vi.mock("@/components/widgets/BetisPositionWidget", () => ({
-  default: () => (
-    <div data-testid="betis-position-widget">Betis Position Widget</div>
-  ),
-}));
-
-vi.mock("@/components/SidebarCard", () => ({
-  default: ({ children }: { children: React.ReactNode }) => (
-    <div data-testid="sidebar-card">{children}</div>
-  ),
-}));
-
 describe("MatchesPage", () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -50,45 +38,10 @@ describe("MatchesPage", () => {
 
       expect(screen.getByTestId("api-error-boundary")).toBeInTheDocument();
       expect(screen.getByTestId("all-matches")).toBeInTheDocument();
-      expect(screen.getByTestId("betis-position-widget")).toBeInTheDocument();
-    });
-  });
-
-  describe("Sidebar content", () => {
-    it("should have sticky positioning for sidebar", () => {
-      render(<MatchesPage />);
-
-      const stickyContainer = screen
-        .getByTestId("betis-position-widget")
-        .closest(".sticky");
-      expect(stickyContainer).toBeInTheDocument();
-      expect(stickyContainer).toHaveClass("sticky", "top-24");
     });
   });
 
   describe("Layout structure", () => {
-    it("should render grid layout for matches and sidebar", () => {
-      render(<MatchesPage />);
-
-      const matchesSection = screen
-        .getByTestId("all-matches")
-        .closest(".lg\\:col-span-3");
-      const sidebarSection = screen
-        .getByTestId("betis-position-widget")
-        .closest(".lg\\:col-span-1");
-
-      expect(matchesSection).toBeInTheDocument();
-      expect(sidebarSection).toBeInTheDocument();
-
-      const gridContainer = matchesSection?.parentElement;
-      expect(gridContainer).toHaveClass(
-        "grid",
-        "grid-cols-1",
-        "lg:grid-cols-4",
-        "gap-8",
-      );
-    });
-
     it("should wrap AllMatches in ApiErrorBoundary", () => {
       render(<MatchesPage />);
 

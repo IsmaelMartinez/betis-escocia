@@ -14,12 +14,10 @@ const TEXT = {
   es: {
     region: "Tal día como hoy en la historia del Betis y de Escocia",
     title: "Tal día como hoy",
-    tagline: "Historia del Real Betis Balompié y de Escocia",
   },
   en: {
     region: "On this day in the history of Betis and Scotland",
     title: "On this day",
-    tagline: "The history of Real Betis Balompié and Scotland",
   },
 };
 
@@ -98,8 +96,6 @@ export default function BetisEfemerides() {
       role="region"
       aria-label={t.region}
     >
-      {/* Decorative pattern corner */}
-
       {/* Header bar */}
       <div className="bg-tartan-green px-6 py-4">
         <div className="flex items-center justify-between">
@@ -124,13 +120,6 @@ export default function BetisEfemerides() {
               efemeride={efemeride}
             />
           ))}
-        </div>
-
-        {/* Footer tagline */}
-        <div className="mt-5 pt-4 border-t border-gray-100">
-          <p className="font-body text-xs text-gray-500 italic text-center">
-            {t.tagline} &middot; <span lang="es">Manque pierda</span>
-          </p>
         </div>
       </div>
     </div>

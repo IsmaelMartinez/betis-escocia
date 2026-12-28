@@ -1,9 +1,9 @@
 import { describe, it, expect } from "vitest";
-import { render, screen, fireEvent, within } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import LaPenaPage from "@/app/la-pena/page";
 import HistoriaPage from "@/app/historia/page";
 import VisitaPage from "@/app/visita/page";
-import { LEYENDAS } from "@/data/leyendas";
+import { ERAS } from "@/data/leyendas";
 import { JOAQUIN_MOMENTS } from "@/data/joaquin";
 
 describe("/la-pena", () => {
@@ -40,27 +40,18 @@ describe("/historia", () => {
     expect(document.getElementById("leyendas")).toBeInTheDocument();
   });
 
-  it("filters legends by era and expands a card", () => {
+  it("lists every legend once, with a link to videos", () => {
     render(<HistoriaPage />);
     const legends = document.getElementById("leyendas")!;
-    const all = within(legends).getByRole("button", { name: /^Todos/ });
-    expect(all).toHaveAttribute("aria-pressed", "true");
-    expect(
-      within(legends).getAllByRole("button", { expanded: false }),
-    ).toHaveLength(LEYENDAS.length);
-
-    const era = within(legends).getByRole("button", { name: /^La Era Dorada/ });
-    fireEvent.click(era);
-    expect(era).toHaveAttribute("aria-pressed", "true");
-    const cards = within(legends).getAllByRole("button", { expanded: false });
-    expect(cards).toHaveLength(
-      LEYENDAS.filter((p) => p.era === "era-dorada").length,
-    );
-
-    fireEvent.click(cards[0]);
-    expect(
-      within(legends).getByRole("link", { name: "Ver vídeos" }),
-    ).toBeInTheDocument();
+    const names = ERAS.flatMap((e) => e.players.map((p) => p.name));
+    expect(new Set(names).size).toBe(names.length);
+    for (const name of names) {
+      expect(within(legends).getByRole("link", { name })).toHaveAttribute(
+        "href",
+        expect.stringContaining("youtube.com"),
+      );
+    }
+    expect(within(legends).queryByRole("button")).toBeNull();
   });
 });
 
@@ -68,7 +59,6 @@ describe("/visita", () => {
   it("answers a visitor's questions without promising what we can't", () => {
     render(<VisitaPage />);
     for (const q of [
-      "¿Dónde?",
       "¿Cuándo?",
       "¿Hay que reservar o pagar?",
       "¿Puedo ir con niños?",

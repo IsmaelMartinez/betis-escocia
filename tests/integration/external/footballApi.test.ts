@@ -357,6 +357,33 @@ describe("FootballDataService Integration Tests", () => {
       expect(result.length).toBe(1);
       expect(result[0].id).toBe(1);
     });
+
+    it("keeps a match being played, first in the list", async () => {
+      const hours = (n: number) =>
+        new Date(Date.now() + n * 3_600_000).toISOString();
+      const match = (id: number, utcDate: string, status: string) => ({
+        id,
+        utcDate,
+        homeTeam: { id: REAL_BETIS_TEAM_ID, name: "Real Betis" },
+        awayTeam: { id: 2, name: "Opponent" },
+        status,
+      });
+      for (const live of ["IN_PLAY", "PAUSED"]) {
+        mockAxiosInstance.get.mockResolvedValueOnce({
+          data: {
+            matches: [
+              match(1, hours(72), "TIMED"),
+              match(2, hours(-1), live),
+              match(3, hours(-72), "FINISHED"),
+            ],
+          },
+          status: 200,
+        });
+        const result =
+          await footballDataService.getUpcomingBetisMatchesForCards();
+        expect(result.map((m) => m.id)).toEqual([2, 1]);
+      }
+    });
   });
 
   describe("getRecentBetisResultsForCards", () => {

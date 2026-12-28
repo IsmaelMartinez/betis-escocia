@@ -15,8 +15,6 @@ const TEXT = {
       "Desde 2010 hemos acogido a béticos de toda España que viven en Escocia, estudiantes de intercambio y turistas de paso. Hemos celebrado títulos, llorado derrotas y sabemos que el año que viene será el nuestro.",
     story: "Cómo empezó todo",
     where: "Dónde nos vemos",
-    whereText:
-      "Todos los partidos del Betis, desde 15 minutos antes del comienzo.",
     directions: "Cómo llegar",
     guide: "Guía para visitantes",
     join: "Únete en tres pasos",
@@ -30,7 +28,6 @@ const TEXT = {
       "Since 2010 we have welcomed Betis fans from all over Spain who live in Scotland, exchange students and passing tourists. We have celebrated trophies, cried over defeats, and we know that next year will be ours. We mostly speak Spanish, and everyone is welcome.",
     story: "How it all began",
     where: "Where we meet",
-    whereText: "Every Betis match, from 15 minutes before kick-off.",
     directions: "Directions",
     guide: "Visitors' guide",
     join: "Join in three steps",
@@ -81,7 +78,6 @@ export default function ClubView({ locale }: { locale: Locale }) {
             <p className="text-tartan-muted">
               {PUB.street}, {PUB.city}
             </p>
-            <p className="mt-2">{t.whereText}</p>
             <div className="mt-4 flex flex-wrap gap-2">
               <a
                 href={PUB.maps}

@@ -17,18 +17,15 @@ import {
   formatForm,
   getFormResultStyle,
 } from "@/app/clasificacion/utils";
-import { ROUTES, ordinal, type Locale } from "@/lib/i18n/locale";
+import { ROUTES, type Locale } from "@/lib/i18n/locale";
 
 const TEXT = {
   es: {
     title: "Clasificación",
-    betisPosition: "Posición Betis",
-    points: "puntos",
     unavailable: "Clasificación no disponible",
     unavailableText:
       "No hemos podido cargar la clasificación de La Liga. Vuelve a intentarlo en unos minutos.",
     viewMatches: "Ver partidos",
-    legend: "Leyenda de Competiciones",
     relegation: "Descenso",
     relegationBadge: "DESC",
     team: "Equipo",
@@ -38,17 +35,13 @@ const TEXT = {
     lost: "P",
     goalDifference: "DG",
     form: "Forma",
-    betisMatches: "Ver Partidos del Betis",
   },
   en: {
     title: "Table",
-    betisPosition: "Betis position",
-    points: "points",
     unavailable: "Table not available",
     unavailableText:
       "We could not load the LaLiga table. Please try again in a few minutes.",
     viewMatches: "See matches",
-    legend: "Competition key",
     relegation: "Relegation",
     relegationBadge: "REL",
     team: "Team",
@@ -58,7 +51,6 @@ const TEXT = {
     lost: "L",
     goalDifference: "GD",
     form: "Form",
-    betisMatches: "See Betis matches",
   },
 };
 
@@ -115,9 +107,6 @@ function StandingRow({
             >
               {entry.team.shortName || entry.team.name}
             </span>
-            <span className="text-xs text-gray-500 sm:hidden">
-              {entry.team.tla}
-            </span>
           </div>
         </div>
       </td>
@@ -130,7 +119,7 @@ function StandingRow({
       </td>
 
       {/* Played Games */}
-      <td className="px-3 py-4 text-sm text-center text-gray-600 hidden sm:table-cell">
+      <td className="px-3 py-4 text-sm text-center text-gray-600">
         {entry.playedGames}
       </td>
 
@@ -178,35 +167,8 @@ function StandingRow({
   );
 }
 
-function StandingsHero({
-  betisEntry,
-  locale,
-}: {
-  betisEntry?: StandingEntry;
-  locale: Locale;
-}) {
-  const t = TEXT[locale];
-  return (
-    <PageHeader
-      eyebrow="La Liga"
-      title={t.title}
-      aside={
-        betisEntry && (
-          <div className="text-center">
-            <p className="text-xs font-bold uppercase tracking-[0.15em] text-tartan-blue">
-              {t.betisPosition}
-            </p>
-            <p className="font-display text-5xl font-bold text-tartan-green">
-              {ordinal(betisEntry.position, locale)}
-            </p>
-            <p className="text-tartan-muted">
-              {betisEntry.points} {t.points}
-            </p>
-          </div>
-        )
-      }
-    />
-  );
+function StandingsHero({ locale }: { locale: Locale }) {
+  return <PageHeader eyebrow="La Liga" title={TEXT[locale].title} />;
 }
 
 // Shown when football-data.org cannot be reached. Rendering it here, rather
@@ -249,46 +211,11 @@ async function StandingsContent({ locale }: { locale: Locale }) {
     return <StandingsUnavailable locale={locale} />;
   }
 
-  const betisEntry = standings.table.find((entry) => entry.team.id === 90);
-
   return (
     <div className="min-h-screen">
-      <StandingsHero betisEntry={betisEntry} locale={locale} />
+      <StandingsHero locale={locale} />
 
       <div className="container mx-auto px-4 py-8">
-        {/* Competition Legend */}
-        <div className="bg-white rounded-2xl shadow-xl border border-gray-100 mb-8 p-6">
-          <h2 className="font-heading text-lg font-bold text-scotland-navy mb-4 uppercase tracking-wide">
-            {t.legend}
-          </h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="flex items-center space-x-2">
-              <span className="w-3 h-3 bg-betis-verde rounded-full"></span>
-              <span className="font-body text-sm text-gray-700">
-                Champions League (1-4)
-              </span>
-            </div>
-            <div className="flex items-center space-x-2">
-              <span className="w-3 h-3 bg-scotland-navy rounded-full"></span>
-              <span className="font-body text-sm text-gray-700">
-                Europa League (5-6)
-              </span>
-            </div>
-            <div className="flex items-center space-x-2">
-              <span className="w-3 h-3 bg-orange-500 rounded-full"></span>
-              <span className="font-body text-sm text-gray-700">
-                Conference League (7)
-              </span>
-            </div>
-            <div className="flex items-center space-x-2">
-              <span className="w-3 h-3 bg-red-500 rounded-full"></span>
-              <span className="font-body text-sm text-gray-700">
-                {t.relegation} (18-20)
-              </span>
-            </div>
-          </div>
-        </div>
-
         {/* Standings Table */}
         <div className="bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden">
           <div className="overflow-x-auto">
@@ -304,7 +231,7 @@ async function StandingsContent({ locale }: { locale: Locale }) {
                   <th className="px-3 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">
                     Pts
                   </th>
-                  <th className="px-3 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider hidden sm:table-cell">
+                  <th className="px-3 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">
                     {t.played}
                   </th>
                   <th className="px-3 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider hidden md:table-cell">
@@ -338,15 +265,27 @@ async function StandingsContent({ locale }: { locale: Locale }) {
           </div>
         </div>
 
-        {/* Actions */}
-        <div className="mt-12 flex justify-center">
-          <Link
-            href={ROUTES.matches[locale]}
-            className="inline-flex items-center justify-center px-8 py-4 bg-betis-verde text-white font-heading font-bold rounded-xl hover:bg-betis-verde-dark transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl uppercase tracking-wide"
-          >
-            {t.betisMatches}
-          </Link>
-        </div>
+        {/* What the badges beside each position mean */}
+        <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-tartan-muted">
+          {[
+            { position: 1, label: "Champions League" },
+            { position: 5, label: "Europa League" },
+            { position: 7, label: "Conference League" },
+            { position: 18, label: t.relegation },
+          ].map(({ position, label }) => {
+            const badge = getPositionBadge(position, t.relegationBadge)!;
+            return (
+              <li key={label} className="flex items-center gap-2">
+                <span
+                  className={`rounded-full px-2 py-0.5 text-xs font-medium ${badge.color}`}
+                >
+                  {badge.text}
+                </span>
+                {label}
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </div>
   );

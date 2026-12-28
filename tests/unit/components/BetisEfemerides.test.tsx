@@ -71,12 +71,6 @@ describe("BetisEfemerides", () => {
 
       expect(screen.getByText("Tal día como hoy")).toBeInTheDocument();
     });
-
-    it("renders the footer tagline", () => {
-      render(<BetisEfemerides />);
-
-      expect(screen.getByText(/Manque pierda/)).toBeInTheDocument();
-    });
   });
 
   describe("Accessibility", () => {

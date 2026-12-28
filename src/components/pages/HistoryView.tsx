@@ -1,7 +1,7 @@
 import PageHeader from "@/components/layout/PageHeader";
 import Leyendas from "@/components/historia/Leyendas";
 import { HISTORY, ORIGIN_STORY } from "@/lib/constants/pena";
-import { joaquinMoments } from "@/data/joaquin";
+import { JOAQUIN_MOMENTS } from "@/data/joaquin";
 import type { Locale } from "@/lib/i18n/locale";
 
 const TEXT = {
@@ -11,10 +11,10 @@ const TEXT = {
     lede: "La historia de la peña, las leyendas del Betis y los mejores momentos de Joaquín.",
     club: "La peña",
     legends: "Leyendas béticas",
-    legendsText: "De los clásicos del 78 a los campeones de Copa de 2022.",
+    legendsText:
+      "De la Copa del 77 a la de 2022. Toca un nombre para ver vídeos.",
     joaquin: "Joaquín, la alegría del Betis",
-    joaquinText:
-      "Veinte años de Betis y otros tantos de risas. Seis momentos para recordar.",
+    joaquinText: "Tan bueno con el balón como con un micrófono delante.",
     videos: "Ver vídeos",
   },
   en: {
@@ -23,10 +23,10 @@ const TEXT = {
     lede: "The story of our club, the Betis legends and Joaquín's best moments.",
     club: "Our club",
     legends: "Betis legends",
-    legendsText: "From the classics of '78 to the 2022 Copa del Rey winners.",
+    legendsText:
+      "From the 1977 cup to the 2022 one. Tap a name to watch videos.",
     joaquin: "Joaquín, the joy of Betis",
-    joaquinText:
-      "Twenty years of Betis and just as many of laughs. Six moments to remember.",
+    joaquinText: "As good with a microphone in front of him as with the ball.",
     videos: "Watch videos",
   },
 };
@@ -42,14 +42,16 @@ export default function HistoryView({ locale }: { locale: Locale }) {
         <p className="mt-2 max-w-3xl text-lg text-tartan-muted">
           {ORIGIN_STORY[locale]}
         </p>
-        <ol className="mt-6 grid gap-4 sm:grid-cols-3">
+        <ol className="mt-5 divide-y divide-white/20 rounded-lg bg-tartan-purple px-5 text-white sm:grid sm:grid-cols-3 sm:gap-5 sm:divide-y-0 sm:py-2">
           {HISTORY[locale].map((h) => (
             <li
               key={h.year}
-              className="rounded-lg bg-tartan-purple p-5 text-white"
+              className="flex items-baseline gap-4 py-3 sm:block"
             >
-              <p className="font-display text-4xl font-bold">{h.year}</p>
-              <p className="mt-1 text-white/90">{h.text}</p>
+              <p className="w-16 shrink-0 font-display text-2xl font-bold sm:w-auto sm:text-4xl">
+                {h.year}
+              </p>
+              <p className="text-white/90">{h.text}</p>
             </li>
           ))}
         </ol>
@@ -61,7 +63,7 @@ export default function HistoryView({ locale }: { locale: Locale }) {
         </h2>
         <p className="mt-1 max-w-3xl text-tartan-muted">{t.legendsText}</p>
         <div className="mt-5">
-          <Leyendas />
+          <Leyendas locale={locale} />
         </div>
       </section>
 
@@ -71,26 +73,18 @@ export default function HistoryView({ locale }: { locale: Locale }) {
             {t.joaquin}
           </h2>
           <p className="mt-1 max-w-3xl text-tartan-muted">{t.joaquinText}</p>
-          <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {joaquinMoments(locale).map((m) => (
-              <li
-                key={m.id}
-                className="flex flex-col rounded-lg border border-gray-200 p-5"
-              >
-                <p className="text-xs font-bold uppercase tracking-wider text-tartan-blue">
-                  {m.year}
-                </p>
-                <h3 className="mt-1 font-display text-xl font-bold uppercase">
-                  {m.title}
+          <ul className="mt-5 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+            {JOAQUIN_MOMENTS.map((m) => (
+              <li key={m.videos}>
+                <h3 className="font-display text-xl font-bold uppercase">
+                  {m.title[locale]}
                 </h3>
-                <p className="mt-2 flex-1 text-sm text-tartan-muted">
-                  {m.description}
-                </p>
+                <p className="text-tartan-muted">{m.text[locale]}</p>
                 <a
-                  href={`https://www.youtube.com/results?search_query=${m.videoSearchQuery}`}
+                  href={`https://www.youtube.com/results?search_query=${encodeURIComponent(m.videos)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-3 text-sm font-semibold text-tartan-blue underline"
+                  className="text-sm font-semibold text-tartan-blue underline"
                 >
                   {t.videos} →
                 </a>

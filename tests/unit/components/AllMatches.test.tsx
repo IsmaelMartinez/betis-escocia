@@ -69,6 +69,39 @@ describe("AllMatches", () => {
     expect(fetch).toHaveBeenCalledWith("/api/matches?type=all&live=true");
   });
 
+  it("offers competitions only when there is more than one", async () => {
+    const answer = (matches: unknown[]) =>
+      (fetch as ReturnType<typeof vi.fn>).mockResolvedValue({
+        ok: true,
+        json: async () => ({ matches }),
+      });
+    answer(sampleMatches);
+    const { unmount } = render(<AllMatches />);
+    await screen.findByText("Próximos (1)");
+    expect(screen.getAllByRole("button")).toHaveLength(2);
+    unmount();
+
+    answer([
+      ...sampleMatches,
+      { ...sampleMatches[0], id: 3, competition: { name: "Copa del Rey" } },
+    ]);
+    render(<AllMatches />);
+    expect(
+      await screen.findByRole("button", { name: "Copa del Rey" }),
+    ).toBeInTheDocument();
+  });
+
+  it("keeps a match being played in the first tab", async () => {
+    (fetch as ReturnType<typeof vi.fn>).mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        matches: [{ ...sampleMatches[1], status: "IN_PLAY" }],
+      }),
+    });
+    render(<AllMatches />);
+    expect(await screen.findByText("Sevilla FC")).toBeInTheDocument();
+  });
+
   it("shows the empty state when the API returns no matches", async () => {
     (fetch as ReturnType<typeof vi.fn>).mockResolvedValue({
       ok: true,

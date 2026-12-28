@@ -1,6 +1,6 @@
 import Link from "next/link";
 import PageHeader from "@/components/layout/PageHeader";
-import { PUB, SOCIALS } from "@/lib/constants/pena";
+import { PUB } from "@/lib/constants/pena";
 import { ROUTES, type Locale } from "@/lib/i18n/locale";
 
 const TEXT = {
@@ -10,13 +10,8 @@ const TEXT = {
     lede: "Todos los béticos son bienvenidos. Esto es lo que necesitas saber para ver el partido con nosotros en Edimburgo.",
     directions: "Cómo llegar",
     matches: "Próximos partidos",
-    checkFirst: "Antes de venir, mira si hay novedades en",
-    or: "o",
+    area: "Un pub de barrio en Polwarth, al suroeste del centro.",
     faq: [
-      {
-        q: "¿Dónde?",
-        a: `En el ${PUB.name}, ${PUB.street}, ${PUB.city}. Un pub de barrio en Polwarth, al suroeste del centro de Edimburgo.`,
-      },
       {
         q: "¿Cuándo?",
         a: "En todos los partidos del Betis. Llega unos 15 minutos antes del comienzo. Ojo: en Escocia es una hora menos que en España.",
@@ -45,13 +40,8 @@ const TEXT = {
     lede: "Every Betis fan is welcome. Here is what you need to know to watch the match with us in Edinburgh.",
     directions: "Directions",
     matches: "Upcoming matches",
-    checkFirst: "Before you come, check for news on",
-    or: "or",
+    area: "A neighbourhood pub in Polwarth, south-west of the city centre.",
     faq: [
-      {
-        q: "Where?",
-        a: `At the ${PUB.name}, ${PUB.street}, ${PUB.city}. A neighbourhood pub in Polwarth, south-west of the city centre.`,
-      },
       {
         q: "When?",
         a: "For every Betis match. Come about 15 minutes before kick-off. Remember that Scotland is one hour behind Spain.",
@@ -92,7 +82,7 @@ export default function VisitView({ locale }: { locale: Locale }) {
             </div>
           ))}
         </dl>
-        <aside className="h-fit overflow-hidden rounded-lg bg-white shadow-sm">
+        <aside className="order-first h-fit md:order-none overflow-hidden rounded-lg bg-white shadow-sm">
           <div className="bg-saltire h-20" aria-hidden="true" />
           <div className="border-l-8 border-tartan-green p-6">
             <p className="font-display text-2xl font-bold uppercase">
@@ -103,6 +93,7 @@ export default function VisitView({ locale }: { locale: Locale }) {
               <br />
               {PUB.city}
             </p>
+            <p className="mt-2 text-sm text-tartan-muted">{t.area}</p>
             <div className="mt-4 flex flex-col gap-2">
               <a
                 href={PUB.maps}
@@ -117,17 +108,6 @@ export default function VisitView({ locale }: { locale: Locale }) {
                 {t.matches}
               </Link>
             </div>
-            <p className="mt-4 text-sm text-tartan-muted">
-              {t.checkFirst}{" "}
-              <a href={SOCIALS[0].href} className="underline">
-                Facebook
-              </a>{" "}
-              {t.or}{" "}
-              <a href={SOCIALS[1].href} className="underline">
-                Instagram
-              </a>
-              .
-            </p>
           </div>
         </aside>
       </section>

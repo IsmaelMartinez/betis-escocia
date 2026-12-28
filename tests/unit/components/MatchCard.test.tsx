@@ -27,12 +27,6 @@ vi.mock("next/link", () => ({
   )),
 }));
 
-vi.mock("lucide-react", () => ({
-  Calendar: vi.fn(({ className }) => (
-    <div data-testid="calendar-icon" className={className} />
-  )),
-}));
-
 describe("MatchCard", () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -67,7 +61,7 @@ describe("MatchCard", () => {
       expect(screen.getByText("J10")).toBeInTheDocument();
       expect(screen.getByText("Real Madrid")).toBeInTheDocument();
       expect(screen.getByText("Real Betis")).toBeInTheDocument();
-      expect(screen.getByText("PRÓXIMO")).toBeInTheDocument();
+      expect(screen.queryByText("PRÓXIMO")).toBeNull();
     });
 
     it("renders finished match correctly", () => {
@@ -76,7 +70,7 @@ describe("MatchCard", () => {
       expect(screen.getByText("Copa del Rey")).toBeInTheDocument();
       expect(screen.getByText("Sevilla FC")).toBeInTheDocument();
       expect(screen.getByText("2 - 1")).toBeInTheDocument();
-      expect(screen.getByText("FINALIZADO")).toBeInTheDocument();
+      expect(screen.queryByText("FINALIZADO")).toBeNull();
     });
 
     it("displays competition badge with correct matchday", () => {
@@ -85,10 +79,13 @@ describe("MatchCard", () => {
       expect(screen.getByText("J10")).toBeInTheDocument();
     });
 
-    it("shows calendar icon with date", () => {
+    it("opens the match page", () => {
       render(<MatchCard {...mockUpcomingMatch} />);
 
-      expect(screen.getByTestId("calendar-icon")).toBeInTheDocument();
+      expect(screen.getByTestId("match-link")).toHaveAttribute(
+        "href",
+        "/partidos/1",
+      );
     });
   });
 
