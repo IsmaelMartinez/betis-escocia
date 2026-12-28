@@ -209,6 +209,21 @@ describe("ShareMatch", () => {
       expect(text).not.toContain("a las");
     });
 
+    it("gives summer kick-offs in Scottish time", () => {
+      render(
+        <ShareMatch
+          match={{ ...mockUpcomingMatch, utcDate: "2027-05-15T23:30:00Z" }}
+          opponent={mockOpponent}
+        />,
+      );
+      mockCanShare.mockReturnValue(false);
+      mockClipboardWriteText.mockResolvedValue(undefined);
+      fireEvent.click(screen.getByText("Compartir"));
+      expect(mockClipboardWriteText).toHaveBeenCalledWith(
+        expect.stringContaining("16/05/2027 a las 00:30 (hora de Escocia)"),
+      );
+    });
+
     it("includes current URL in share text", () => {
       render(<ShareMatch match={mockFinishedMatch} opponent={mockOpponent} />);
 

@@ -219,6 +219,16 @@ describe("/partidos/[matchId] metadata", () => {
     expect(m.description).toContain("Sevilla FC");
   });
 
+  it("uses the Scottish date for a late summer kick-off", async () => {
+    // 00:30 on the 16th in Scotland, still the 15th in UTC.
+    vi.mocked(getCachedMatchById).mockResolvedValue(
+      match({ utcDate: "2027-05-15T23:30:00Z" }),
+    );
+    const m = await meta("501");
+    expect(m.title).toContain("16/05/2027");
+    expect(m.description).toContain("16/05/2027");
+  });
+
   it("falls back for missing ids and bad match data", async () => {
     expect((await meta("abc")).title).toBe(
       "Partido no encontrado - Peña Bética Escocesa",
