@@ -104,7 +104,8 @@ describe("efemerides data", () => {
 
     it("has no disasters or sad news", () => {
       const sad =
-        /\b(muere|muerte|muertos?|murió|desastre|tragedia|dies|died|killed|disaster|tragedy)\b/i;
+        /(?<!\p{L})(muere|muerte|muertos?|murió|desastre|tragedia|dies|died|killed|disaster|tragedy)(?!\p{L})/iu;
+      expect("El jugador murió.").toMatch(sad);
       const texts = [
         ...Object.values(EFEMERIDES).flat(),
         ...Object.values(EFEMERIDES_EN).flat(),
