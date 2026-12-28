@@ -141,7 +141,7 @@ export const EFEMERIDES: Record<string, Efemeride[]> = {
       year: 2007,
       title: "Betis 3-2 Celta en el Villamarín",
       description:
-        "Remontada de las que quitan años de vida. El Villamarín rugía tanto que se oyó en Triana. Dicen que un señor de Nervión se quejó del ruido. Se le invitó amablemente a mudarse.",
+        "Ganamos 3-2 y rugió el campo entero. Un señor de Nervión llamó para quejarse del ruido. Se le dijo que bajara la tele. Contestó que no era la tele, que éramos nosotros. Pues eso.",
       category: "gol",
     },
   ],
@@ -154,7 +154,7 @@ export const EFEMERIDES: Record<string, Efemeride[]> = {
       year: 1928,
       title: "Se funda oficialmente la Liga española",
       description:
-        "Nace la Liga y el Betis ya estaba ahí, fundador como el que más. Mientras otros equipos presumían de dinero, nosotros presumíamos de corazón. No ha cambiado mucho la cosa, la verdad.",
+        "Se decide que habrá una Liga y que jugarán todos contra todos, ida y vuelta. Uno levantó la mano y preguntó: «¿Y los domingos por la tarde qué va a hacer la gente?». Pues esto.",
       category: "fundacion",
     },
   ],
@@ -182,7 +182,7 @@ export const EFEMERIDES: Record<string, Efemeride[]> = {
       year: 1907,
       title: "Se funda el Sevilla Balompié",
       description:
-        "Nace la semilla de lo que luego sería el REAL Betis Balompié. Estudiantes sevillanos con un balón y un sueño. El sueño sigue vivo 117 años después. Un poco maltrecho a veces, pero vivito y coleando.",
+        "Unos estudiantes de Sevilla compran un balón y fundan un club. Fue el último día que alguno de ellos aprobó algo. Gracias, muchachos. Mereció la pena.",
       category: "fundacion",
     },
   ],
@@ -193,7 +193,7 @@ export const EFEMERIDES: Record<string, Efemeride[]> = {
       year: 2002,
       title: "Denilson dribla a medio equipo rival",
       description:
-        "Denilson, el fichaje más caro del mundo en su momento, decide demostrar por qué. Se va de cinco rivales, se sienta en la pelota (metafóricamente) y el Villamarín pierde la cabeza. Momento brasileño puro.",
+        "Denilson empieza a regatear. Se va de cinco. Del quinto se vuelve a ir porque le había gustado. A la salida había uno en el aparcamiento que todavía estaba buscándolo.",
       category: "gol",
     },
   ],
@@ -208,7 +208,7 @@ export const EFEMERIDES: Record<string, Efemeride[]> = {
       year: 2017,
       title: "Joaquín cumple 600 partidos oficiales",
       description:
-        "Seiscientos partidos. SEISCIENTOS. Este hombre tiene más partidos que la mayoría de futbolistas tiene excusas. Joaquín no es un jugador, es un fenómeno meteorológico. Como el Niño, pero de Portoví.",
+        "Seiscientos partidos. Si los pones seguidos, son treinta y siete días y medio de Joaquín sin parar. Hay quien lo ha propuesto como tratamiento.",
       category: "anecdota",
     },
   ],
@@ -217,7 +217,7 @@ export const EFEMERIDES: Record<string, Efemeride[]> = {
       year: 2023,
       title: "Betis en Europa desafiando las estadísticas",
       description:
-        "Otro jueves europeo. Otro viaje imposible. Otro bético pidiendo el día libre en el trabajo 'por motivos familiares'. Técnicamente cierto: el Betis ES familia.",
+        "Jueves europeo. Medio beticismo pide el día libre «por motivos familiares». El jefe pregunta cuántos primos se nos pueden casar en jueves. Once. Y siete en el banquillo.",
       category: "europa",
     },
   ],
@@ -226,7 +226,7 @@ export const EFEMERIDES: Record<string, Efemeride[]> = {
       year: 2000,
       title: "Finidi George ilumina el Villamarín",
       description:
-        "El nigeriano hace una jugada que viola varias leyes de la física y alguna ordenanza municipal. Finidi vino del Ajax trayendo fútbol total y se encontró con fútbol total... mente loco. Encajó perfecto.",
+        "Finidi se fue de uno, de otro, y luego volvió a por el primero, que le había caído simpático. Al terminar, el lateral le pidió la hora y se la dieron en Nigeria.",
       category: "gol",
     },
   ],
@@ -235,7 +235,7 @@ export const EFEMERIDES: Record<string, Efemeride[]> = {
       year: 2023,
       title: "Betis celebra el aniversario de la Copa 2022",
       description:
-        "Casi un año de la Copa. ¿Hemos parado de celebrar? No. ¿Pensamos parar? Tampoco. El bético tiene una capacidad de celebración continua que asombra a científicos de todo el mundo.",
+        "Falta una semana para el aniversario de la Copa y ya estamos celebrándolo. ¿Cuándo se para? Se ha consultado con un médico y ha dicho que él también iba.",
       category: "titulo",
     },
   ],
@@ -244,7 +244,7 @@ export const EFEMERIDES: Record<string, Efemeride[]> = {
       year: 2017,
       title: "Empieza la pretemporada",
       description:
-        "Comienza la ilusión anual del bético. 'Este año sí'. Frase que se repite desde 1935. A veces sale bien (2005, 2022). A veces no tanto (el resto). Pero la ilusión es INNEGOCIABLE.",
+        "Vuelve la pretemporada y con ella la frase: «Este año sí». Se dice en agosto, de pie, con el dedo levantado. En septiembre se repite sentado. En noviembre, mirando al suelo. En agosto otra vez de pie.",
       category: "anecdota",
     },
   ],
@@ -253,7 +253,7 @@ export const EFEMERIDES: Record<string, Efemeride[]> = {
       year: 2020,
       title: "Cierre de mercado de fichajes",
       description:
-        "Se cierra el mercado y el bético comprueba nerviosamente si han vendido a alguien importante. Ritual anual. Como mirar debajo de la cama de niño, pero con traspasos millonarios y más miedo.",
+        "Último día de mercado. El bético mira el móvil cada cuatro segundos. A las doce menos uno respira: no han vendido a nadie. A las doce y uno cae en que tampoco ha venido nadie.",
       category: "fichaje",
     },
   ],
@@ -262,7 +262,7 @@ export const EFEMERIDES: Record<string, Efemeride[]> = {
       year: 2011,
       title: "Beñat Etxebarría marca de falta directa",
       description:
-        "Beñat y las faltas. Una historia de amor. El balón subía, bajaba, giraba y entraba. El portero aplaudía (por dentro). La física lloraba. Beñat sonreía. Magia pura en el pie izquierdo de un vasco que se hizo bético de corazón.",
+        "Beñat pone el balón, da tres pasos atrás y mira la escuadra como quien mira un piso que le gusta. El balón entró a vivir.",
       category: "gol",
     },
   ],
@@ -299,7 +299,7 @@ export const EFEMERIDES: Record<string, Efemeride[]> = {
       year: 1847,
       title: "Nace Alexander Graham Bell en Edimburgo",
       description:
-        "En la capital escocesa nace el inventor del teléfono. Sin Bell, no podríamos llamar a casa para decir 'HEMOS GANADO' o 'hemos perdido otra vez'. Edimburgo: ciudad de inventores, poetas y ahora también de béticos.",
+        "Un edimburgués inventa el teléfono. La primera llamada fue a su ayudante, que estaba en la habitación de al lado. Se inventó el teléfono y, en el mismo segundo, el no levantarse del sofá.",
       category: "escocia",
     },
   ],
@@ -308,7 +308,7 @@ export const EFEMERIDES: Record<string, Efemeride[]> = {
       year: 1890,
       title: "Se inaugura el Forth Bridge",
       description:
-        "Se abre al tráfico el puente ferroviario más icónico del mundo. 54.000 toneladas de acero cruzando el Firth of Forth. Una obra maestra de ingeniería victoriana que todavía funciona perfectamente. Como Joaquín, pero en puente.",
+        "Cincuenta y tantas mil toneladas de acero para cruzar a Fife. ¿Y qué hay en Fife? Pues el otro lado del puente. Con eso ya merece la pena.",
       category: "escocia",
     },
   ],
@@ -317,7 +317,7 @@ export const EFEMERIDES: Record<string, Efemeride[]> = {
       year: 1873,
       title: "Se funda la Scottish Football Association",
       description:
-        "Nace la SFA, la segunda federación de fútbol más antigua del mundo. Escocia no solo inventó el golf, el whisky y la penicilina. También ayudó a inventar el fútbol moderno. Algo tenían que hacer con tanta lluvia.",
+        "Segunda federación de fútbol más antigua del mundo. La primera fue la inglesa. Un año antes ya habían jugado un partido, sin federación ni nada, a lo loco. Luego montaron los papeles para poder protestar.",
       category: "escocia",
     },
   ],
@@ -337,7 +337,7 @@ export const EFEMERIDES: Record<string, Efemeride[]> = {
       year: 1320,
       title: "Declaración de Arbroath",
       description:
-        "Los nobles escoceses envían una carta al Papa declarando la independencia de Escocia. 'No es por la gloria ni por las riquezas, sino por la libertad'. Básicamente, el primer 'manque pierda' de la historia. Con latín y sellos de cera.",
+        "Los nobles escoceses le escriben una carta al Papa para decirle que son libres. En latín, con sellos de cera colgando por todas partes. Hoy sería un audio de siete minutos y el Papa lo pondría a doble velocidad.",
       category: "escocia",
     },
   ],
@@ -348,7 +348,7 @@ export const EFEMERIDES: Record<string, Efemeride[]> = {
       year: 1859,
       title: "Nace Arthur Conan Doyle en Edimburgo",
       description:
-        "Nace en Edimburgo el creador de Sherlock Holmes. El detective más famoso del mundo es producto de la mente de un escocés. 'Elemental, querido Watson' nunca lo dijo Holmes, pero sí lo dice todo bético cuando le preguntan por qué sufre: es elemental.",
+        "De Edimburgo. Creó a un detective que, por el barro de tus zapatos, sabe dónde has estado. Mi madre también. Y sin violín.",
       category: "escocia",
     },
   ],
@@ -359,7 +359,7 @@ export const EFEMERIDES: Record<string, Efemeride[]> = {
       year: 1723,
       title: "Nace Adam Smith en Kirkcaldy",
       description:
-        "El padre de la economía moderna nace en un pueblo de Fife. Su libro 'La riqueza de las naciones' cambió el mundo. Si Smith viera el mercado de fichajes actual, probablemente escribiría un segundo tomo. Titulado 'La locura de las naciones'.",
+        "De Kirkcaldy, padre de la economía. Habló de una mano invisible que lo ordena todo. En mi casa también hay una. Se lleva el mando, los calcetines de uno en uno y la última croqueta.",
       category: "escocia",
     },
   ],
@@ -368,7 +368,7 @@ export const EFEMERIDES: Record<string, Efemeride[]> = {
       year: 1978,
       title: "Golazo de Archie Gemmill vs Países Bajos",
       description:
-        "Mundial de Argentina. Escocia 3-2 Países Bajos. Gemmill recoge el balón, se va de tres holandeses y la clava. Uno de los goles más bonitos de la historia de los Mundiales. Escocia perdió la clasificación igualmente. Muy bético todo.",
+        "Escocia 3-2 Países Bajos. Se fue de uno, de otro y de otro, y la picó por encima del portero. Tan bonito que en Trainspotting lo pusieron en medio de una escena que no podemos contar en horario infantil.",
       category: "escocia",
     },
   ],
@@ -379,7 +379,7 @@ export const EFEMERIDES: Record<string, Efemeride[]> = {
       year: 1996,
       title: "Nace la oveja Dolly en Edimburgo",
       description:
-        "En el Instituto Roslin de Edimburgo nace el primer mamífero clonado de la historia. Dolly la oveja. Escocia clonó una oveja antes de que nadie supiera qué era clonar. Si pudieran clonar a Joaquín, el Betis lo habría pedido primero.",
+        "En Edimburgo clonan una oveja. Van unos científicos al campo escocés, donde hay siete millones de ovejas iguales, y dicen: «Falta una».",
       category: "escocia",
     },
   ],
@@ -390,7 +390,7 @@ export const EFEMERIDES: Record<string, Efemeride[]> = {
       year: 1947,
       title: "Primer Festival de Edimburgo",
       description:
-        "Comienza el Edinburgh International Festival, que convertiría la ciudad en la capital mundial de las artes cada agosto. Teatro, música, comedia. Edimburgo en agosto es como Sevilla en Feria pero con impermeables y más Shakespeare.",
+        "Empieza el Festival de Edimburgo. La ciudad entera se llena de gente vestida de cosas. Fui a comprar leche y me aplaudieron. Me vine arriba e hice un bis.",
       category: "escocia",
     },
   ],
@@ -399,7 +399,7 @@ export const EFEMERIDES: Record<string, Efemeride[]> = {
       year: 1930,
       title: "Nace Sean Connery en Edimburgo",
       description:
-        "En Fountainbridge, Edimburgo, nace Thomas Sean Connery. El mejor James Bond. El mejor escocés del cine. El hombre que demostró que se puede ser de Edimburgo y tener más estilo que toda una ciudad entera. Shaken, not shtirred.",
+        "De Fountainbridge. Antes de James Bond fue lechero en Edimburgo. Imagínese abrir la puerta en bata y encontrarse eso con una botella de medio litro. Agitada, no batida.",
       category: "escocia",
     },
   ],
@@ -410,7 +410,7 @@ export const EFEMERIDES: Record<string, Efemeride[]> = {
       year: 1964,
       title: "Se inaugura el Forth Road Bridge",
       description:
-        "Se abre el puente colgante sobre el Firth of Forth, complementando al puente ferroviario de 1890. Dos puentes icónicos uno al lado del otro. Escocia y sus puentes: conectando orillas desde siempre. Como el Betis conecta Sevilla con Edimburgo.",
+        "Ya había un puente, precioso, y pusieron otro al lado. En 2017 pusieron un tercero. Tres puentes juntos. En Escocia no tiran nada: compran otro y ese se guarda por si vienen visitas.",
       category: "escocia",
     },
   ],
@@ -421,7 +421,7 @@ export const EFEMERIDES: Record<string, Efemeride[]> = {
       year: 2004,
       title: "Se inaugura el Parlamento escocés en Holyrood",
       description:
-        "El edificio del Parlamento escocés abre sus puertas en Holyrood, Edimburgo. Diseñado por Enric Miralles, un catalán. Un catalán diseñando el símbolo de la democracia escocesa. La globalización tiene cosas bonitas.",
+        "Lo diseñó Enric Miralles, un catalán, tres años tarde y diez veces más caro. Los escoceses, que miran el recibo del pan, lo pagaron. Todavía se oye el suspiro si hay poco viento.",
       category: "escocia",
     },
   ],
@@ -430,7 +430,7 @@ export const EFEMERIDES: Record<string, Efemeride[]> = {
       year: 0,
       title: "Samhain: Halloween nació en Escocia",
       description:
-        "La fiesta de Halloween tiene raíces en el festival gaélico de Samhain, celebrado en Escocia e Irlanda. Robert Burns le dedicó un poema en 1785. Antes de que los americanos lo llenaran de caramelos, los escoceses ya se disfrazaban. Con más frío y más dignidad.",
+        "Antes de las calabazas, los niños escoceses vaciaban un nabo y le ponían una vela. Un nabo. ¿Usted ha intentado vaciar un nabo? Eso sí que da miedo.",
       category: "escocia",
     },
   ],
@@ -441,7 +441,7 @@ export const EFEMERIDES: Record<string, Efemeride[]> = {
       year: 1872,
       title: "St Andrew's Day y el primer partido internacional de fútbol",
       description:
-        "Día nacional de Escocia, San Andrés. Y en 1872, Escocia e Inglaterra juegan el PRIMER partido internacional de fútbol de la historia en Glasgow. Empate 0-0. Así empezó todo. Sin VAR, sin césped artificial, sin excusas. Fútbol puro.",
+        "Escocia e Inglaterra juegan en Glasgow el primer partido internacional de la historia. 0-0. Ciento y pico años de fútbol por delante y empezaron con un 0-0. Hay que tener confianza en el producto.",
       category: "escocia",
     },
   ],
@@ -452,7 +452,7 @@ export const EFEMERIDES: Record<string, Efemeride[]> = {
       year: 1768,
       title: "Primera edición de la Encyclopaedia Britannica en Edimburgo",
       description:
-        "Se publica en Edimburgo la primera enciclopedia moderna. Todo el saber humano en tres volúmenes. Los escoceses no solo inventaron cosas: las documentaron, las explicaron y las vendieron. El marketing también se inventó aquí, probablemente.",
+        "En Edimburgo sacan la Enciclopedia Británica. Tres tomos con todo el saber humano. En el artículo «mujer» ponía: «la hembra del hombre». Fin. Se fueron a comer.",
       category: "escocia",
     },
   ],
