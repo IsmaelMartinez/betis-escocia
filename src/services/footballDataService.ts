@@ -159,7 +159,14 @@ export class FootballDataService {
     const now = new Date();
 
     return allMatches
-      .filter((match) => isAfter(new Date(match.utcDate), now))
+      .filter(
+        (match) =>
+          // A match being played is neither in the future nor finished, so
+          // without this it would be in no list until it ends.
+          match.status === "IN_PLAY" ||
+          match.status === "PAUSED" ||
+          isAfter(new Date(match.utcDate), now),
+      )
       .sort((a, b) => compareAsc(new Date(a.utcDate), new Date(b.utcDate)))
       .slice(0, limit);
   }
