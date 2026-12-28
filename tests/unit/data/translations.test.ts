@@ -8,6 +8,7 @@ import {
 import { EFEMERIDES_EN, EFEMERIDES_FALLBACKS_EN } from "@/data/efemerides.en";
 import { JOAQUIN_MOMENTS } from "@/data/joaquin";
 import { ERAS } from "@/data/leyendas";
+import { CHAPTERS, PROPOSAL } from "@/data/pena-historia";
 
 describe("English texts cover all the Spanish content", () => {
   it("has every date of «Tal día como hoy»", () => {
@@ -31,8 +32,10 @@ describe("English texts cover all the Spanish content", () => {
     expect(getCategoryLabel("escocia", "en")).toBe("Scotland");
   });
 
-  it("translates every legend and Joaquín moment", () => {
+  it("translates the peña's story, every legend and Joaquín moment", () => {
+    expect(PROPOSAL.lines.en).toHaveLength(PROPOSAL.lines.es.length);
     const texts = [
+      ...CHAPTERS.map((c) => c.text),
       ...ERAS.flatMap((e) => e.players.map((p) => p.text)),
       ...JOAQUIN_MOMENTS.map((m) => m.text),
     ];

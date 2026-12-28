@@ -57,30 +57,6 @@ export const JOIN_STEPS: Record<Locale, { title: string; text: string }[]> = {
   ],
 };
 
-export const HISTORY: Record<Locale, { year: string; text: string }[]> = {
-  es: [
-    { year: "2010", text: "Primera peña oficial del Betis en Reino Unido" },
-    { year: "2015", text: "Nuevo hogar en el Polwarth Tavern" },
-    {
-      year: "Hoy",
-      text: "Reconocidos por LaLiga como bastión del betismo en Escocia",
-    },
-  ],
-  en: [
-    { year: "2010", text: "First official Betis supporters club in the UK" },
-    { year: "2015", text: "A new home at the Polwarth Tavern" },
-    {
-      year: "Today",
-      text: "Recognised by LaLiga as the stronghold of Betis support in Scotland",
-    },
-  ],
-};
-
-export const ORIGIN_STORY: Record<Locale, string> = {
-  es: "El 4 de diciembre de 2010, Juan Morata y José María Conde coincidieron jugando al fútbol en Edimburgo. Los dos llevaban la camiseta del Betis. La idea de la peña vino tomando algo en un pub.",
-  en: "On 4 December 2010, Juan Morata and José María Conde met playing football in Edinburgh. Both were wearing a Betis shirt. The idea for the club came over a drink in a pub.",
-};
-
 export const SOCIALS = [
   {
     label: "Facebook",

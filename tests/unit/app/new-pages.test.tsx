@@ -5,6 +5,7 @@ import HistoriaPage from "@/app/historia/page";
 import VisitaPage from "@/app/visita/page";
 import { ERAS } from "@/data/leyendas";
 import { JOAQUIN_MOMENTS } from "@/data/joaquin";
+import { CHAPTERS } from "@/data/pena-historia";
 
 describe("/la-pena", () => {
   it("combines who we are, where we meet and how to join", () => {
@@ -26,18 +27,32 @@ describe("/la-pena", () => {
 });
 
 describe("/historia", () => {
-  it("has the peña's story, the legends and a short Joaquín section", () => {
+  it("tells the peña's story, chapter by chapter", () => {
     render(<HistoriaPage />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
       "Historia",
     );
     expect(screen.getByText(/4 de diciembre de 2010/)).toBeInTheDocument();
-    expect(screen.getByText("2010")).toBeInTheDocument();
+    for (const { title } of CHAPTERS) {
+      expect(
+        screen.getByRole("heading", { level: 2, name: title.es }),
+      ).toBeInTheDocument();
+    }
+  });
+
+  it("keeps the legends and Joaquín closed until asked for", () => {
+    render(<HistoriaPage />);
+    for (const id of ["leyendas", "joaquin"]) {
+      // The id must be inside the <details>: that is what makes browsers open
+      // it for /historia#leyendas and /historia#joaquin.
+      const details = document.getElementById(id)!.closest("details");
+      expect(details).not.toBeNull();
+      expect(details).not.toHaveAttribute("open");
+    }
     const joaquin = document.getElementById("joaquin")!;
     expect(within(joaquin).getAllByRole("listitem")).toHaveLength(
       JOAQUIN_MOMENTS.length,
     );
-    expect(document.getElementById("leyendas")).toBeInTheDocument();
   });
 
   it("lists every legend once, with a link to videos", () => {

@@ -5,7 +5,7 @@ import { alternatesFor } from "@/lib/i18n/locale";
 export const metadata: Metadata = {
   title: "Historia",
   description:
-    "La historia de la Peña Bética Escocesa desde 2010, las leyendas del Real Betis y los mejores momentos de Joaquín.",
+    "Cómo nació la Peña Bética Escocesa en un pub de Edimburgo, y lo que ha pasado desde que abrió en 2010.",
   alternates: alternatesFor("history", "es"),
 };
 
