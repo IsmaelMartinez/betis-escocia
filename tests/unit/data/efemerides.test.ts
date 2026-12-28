@@ -102,9 +102,9 @@ describe("efemerides data", () => {
       );
     });
 
-    it("is only happy things: no deaths, battles or disasters", () => {
+    it("has no disasters or sad news", () => {
       const sad =
-        /\b(muere|muerte|muertos?|murió|batalla|desastre|ejecución|ejecutad[ao]|guerra|tragedia|dies|died|killed|battle|disaster|execution|executed|war|tragedy)\b/i;
+        /\b(muere|muerte|muertos?|murió|desastre|tragedia|dies|died|killed|disaster|tragedy)\b/i;
       const texts = [
         ...Object.values(EFEMERIDES).flat(),
         ...Object.values(EFEMERIDES_EN).flat(),

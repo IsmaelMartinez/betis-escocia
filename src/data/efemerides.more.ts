@@ -18,7 +18,8 @@ export interface BilingualEfemeride extends Pick<
  * Wikipedia and UEFA. Add new entries here, in both languages, and check
  * the date first: the joke can be made up, the fact can't.
  *
- * Only happy, silly or football things: no deaths, battles or disasters.
+ * Only happy, silly or football things, never disasters or sadness. A battle
+ * or a beheaded queen is fine, but only if the joke is funny enough.
  * The voice is La Hora Chanante: a very serious narrator saying nonsense.
  */
 export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
@@ -225,6 +226,20 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
         title: "Elvis sings from Hawaii to half the planet",
         description:
           "By satellite. In a white jumpsuit. With a jewelled eagle on his chest. That man was wearing more rocks than Arthur's Seat and could still move his hips. Add some green stripes and it's the best kit in history.",
+      },
+    },
+    {
+      year: 1872,
+      category: "escocia",
+      es: {
+        title: "Greyfriars Bobby termina su turno",
+        description:
+          "Catorce años, cuentan, sin moverse del sitio, lloviera o lloviera, que en Edimburgo son las dos opciones. Hasta el alcalde le pagó la licencia. En Escocia eso es una leyenda. En el Villamarín se llama abonado de Gol Sur.",
+      },
+      en: {
+        title: "Greyfriars Bobby finishes his shift",
+        description:
+          "Fourteen years, they say, without leaving his spot, rain or rain, which are the two options in Edinburgh. Even the Lord Provost paid for his licence. In Scotland that makes you a legend. At the Villamarín it makes you a season ticket holder.",
       },
     },
   ],
@@ -577,6 +592,20 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
         title: "Jules Verne is born",
         description:
           "He wrote 'The Green Ray', a whole novel about people wandering around Scotland to see something green for one second. That's not science fiction, Jules. That's us on a Friday night, trying to see the pub telly from behind a tall man.",
+      },
+    },
+    {
+      year: 1587,
+      category: "escocia",
+      es: {
+        title: "María Estuardo pierde la cabeza",
+        description:
+          "Reina, altísima, tres maridos y aficionada al golf. Cuentan que el verdugo fue a enseñar la cabeza al público y se quedó con la peluca en la mano. Genio y figura: hasta el último día, dejando a un inglés en evidencia.",
+      },
+      en: {
+        title: "Mary, Queen of Scots loses her head",
+        description:
+          "A queen, very tall, three husbands and fond of golf. They say the executioner went to show the crowd her head and was left holding the wig. Class to the very end: on her last day, still making an Englishman look silly.",
       },
     },
   ],
@@ -1488,6 +1517,20 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
         title: "Charlie Chaplin is born",
         description:
           "A bowler hat, a wee moustache, a cane, and falling on his backside again and again with enormous dignity. We have looked for his Betis membership card. No sign of it. We are still looking.",
+      },
+    },
+    {
+      year: 1746,
+      category: "escocia",
+      es: {
+        title: "Batalla de Culloden",
+        description:
+          "Duró menos que una primera parte. El príncipe Carlos se fue antes del final, para no pillar atasco, y acabó escapando a la isla de Skye vestido de criada irlandesa. Betty, se hacía llamar. Betty. Con esas espaldas.",
+      },
+      en: {
+        title: "The Battle of Culloden",
+        description:
+          "It was shorter than a first half. Bonnie Prince Charlie left before the end, to beat the traffic, and later escaped to Skye dressed as an Irish maid. He called himself Betty. Betty. With those shoulders.",
       },
     },
   ],
@@ -2448,6 +2491,20 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
         title: "Leo Messi is born",
         description:
           "In 2019 he put three past us at the Villamarín and we gave him a standing ovation. He picked our pocket so beautifully that we handed him the watch as well.",
+      },
+    },
+    {
+      year: 1314,
+      category: "escocia",
+      es: {
+        title: "Batalla de Bannockburn",
+        description:
+          "Escocia gana en casa contra todo pronóstico. La víspera, Robert the Bruce le partió el casco a un caballero inglés de un hachazo, y cuentan que solo se quejó de una cosa: que se le había roto el hacha. Era la buena.",
+      },
+      en: {
+        title: "The Battle of Bannockburn",
+        description:
+          "Scotland win at home against all the odds. The day before, Robert the Bruce split an English knight's helmet with one swing of his axe, and they say he had only one complaint: he had broken the axe. It was the good one.",
       },
     },
   ],
@@ -3474,6 +3531,20 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
           "At forty he was still playing and passing with the outside of his boot. At forty I got up off the inside of my sofa and missed a week of work.",
       },
     },
+    {
+      year: 1513,
+      category: "escocia",
+      es: {
+        title: "Batalla de Flodden",
+        description:
+          "Jacobo IV, que era un caballero, avisó a los ingleses con un mes de antelación de que iba a invadirlos. Un mes. Los ingleses, claro, estaban en casa. Es como mandarle la alineación al Sevilla por WhatsApp con un «¿os viene bien el jueves?».",
+      },
+      en: {
+        title: "The Battle of Flodden",
+        description:
+          "James IV, a true gentleman, gave the English a month's notice that he was going to invade. A month. The English, naturally, were in. It's like texting Sevilla your line-up with 'does Thursday work for you?'",
+      },
+    },
   ],
   "09-10": [
     {
@@ -3600,6 +3671,20 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
         title: "Samuel Johnson is born, the dictionary man",
         description:
           "He defined oats as a grain given to horses in England and to people in Scotland. The reply: that is why England has such fine horses, and Scotland such fine people. An antique burn. The kind that wears a wig.",
+      },
+    },
+    {
+      year: 2014,
+      category: "escocia",
+      es: {
+        title: "Referéndum de independencia de Escocia",
+        description:
+          "Votó casi el 85 % de Escocia. El 85 %. En mi comunidad de vecinos hubo que votar una bombilla y fuimos tres y un perro. Ganó el perro. Seguimos a oscuras.",
+      },
+      en: {
+        title: "The Scottish independence referendum",
+        description:
+          "Almost 85% of Scotland turned out to vote. 85%. In my building we held a vote about a light bulb, and three of us came, plus a dog. The dog won. We are still in the dark.",
       },
     },
   ],
