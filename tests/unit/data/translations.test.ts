@@ -6,9 +6,8 @@ import {
   getEfemeridesForDate,
 } from "@/data/efemerides";
 import { EFEMERIDES_EN, EFEMERIDES_FALLBACKS_EN } from "@/data/efemerides.en";
-import { JOAQUIN_MOMENTS, joaquinMoments } from "@/data/joaquin";
-import { LEYENDAS, legends } from "@/data/leyendas";
-import { LEYENDAS_EN } from "@/data/leyendas.en";
+import { JOAQUIN_MOMENTS } from "@/data/joaquin";
+import { ERAS } from "@/data/leyendas";
 
 describe("English texts cover all the Spanish content", () => {
   it("has every date of «Tal día como hoy»", () => {
@@ -32,21 +31,14 @@ describe("English texts cover all the Spanish content", () => {
     expect(getCategoryLabel("escocia", "en")).toBe("Scotland");
   });
 
-  it("has every legend, with a quote and stats where there is one", () => {
-    expect(Object.keys(LEYENDAS_EN).sort()).toEqual(
-      LEYENDAS.map((p) => p.id).sort(),
-    );
-    for (const p of LEYENDAS) {
-      const en = LEYENDAS_EN[p.id];
-      expect(Boolean(en.quote), p.id).toBe(Boolean(p.quote));
-      expect(Boolean(en.stats), p.id).toBe(Boolean(p.stats));
+  it("translates every legend and Joaquín moment", () => {
+    const texts = [
+      ...ERAS.flatMap((e) => e.players.map((p) => p.text)),
+      ...JOAQUIN_MOMENTS.map((m) => m.text),
+    ];
+    for (const { es, en } of texts) {
+      expect(en).toBeTruthy();
+      expect(en).not.toBe(es);
     }
-    expect(legends("en")).toHaveLength(LEYENDAS.length);
-  });
-
-  it("has every Joaquín moment", () => {
-    joaquinMoments("en").forEach((m, i) => {
-      expect(m.description).not.toBe(JOAQUIN_MOMENTS[i].description);
-    });
   });
 });

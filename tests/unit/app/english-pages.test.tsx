@@ -105,6 +105,8 @@ describe("English pages", () => {
         await waitFor(() =>
           expect(container.textContent).toMatch(/TBC|to be confirmed/),
         );
+      }
+      if (path === "/en") {
         await waitFor(() => expect(container.textContent).toMatch(/30/));
       }
       expect(englishText(container)).not.toMatch(SPANISH);

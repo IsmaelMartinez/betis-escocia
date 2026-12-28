@@ -88,7 +88,6 @@ describe("/partidos/[matchId]", () => {
     vi.mocked(getCachedMatchById).mockResolvedValue(
       match({
         status: "FINISHED",
-        group: "Grupo A",
         score: {
           duration: "PENALTY_SHOOTOUT",
           fullTime: { home: 2, away: 2 },
@@ -109,13 +108,16 @@ describe("/partidos/[matchId]", () => {
     expect(
       screen.getByText("04/01/2027 · 20:00 (hora de Escocia)"),
     ).toBeInTheDocument();
-    expect(screen.getByText("1 - 0")).toBeInTheDocument();
-    expect(screen.getByText("4 - 3")).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "Descanso: 1 - 0 · Prórroga: 0 - 0 · Penaltis: 4 - 3 · Árbitro: Árbitro Uno",
+      ),
+    ).toBeInTheDocument();
     expect(screen.getByText("Estadio Benito Villamarín")).toBeInTheDocument();
-    expect(screen.getByText("Jornada 18")).toBeInTheDocument();
-    expect(screen.getByText("Grupo A")).toBeInTheDocument();
-    expect(screen.getByText("Árbitro Uno")).toBeInTheDocument();
-    expect(screen.getByText("Asistente Dos")).toBeInTheDocument();
+    expect(screen.getByText("LaLiga · Jornada 18")).toBeInTheDocument();
+    // Nothing raw from the API, and no invitation to a match already played.
+    expect(screen.queryByText(/REGULAR_SEASON/)).toBeNull();
+    expect(screen.queryByText(/Lo vemos en el/)).toBeNull();
     expect(screen.queryByText(/Hora por confirmar/)).toBeNull();
   });
 
@@ -130,10 +132,12 @@ describe("/partidos/[matchId]", () => {
     );
     await renderPage("501");
 
-    expect(screen.getAllByText("Hora por confirmar")).toHaveLength(1);
     expect(screen.queryByText(/00:00/)).toBeNull();
-    expect(screen.getByText("Estadio visitante")).toBeInTheDocument();
-    expect(screen.getAllByText("24/01/2027").length).toBeGreaterThan(0);
+    expect(
+      screen.getByText("24/01/2027 · Hora por confirmar"),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/Estadio/)).toBeNull();
+    expect(screen.getByText(/Lo vemos en el/)).toBeInTheDocument();
   });
 
   it("shows the kick-off time once it is set", async () => {
@@ -177,13 +181,13 @@ describe("/en/matches/[matchId]", () => {
       match({ status: "SCHEDULED" }),
     );
     await renderPage("501", EnglishMatchDetailPage);
-    expect(screen.getByText("Matchday 18")).toBeInTheDocument();
-    expect(screen.getByText("Scheduled")).toBeInTheDocument();
-    expect(screen.getAllByText("Kick-off time to be confirmed")).toHaveLength(
-      1,
-    );
+    expect(screen.getByText("LaLiga · Matchday 18")).toBeInTheDocument();
     expect(
-      screen.getByRole("link", { name: "Back to matches" }),
+      screen.getByText("04/01/2027 · Kick-off time to be confirmed"),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/We are watching it at the/)).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: /Back to matches/ }),
     ).toHaveAttribute("href", "/en/matches");
   });
 

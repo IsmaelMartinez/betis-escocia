@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { Match, MatchCardProps } from "@/types/match";
 import { useLocale } from "@/lib/i18n/useLocale";
+import { getCompetitionDisplayName } from "@/lib/constants/competitions";
 import MatchCard, { convertFootballDataMatchToCardProps } from "./MatchCard";
 
 const TEXT = {
@@ -11,15 +12,12 @@ const TEXT = {
     error: "Error al cargar los partidos",
     retry: "Reintentar",
     empty: "No hay partidos disponibles",
-    filters: { all: "Todos", upcoming: "Próximos", past: "Pasados" },
+    filters: { upcoming: "Próximos", past: "Resultados" },
     allCompetitions: "Todas",
-    noneInCompetition: {
-      all: "No hay partidos en esta competición.",
-      upcoming: "No hay partidos próximos en esta competición.",
-      past: "No hay partidos pasados en esta competición.",
+    none: {
+      upcoming: "No hay próximos partidos.",
+      past: "Todavía no hay resultados.",
     },
-    showing: (from: number, to: number, total: number) =>
-      `Mostrando ${from}-${to} de ${total} partidos`,
     timeNote: "Horas en hora de Escocia.",
     previous: "Anterior",
     next: "Siguiente",
@@ -29,22 +27,19 @@ const TEXT = {
     error: "There was a problem loading the matches",
     retry: "Try again",
     empty: "No matches available",
-    filters: { all: "All", upcoming: "Upcoming", past: "Past" },
+    filters: { upcoming: "Upcoming", past: "Results" },
     allCompetitions: "All competitions",
-    noneInCompetition: {
-      all: "No matches in this competition.",
-      upcoming: "No upcoming matches in this competition.",
-      past: "No past matches in this competition.",
+    none: {
+      upcoming: "No upcoming matches.",
+      past: "No results yet.",
     },
-    showing: (from: number, to: number, total: number) =>
-      `Showing ${from}-${to} of ${total} matches`,
     timeNote: "All times are Scottish time.",
     previous: "Previous",
     next: "Next",
   },
 };
 
-type Filter = "upcoming" | "past" | "all";
+type Filter = "upcoming" | "past";
 
 interface AllMatchesProps {
   className?: string;
@@ -93,13 +88,15 @@ export default function AllMatches({ className = "" }: AllMatchesProps) {
   );
 
   const isUpcoming = (match: MatchCardProps): boolean =>
+    // A match being played stays in the first tab, where people look for it.
+    match.status === "IN_PLAY" ||
+    match.status === "PAUSED" ||
     new Date(match.date) > new Date();
 
   const filteredMatches = useMemo(() => {
     return matches.filter((match) => {
       const passesTimeFilter =
-        filter === "all" ||
-        (filter === "upcoming" ? isUpcoming(match) : !isUpcoming(match));
+        filter === "upcoming" ? isUpcoming(match) : !isUpcoming(match);
       const passesCompetitionFilter =
         competitionFilter === "all" || match.competition === competitionFilter;
       return passesTimeFilter && passesCompetitionFilter;
@@ -127,11 +124,7 @@ export default function AllMatches({ className = "" }: AllMatchesProps) {
         : matches.filter((m) => m.competition === competitionFilter);
     const upcoming = competitionScoped.filter(isUpcoming).length;
     const past = competitionScoped.length - upcoming;
-    return {
-      all: competitionScoped.length,
-      upcoming,
-      past,
-    } as Record<Filter, number>;
+    return { upcoming, past };
   }, [matches, competitionFilter]);
 
   if (isLoading) {
@@ -193,7 +186,7 @@ export default function AllMatches({ className = "" }: AllMatchesProps) {
     <div className={className}>
       <div className="mb-6">
         <div className="flex flex-wrap gap-2 mb-4">
-          {(["all", "upcoming", "past"] as Filter[]).map((value) => (
+          {(["upcoming", "past"] as Filter[]).map((value) => (
             <button
               key={value}
               onClick={() => {
@@ -211,48 +204,50 @@ export default function AllMatches({ className = "" }: AllMatchesProps) {
           ))}
         </div>
 
-        <div className="flex flex-wrap gap-2">
-          <button
-            onClick={() => {
-              setCompetitionFilter("all");
-              setCurrentPage(1);
-            }}
-            className={`px-3 py-1 rounded-md text-sm font-medium transition-colors ${
-              competitionFilter === "all"
-                ? "bg-betis-verde text-white"
-                : "bg-gray-200 text-gray-700 hover:bg-gray-300"
-            }`}
-          >
-            {t.allCompetitions}
-          </button>
-          {availableCompetitions.map((competition) => (
+        {availableCompetitions.length > 1 && (
+          <div className="flex flex-wrap gap-2">
             <button
-              key={competition}
               onClick={() => {
-                setCompetitionFilter(competition);
+                setCompetitionFilter("all");
                 setCurrentPage(1);
               }}
               className={`px-3 py-1 rounded-md text-sm font-medium transition-colors ${
-                competitionFilter === competition
+                competitionFilter === "all"
                   ? "bg-betis-verde text-white"
                   : "bg-gray-200 text-gray-700 hover:bg-gray-300"
               }`}
             >
-              {competition}
+              {t.allCompetitions}
             </button>
-          ))}
-        </div>
+            {availableCompetitions.map((competition) => (
+              <button
+                key={competition}
+                onClick={() => {
+                  setCompetitionFilter(competition);
+                  setCurrentPage(1);
+                }}
+                className={`px-3 py-1 rounded-md text-sm font-medium transition-colors ${
+                  competitionFilter === competition
+                    ? "bg-betis-verde text-white"
+                    : "bg-gray-200 text-gray-700 hover:bg-gray-300"
+                }`}
+              >
+                {getCompetitionDisplayName(competition)}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       {pagedMatches.length === 0 ? (
         <div className="bg-gray-50 border border-gray-200 rounded-lg p-8 text-center">
           <div className="text-gray-400 text-4xl mb-4">📅</div>
-          <p className="text-gray-600">{t.noneInCompetition[filter]}</p>
+          <p className="text-gray-600">{t.none[filter]}</p>
         </div>
       ) : (
         <>
           <p className="mb-4 text-sm text-gray-600">{t.timeNote}</p>
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {pagedMatches.map((match) => (
               <MatchCard key={match.id} {...match} />
             ))}
@@ -260,13 +255,6 @@ export default function AllMatches({ className = "" }: AllMatchesProps) {
 
           {totalPages > 1 && (
             <div className="mt-8 px-4">
-              <div className="text-sm text-gray-600 text-center mb-4">
-                {t.showing(
-                  startIndex + 1,
-                  Math.min(endIndex, totalMatches),
-                  totalMatches,
-                )}
-              </div>
               <div className="flex items-center justify-center space-x-2">
                 <button
                   onClick={() => setCurrentPage(currentPage - 1)}

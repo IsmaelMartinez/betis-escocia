@@ -1,8 +1,8 @@
 "use client";
 
 import React from "react";
-import { Calendar } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import type { Match, MatchCardProps } from "@/types/match";
 import {
   KICKOFF_TBC,
@@ -15,6 +15,7 @@ import {
   getCompetitionDisplayName,
 } from "@/lib/constants/competitions";
 import { REAL_BETIS_TEAM_ID } from "@/lib/constants/team";
+import { ROUTES } from "@/lib/i18n/locale";
 import { useLocale } from "@/lib/i18n/useLocale";
 
 const TEXT = {
@@ -22,23 +23,19 @@ const TEXT = {
     matchday: "J",
     live: "EN VIVO",
     halfTime: "DESCANSO",
-    finished: "FINALIZADO",
     postponed: "APLAZADO",
     suspended: "SUSPENDIDO",
     cancelled: "CANCELADO",
     awarded: "OTORGADO",
-    upcoming: "PRÓXIMO",
   },
   en: {
     matchday: "MD",
     live: "LIVE",
     halfTime: "HALF TIME",
-    finished: "FULL TIME",
     postponed: "POSTPONED",
     suspended: "SUSPENDED",
     cancelled: "CANCELLED",
     awarded: "AWARDED",
-    upcoming: "UPCOMING",
   },
 };
 
@@ -71,6 +68,7 @@ export function convertFootballDataMatchToCardProps(
 
 const MatchCard: React.FC<MatchCardProps> = (props) => {
   const {
+    id,
     opponent,
     date,
     competition,
@@ -105,8 +103,6 @@ const MatchCard: React.FC<MatchCardProps> = (props) => {
         };
       case "PAUSED":
         return { text: t.halfTime, color: "bg-orange-500 text-white" };
-      case "FINISHED":
-        return { text: t.finished, color: "bg-gray-500 text-white" };
       case "POSTPONED":
         return { text: t.postponed, color: "bg-yellow-500 text-white" };
       case "SUSPENDED":
@@ -115,10 +111,10 @@ const MatchCard: React.FC<MatchCardProps> = (props) => {
         return { text: t.cancelled, color: "bg-gray-600 text-white" };
       case "AWARDED":
         return { text: t.awarded, color: "bg-purple-500 text-white" };
-      case "SCHEDULED":
-      case "TIMED":
       default:
-        return { text: t.upcoming, color: "bg-betis-verde text-white" };
+        // Scheduled and finished matches need no label: the date or the score
+        // already says it.
+        return null;
     }
   };
 
@@ -159,7 +155,11 @@ const MatchCard: React.FC<MatchCardProps> = (props) => {
       };
 
   return (
-    <div className="bg-white rounded-lg shadow-md border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow duration-200">
+    <Link
+      href={`${ROUTES.matches[locale]}/${id}`}
+      prefetch={false}
+      className="block bg-white rounded-lg shadow-md border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow duration-200"
+    >
       {/* Competition header with emblem */}
       <div
         className={`${getCompetitionColor(competition)} px-4 py-2 flex items-center justify-between`}
@@ -188,8 +188,8 @@ const MatchCard: React.FC<MatchCardProps> = (props) => {
 
       <div className="p-4">
         {/* Match details */}
-        <div className="text-center mb-4">
-          <div className="flex items-center justify-center space-x-4 mb-2">
+        <div className="text-center mb-2">
+          <div className="flex items-center justify-center space-x-4">
             {/* Local Team (always on left) */}
             <div className="text-right flex-1">
               <div className="flex items-center justify-end space-x-2">
@@ -219,24 +219,19 @@ const MatchCard: React.FC<MatchCardProps> = (props) => {
           </div>
         </div>
 
-        {/* Date */}
-        <div className="space-y-2 mb-4">
-          <div className="flex items-center justify-center space-x-2 text-gray-600">
-            <Calendar className="h-4 w-4" />
-            <span className="text-sm">{when}</span>
-          </div>
-        </div>
+        <p className="text-center text-sm text-gray-600">{when}</p>
 
-        {/* Match status */}
-        <div className="text-center">
-          <span
-            className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium ${statusInfo.color}`}
-          >
-            {statusInfo.text}
-          </span>
-        </div>
+        {statusInfo && (
+          <p className="mt-2 text-center">
+            <span
+              className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium ${statusInfo.color}`}
+            >
+              {statusInfo.text}
+            </span>
+          </p>
+        )}
       </div>
-    </div>
+    </Link>
   );
 };
 

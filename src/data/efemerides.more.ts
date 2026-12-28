@@ -82,20 +82,18 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
           "Betis celebrate 25 years by inviting Athletic Club, the league and cup holders, and beat them 2-1. Inviting guests to your birthday and then beating them: Betis manners.",
       },
     },
-  ],
-  "01-07": [
     {
       year: 2018,
       category: "gol",
       es: {
         title: "Sevilla 3-5 Betis",
         description:
-          "Fabián marca en el primer minuto y Tello cierra la fiesta en el 95. Ocho goles, cinco nuestros, en su casa y recién pasados los Reyes. Hay béticos que todavía no han quitado el árbol.",
+          "Fabián marca en el primer minuto y Tello cierra la fiesta en el 95. Ocho goles, cinco nuestros, en su casa y el día de Reyes. Ese año nadie pidió nada más.",
       },
       en: {
         title: "Sevilla 3-5 Betis",
         description:
-          "Fabián scores in the first minute and Tello ends the party in the 95th. Eight goals, five of them ours, at their place. Some Betis fans still haven't taken the tree down.",
+          "Fabián scores in the first minute and Tello ends the party in the 95th. Eight goals, five of them ours, at their place and on Three Kings' Day, when Spain gets its presents. Nobody asked for anything else that year.",
       },
     },
   ],
@@ -915,6 +913,20 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
           "A Basque who coached Betis and collected more headlines than points. No press conference was ever dull.",
       },
     },
+    {
+      year: 1939,
+      category: "anecdota",
+      es: {
+        title: "Reabre el estadio de Heliópolis",
+        description:
+          "Después de años de uso militar, el campo vuelve a ser un campo. Lo importante estaba donde siempre: el césped, la gente y las ganas.",
+      },
+      en: {
+        title: "The Heliópolis stadium reopens",
+        description:
+          "After years of military use, our ground becomes a football ground again. What mattered was where it had always been: the grass, the people and the hope.",
+      },
+    },
   ],
   "03-13": [
     {
@@ -929,22 +941,6 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
         title: "Sevilla 0-2 Betis, in Europe",
         description:
           "Bottom of the league and winning 2-0 at Sevilla in the Europa League. We will not be discussing the second leg today. It's a lovely day.",
-      },
-    },
-  ],
-  "03-14": [
-    {
-      year: 1939,
-      category: "anecdota",
-      es: {
-        title: "Reabre el estadio de Heliópolis",
-        description:
-          "Tras la guerra, el campo vuelve a ser un campo. Lo importante estaba donde siempre: el césped, la gente y las ganas.",
-      },
-      en: {
-        title: "The Heliópolis stadium reopens",
-        description:
-          "After the war, our ground becomes a football ground again. What mattered was where it had always been: the grass, the people and the hope.",
       },
     },
   ],
@@ -2345,14 +2341,14 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       year: 1977,
       category: "titulo",
       es: {
-        title: "21 penaltis para una Copa",
+        title: "20 penaltis para una Copa",
         description:
-          "Primera Copa del Rey de la historia, y del Betis. 2-2 con el Athletic y una tanda de 21 penaltis: 8-7. Esnaola, el portero, marcó el suyo y paró el último, el de Iribar, el otro portero. Nadie ha escrito un final mejor.",
+          "Primera Copa del Rey de la historia, y del Betis. 2-2 con el Athletic y una tanda de 20 penaltis: 8-7. Esnaola, el portero, marcó el suyo y paró el último, el de Iribar, el otro portero. Nadie ha escrito un final mejor.",
       },
       en: {
-        title: "21 penalties for a cup",
+        title: "20 penalties for a cup",
         description:
-          "The first ever Copa del Rey, and it is ours. 2-2 with Athletic Club, then a 21-penalty shoot-out: 8-7. Our goalkeeper Esnaola scored his and then saved the last one, taken by the other goalkeeper, Iribar. Nobody has written a better ending.",
+          "The first ever Copa del Rey, and it is ours. 2-2 with Athletic Club, then a 20-penalty shoot-out: 8-7. Our goalkeeper Esnaola scored his and then saved the last one, taken by the other goalkeeper, Iribar. Nobody has written a better ending.",
       },
     },
   ],

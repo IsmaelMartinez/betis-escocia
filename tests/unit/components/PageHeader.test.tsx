@@ -14,11 +14,4 @@ describe("PageHeader", () => {
     expect(screen.getByText("Desde 2010")).toBeInTheDocument();
     expect(screen.getByText("Resumen")).toBeInTheDocument();
   });
-
-  it("shows an optional second card beside the title", () => {
-    render(
-      <PageHeader title="Clasificación" aside={<p>Posición Betis 5º</p>} />,
-    );
-    expect(screen.getByText("Posición Betis 5º")).toBeInTheDocument();
-  });
 });
