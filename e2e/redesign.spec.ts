@@ -19,14 +19,27 @@ test.describe("Pages of the December 2026 redesign", () => {
     ).toBeVisible();
   });
 
-  test("Historia has the legends and Joaquín", async ({ page }) => {
+  test("Historia keeps the legends and Joaquín closed until asked for", async ({
+    page,
+  }) => {
     await page.goto("/historia");
     await expect(
-      page.getByRole("heading", { name: "Leyendas béticas" }),
+      page.getByRole("heading", { name: "Se inaugura la peña" }),
     ).toBeVisible();
-    await expect(
-      page.getByRole("heading", { name: "Joaquín, la alegría del Betis" }),
-    ).toBeVisible();
+    const legends = page.locator("#leyendas");
+    const joaquin = page.locator("#joaquin");
+    await expect(legends).toBeHidden();
+    await expect(joaquin).toBeHidden();
+
+    await page.getByText("Leyendas béticas").click();
+    await expect(legends).toBeVisible();
+    await expect(joaquin).toBeHidden();
+  });
+
+  test("the old Joaquín address opens his section", async ({ page }) => {
+    await page.goto("/joaquin");
+    await expect(page.locator("#joaquin")).toBeVisible();
+    await expect(page.locator("#leyendas")).toBeHidden();
   });
 
   for (const [from, to, heading] of [

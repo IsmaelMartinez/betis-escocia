@@ -193,7 +193,7 @@ test.describe("Site Navigation", () => {
       .click();
     await page.waitForURL("**/en/history");
     await expect(
-      page.getByRole("heading", { name: "Betis legends" }),
+      page.getByRole("heading", { name: "The club opens" }),
     ).toBeVisible();
     await page
       .getByRole("navigation", { name: "Main" })
@@ -201,7 +201,7 @@ test.describe("Site Navigation", () => {
       .click();
     await page.waitForURL(/\/historia$/);
     await expect(
-      page.getByRole("heading", { name: "Leyendas béticas" }),
+      page.getByRole("heading", { name: "Se inaugura la peña" }),
     ).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("lang", "es");
   });
