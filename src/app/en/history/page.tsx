@@ -5,7 +5,7 @@ import { alternatesFor } from "@/lib/i18n/locale";
 export const metadata: Metadata = {
   title: "History",
   description:
-    "The story of the Real Betis supporters club in Scotland since 2010, the club's legends and Joaquín's best moments.",
+    "How the Real Betis supporters club in Scotland began in an Edinburgh pub, and what has happened since it opened in 2010.",
   alternates: alternatesFor("history", "en"),
 };
 
