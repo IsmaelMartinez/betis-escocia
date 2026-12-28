@@ -76,7 +76,7 @@ export const EFEMERIDES_EN: Record<string, EfemerideText[]> = {
     {
       title: "New year, Betis life",
       description:
-        "We start the year as cup holders. While the rest of Spain was recovering from the New Year grapes, we Béticos were still celebrating. We had been at it since April. We had no plans to stop.",
+        "In Spain you eat twelve grapes at midnight, one per chime. That year we were cup holders, so we sang 'campeones' with each one. Nobody got to number twelve with their mouth shut. Beautiful, and sticky.",
     },
   ],
   "02-10": [
@@ -84,13 +84,6 @@ export const EFEMERIDES_EN: Record<string, EfemerideText[]> = {
       title: "Betis 3-2 Celta at the Villamarín",
       description:
         "One of those comebacks that takes years off your life. The Villamarín roared so loudly that they heard it in Triana. They say a gentleman from Nervión, Sevilla FC's neighbourhood, complained about the noise. He was kindly invited to move.",
-    },
-  ],
-  "02-15": [
-    {
-      title: "An ordinary day at post-war Betis",
-      description:
-        "Betis still existed against all odds. As always. The history of Betis is basically an exercise in survival with touches of art. Like cooking with whatever is in the fridge and ending up with a Michelin-starred dish.",
     },
   ],
   "04-08": [
@@ -170,32 +163,18 @@ export const EFEMERIDES_EN: Record<string, EfemerideText[]> = {
         "Beñat and free kicks. A love story. The ball went up, came down, swerved and went in. The keeper applauded (on the inside). Physics wept. Beñat smiled. Pure magic in the left foot of a Basque who became a Bético at heart.",
     },
   ],
-  "01-14": [
-    {
-      title: "Greyfriars Bobby dies",
-      description:
-        "Edinburgh's most faithful wee dog passes away after 14 years watching over his master's grave. If a Skye Terrier can be that loyal, imagine a Bético. We haven't left our team's side since 1907. Bobby gets us.",
-    },
-  ],
   "01-19": [
     {
       title: "James Watt is born in Greenock",
       description:
-        "The man who perfected the steam engine and set off the Industrial Revolution is born. Without Watt there are no trains, no factories, no modern world. Scotland basically invented the future. And Betis adopted it in their own style.",
+        "They say a Scotsman stared at a kettle and out came the Industrial Revolution. I stared at a kettle the other day and what came out was that I missed kick-off.",
     },
   ],
   "01-25": [
     {
-      title: "Robert Burns is born in Alloway",
+      title: "Robert Burns is born, the poet who wrote to a pudding",
       description:
-        "Scotland's national poet is born. Every 25 January, the Scots eat haggis, recite poetry and toast with whisky. Burns Night is like Seville's April Fair, but with more wool and fewer sevillanas. Just as intense.",
-    },
-  ],
-  "02-08": [
-    {
-      title: "The execution of Mary, Queen of Scots",
-      description:
-        "Mary, Queen of Scots, is executed at Fotheringhay Castle. Queen of Scotland, queen of France, prisoner of England. A life more dramatic than a Betis season in the 2000s. And that is saying a lot.",
+        "Every 25 January, all of Scotland puts on a kilt, gets the pipes out, recites a poem to a haggis and then eats it while looking it in the eye. And I'm the strange one for talking to the telly.",
     },
   ],
   "03-03": [
@@ -221,9 +200,9 @@ export const EFEMERIDES_EN: Record<string, EfemerideText[]> = {
   ],
   "03-24": [
     {
-      title: "James VI unites the crowns of Scotland and England",
+      title: "A Scot gets the throne of England too",
       description:
-        "James VI of Scotland becomes James I of England after the death of Elizabeth I. A Scot on the English throne. It's as if a Bético ran Sevilla FC. Technically possible, humanly unthinkable.",
+        "James VI of Scotland also becomes James I of England. He had one crown and they poured him another. Like at the pub, but with more velvet.",
     },
   ],
   "04-06": [
@@ -231,13 +210,6 @@ export const EFEMERIDES_EN: Record<string, EfemerideText[]> = {
       title: "The Declaration of Arbroath",
       description:
         "The Scottish nobles send the Pope a letter declaring Scotland's independence. 'It is not for glory, nor riches, but for freedom.' Basically, the first 'manque pierda' in history. With Latin and wax seals.",
-    },
-  ],
-  "04-16": [
-    {
-      title: "The Battle of Culloden",
-      description:
-        "The last pitched battle on British soil. The Jacobites are defeated in 40 minutes. The end of an era for the Highlands. Sad, heroic, inevitable. Like losing a derby in the 93rd minute. But with swords.",
     },
   ],
   "05-22": [
@@ -259,13 +231,6 @@ export const EFEMERIDES_EN: Record<string, EfemerideText[]> = {
       title: "Archie Gemmill's wonder goal against the Netherlands",
       description:
         "World Cup in Argentina. Scotland 3-2 Netherlands. Gemmill picks up the ball, goes past three Dutchmen and buries it. One of the most beautiful goals in World Cup history. Scotland went out anyway. All very Betis.",
-    },
-  ],
-  "06-24": [
-    {
-      title: "The Battle of Bannockburn",
-      description:
-        "Robert the Bruce defeats Edward II's English army in the most important battle in Scottish history. Independence secured. Braveheart, but for real. And without Mel Gibson, which is always an improvement.",
     },
   ],
   "07-05": [
@@ -294,20 +259,6 @@ export const EFEMERIDES_EN: Record<string, EfemerideText[]> = {
       title: "The Forth Road Bridge opens",
       description:
         "The suspension bridge over the Firth of Forth opens, joining the 1890 railway bridge. Two iconic bridges side by side. Scotland and its bridges: always connecting shores. Just as Betis connects Seville with Edinburgh.",
-    },
-  ],
-  "09-09": [
-    {
-      title: "The Battle of Flodden",
-      description:
-        "Scotland's worst military defeat. King James IV dies alongside thousands of Scots fighting England. An absolute disaster. Scotland lost its king, its army and its optimism. They got it all back. They are Scots. They are almost Béticos.",
-    },
-  ],
-  "09-18": [
-    {
-      title: "The Scottish independence referendum",
-      description:
-        "Scotland votes on independence from the United Kingdom. 55% say no, 45% say yes. A country divided but democratic. The longest night in Edinburgh since... well, since any winter night in Edinburgh, because here it gets dark at 15:30.",
     },
   ],
   "10-09": [

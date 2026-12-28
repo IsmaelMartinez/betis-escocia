@@ -17,6 +17,10 @@ export interface BilingualEfemeride extends Pick<
  * Dates and scores were checked in December 2026 against Wikidata,
  * Wikipedia and UEFA. Add new entries here, in both languages, and check
  * the date first: the joke can be made up, the fact can't.
+ *
+ * Only happy, silly or football things, never disasters or sadness. A battle
+ * or a beheaded queen is fine, but only if the joke is funny enough.
+ * The voice is La Hora Chanante: a very serious narrator saying nonsense.
  */
 export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
   "01-03": [
@@ -26,12 +30,12 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       es: {
         title: "Nace el portero Adrián",
         description:
-          "Canterano de la casa, se fue a Inglaterra, ganó una Supercopa de Europa con el Liverpool y volvió a Heliópolis. Se puede salir del Betis. Lo que no se puede es quedarse fuera.",
+          "A los pocos días de llegar al Liverpool paró el penalti que valía una Supercopa de Europa. Luego volvió al Betis a descansar de tanta emoción. Alguien le explicó mal lo del descanso.",
       },
       en: {
         title: "Goalkeeper Adrián is born",
         description:
-          "A product of our academy, he went to England, won a UEFA Super Cup with Liverpool and came back home. You can leave Betis. You just can't stay away.",
+          "Days after joining Liverpool he saved the penalty that won them a UEFA Super Cup. Then he came back to Betis for a rest from all the excitement. Someone had explained the rest part badly.",
       },
     },
   ],
@@ -42,12 +46,12 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       es: {
         title: "Huesca 0-1 Betis en Copa",
         description:
-          "Gol de Isco y a la siguiente ronda. Un partido de Copa en enero en Huesca: así se forja el carácter, y el catarro.",
+          "Enero. Huesca. Copa. Voluntariamente. Marcó Isco, que tiene un guante en el pie y aquel día, sospechamos, también un calcetín gordo.",
       },
       en: {
         title: "Huesca 0-1 Betis in the cup",
         description:
-          "Isco scores and we are through. A January cup tie in Huesca builds character, and also a cough.",
+          "January. Huesca. The cup. Voluntarily. Isco scored: he has silk in his boots and that day, we suspect, a very thick sock as well.",
       },
     },
   ],
@@ -58,12 +62,12 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       es: {
         title: "Nace Diego Tristán",
         description:
-          "Delantero elegante de La Algaba que se hizo grande en La Coruña y pasó por el Betis. Llega la víspera de Reyes: hay regalos con más prisa que otros.",
+          "Vino al mundo la víspera de Reyes. En casa habían pedido una bici y les trajeron un delantero centro. No pitaba, no tenía ruedas y al principio no hacía ni un control. Luego ya sí.",
       },
       en: {
         title: "Diego Tristán is born",
         description:
-          "An elegant striker from La Algaba, near Seville, who made his name at Deportivo and also played for Betis. Born on the eve of Three Kings' Day, when Spain gets its presents.",
+          "He arrived on the eve of Three Kings, when Spanish children get their presents. The family had asked for a bicycle and got a centre-forward. No bell, no wheels and, at first, a poor first touch. That improved.",
       },
     },
   ],
@@ -74,12 +78,12 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       es: {
         title: "Bodas de plata contra el campeón",
         description:
-          "El Betis celebra sus 25 años invitando al Athletic, campeón de Liga y Copa, y le gana 2-1. Invitas a alguien a tu cumpleaños y encima le ganas. Educación bética.",
+          "El Betis cumple 25 años e invita al Athletic, campeón de Liga y Copa. Vinieron, saludaron, comieron tarta y perdieron 2-1. El que sopla las velas elige el resultado.",
       },
       en: {
-        title: "A silver jubilee against the champions",
+        title: "Silver jubilee against the champions",
         description:
-          "Betis celebrate 25 years by inviting Athletic Club, the league and cup holders, and beat them 2-1. Inviting guests to your birthday and then beating them: Betis manners.",
+          "Betis turn 25 and invite Athletic, league and cup champions. They came, said hello, had some cake and lost 2-1. Whoever blows out the candles picks the score.",
       },
     },
     {
@@ -94,6 +98,22 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
         title: "Sevilla 3-5 Betis",
         description:
           "Fabián scores in the first minute and Tello ends the party in the 95th. Eight goals, five of them ours, at their place and on Three Kings' Day, when Spain gets its presents. Nobody asked for anything else that year.",
+      },
+    },
+  ],
+  "01-07": [
+    {
+      year: 1964,
+      category: "curiosidad",
+      es: {
+        title: "Nace Nicolas Cage",
+        description:
+          "Un señor capaz de gritar, llorar, reírse solo y robar la Declaración de Independencia en la misma tarde. Nosotros hacemos lo mismo en un Betis-Getafe. Menos lo de la Declaración, que no nos cabe en el coche.",
+      },
+      en: {
+        title: "Nicolas Cage is born",
+        description:
+          "A man who can shout, cry, laugh to himself and steal the Declaration of Independence in a single afternoon. We do the same during Betis-Getafe. Except for the Declaration. It won't fit in the car.",
       },
     },
   ],
@@ -120,12 +140,12 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       es: {
         title: "Nace Ángel Berni",
         description:
-          "Paraguayo, atacante y bético de los años en blanco y negro. Cruzar el Atlántico para jugar en Heliópolis: eso es una mudanza con criterio.",
+          "De Paraguay a Heliópolis, en los tiempos en que cruzar el charco llevaba más que montar un armario. Al llegar preguntó: «¿Esto es el Betis?». Le dijeron que sí. Y se quedó igual. Un campeón.",
       },
       en: {
         title: "Ángel Berni is born",
         description:
-          "A Paraguayan forward from the black-and-white years. Crossing the Atlantic to play in Heliópolis is what we call a sensible house move.",
+          "From Paraguay to Seville, back when crossing the ocean took longer than building a wardrobe. When he arrived he asked: 'Is this Betis?' They said yes. And he stayed anyway. A champion.",
       },
     },
   ],
@@ -161,6 +181,22 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       },
     },
   ],
+  "01-12": [
+    {
+      year: 1628,
+      category: "curiosidad",
+      es: {
+        title: "Nace Perrault, el papá del Gato con Botas",
+        description:
+          "Un gato sin un duro se pone unas botas, le echa morro y convence a un rey de que su amo es marqués. Así se han cerrado fichajes. No diremos cuáles. Había botas.",
+      },
+      en: {
+        title: "Charles Perrault is born, father of Puss in Boots",
+        description:
+          "A penniless cat puts on some boots, brazens it out and convinces a king that his owner is a marquis. Transfers have been closed that way. We won't say which ones. There were boots.",
+      },
+    },
+  ],
   "01-13": [
     {
       year: 1969,
@@ -168,12 +204,42 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       es: {
         title: "Nace Stephen Hendry",
         description:
-          "Escocés y siete veces campeón del mundo de snooker. Horas de silencio, tensión y paciencia para meter una bola: conocemos la sensación.",
+          "Siete veces campeón del mundo de snooker, el único deporte donde se suda en chaleco. Horas y horas mirando una bola que no termina de entrar. Señor Hendry, tenemos una grada entera con ese máster.",
       },
       en: {
         title: "Stephen Hendry is born",
         description:
-          "A Scot and seven times world snooker champion. Hours of silence, tension and patience to get a ball in: we know the feeling.",
+          "Seven times world champion at snooker, the only sport where you sweat in a waistcoat. Hours and hours watching a ball that will not quite go in. Mr Hendry, we have a whole stand with that degree.",
+      },
+    },
+  ],
+  "01-14": [
+    {
+      year: 1973,
+      category: "curiosidad",
+      es: {
+        title: "Elvis canta desde Hawái para medio planeta",
+        description:
+          "Por satélite. En mono blanco. Con un águila de pedrería en el pecho. Aquel hombre llevaba más piedras encima que Arthur's Seat y aun así movía la cadera. Con unas rayas verdes habría sido la mejor equipación de la historia.",
+      },
+      en: {
+        title: "Elvis sings from Hawaii to half the planet",
+        description:
+          "By satellite. In a white jumpsuit. With a jewelled eagle on his chest. That man was wearing more rocks than Arthur's Seat and could still move his hips. Add some green stripes and it's the best kit in history.",
+      },
+    },
+    {
+      year: 1872,
+      category: "escocia",
+      es: {
+        title: "Greyfriars Bobby termina su turno",
+        description:
+          "Catorce años, cuentan, sin moverse del sitio, lloviera o lloviera, que en Edimburgo son las dos opciones. Hasta el alcalde le pagó la licencia. En Escocia eso es una leyenda. En el Villamarín se llama abonado de Gol Sur.",
+      },
+      en: {
+        title: "Greyfriars Bobby finishes his shift",
+        description:
+          "Fourteen years, they say, without leaving his spot, rain or rain, which are the two options in Edinburgh. Even the Lord Provost paid for his licence. In Scotland that makes you a legend. At the Villamarín it makes you a season ticket holder.",
       },
     },
   ],
@@ -184,12 +250,12 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       es: {
         title: "Nace Marc Bartra",
         description:
-          "El central que saca el balón como quien saca a bailar. Campeón de Copa con el Betis en 2022.",
+          "Saca el balón jugado como quien saca a bailar a su tía en una boda: con cariño, con elegancia y pidiendo perdón a las mesas. Campeón de Copa en 2022.",
       },
       en: {
         title: "Marc Bartra is born",
         description:
-          "A centre-back who brings the ball out as if asking it to dance. A Copa del Rey winner with Betis in 2022.",
+          "He brings the ball out of defence the way you ask your aunt to dance at a wedding: with love, with style and apologising to the tables. Cup winner in 2022.",
       },
     },
   ],
@@ -206,6 +272,22 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
         title: "A derby that took two days",
         description:
           "Betis knock Sevilla out of the cup 2-1, with Fekir scoring straight from a corner. The match began on the 15th, was suspended and ended on the 16th behind closed doors. Nobody was there and everybody celebrated.",
+      },
+    },
+  ],
+  "01-17": [
+    {
+      year: 1929,
+      category: "curiosidad",
+      es: {
+        title: "Debuta Popeye el Marino",
+        description:
+          "Un marinero viejuno, con un ojo a la virulé y los antebrazos como jamones. Unos años después descubrió que lo verde da fuerzas. Nosotros se lo llevábamos diciendo desde 1907.",
+      },
+      en: {
+        title: "Popeye the Sailor makes his debut",
+        description:
+          "An ancient sailor with one good eye and forearms like hams. A few years later he discovered that green stuff makes you strong. We had been telling people since 1907.",
       },
     },
   ],
@@ -264,12 +346,12 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       es: {
         title: "Nace Alex McLeish en Glasgow",
         description:
-          "Pelirrojo, central del gran Aberdeen de Ferguson y luego seleccionador escocés. Despejaba balones, delanteros y dudas.",
+          "Pelirrojo y central del Aberdeen de Ferguson. Despejaba tan fuerte que hay un balón de 1983 que todavía no ha bajado. Si vives en Noruega, mira arriba.",
       },
       en: {
         title: "Alex McLeish is born in Glasgow",
         description:
-          "Red-haired defender of Ferguson's great Aberdeen and later Scotland manager. He cleared balls, strikers and doubts.",
+          "Red-haired and a centre-back in Ferguson's Aberdeen. He cleared the ball so hard that there is one from 1983 that still hasn't come down. If you live in Norway, look up.",
       },
     },
   ],
@@ -312,12 +394,12 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       es: {
         title: "Nace Dorlan Pabón",
         description:
-          "Colombiano con un cañón en la pierna. Estuvo poco en el Betis, pero algunas redes todavía preguntan por él.",
+          "Colombiano con un cañón en la pierna. El recogepelotas de detrás de la portería no cobraba un sueldo: cobraba un plus de peligrosidad y un casco.",
       },
       en: {
         title: "Dorlan Pabón is born",
         description:
-          "A Colombian with a cannon for a leg. He wasn't at Betis long, but some goal nets still ask after him.",
+          "A Colombian with a cannon for a leg. The ball boy behind the goal didn't get wages. He got danger money and a helmet.",
       },
     },
   ],
@@ -392,12 +474,12 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       es: {
         title: "Nace Allan McGregor en Edimburgo",
         description:
-          "Portero de los Rangers y de Escocia, y uno de los que mejor vuelan sin billete.",
+          "Portero de los Rangers y de Escocia. Volaba tanto que en el aeropuerto de Edimburgo lo tenían puesto en el panel. Con retraso, claro.",
       },
       en: {
         title: "Allan McGregor is born in Edinburgh",
         description:
-          "Rangers and Scotland goalkeeper, and one of the finest flyers never to need a boarding pass.",
+          "Goalkeeper for Rangers and Scotland. He flew so much that Edinburgh Airport had him up on the board. Delayed, obviously.",
       },
     },
   ],
@@ -497,6 +579,36 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       },
     },
   ],
+  "02-08": [
+    {
+      year: 1828,
+      category: "curiosidad",
+      es: {
+        title: "Nace Julio Verne",
+        description:
+          "Escribió «El rayo verde», una novela entera sobre gente dando tumbos por Escocia para ver algo verde un segundo. Eso no es ciencia ficción, Julio. Eso es nuestra peña en un partido a las nueve de la noche.",
+      },
+      en: {
+        title: "Jules Verne is born",
+        description:
+          "He wrote 'The Green Ray', a whole novel about people wandering around Scotland to see something green for one second. That's not science fiction, Jules. That's us on a Friday night, trying to see the pub telly from behind a tall man.",
+      },
+    },
+    {
+      year: 1587,
+      category: "escocia",
+      es: {
+        title: "María Estuardo pierde la cabeza",
+        description:
+          "Reina, altísima, tres maridos y aficionada al golf. Cuentan que el verdugo fue a enseñar la cabeza al público y se quedó con la peluca en la mano. Genio y figura: hasta el último día, dejando a un inglés en evidencia.",
+      },
+      en: {
+        title: "Mary, Queen of Scots loses her head",
+        description:
+          "A queen, very tall, three husbands and fond of golf. They say the executioner went to show the crowd her head and was left holding the wig. Class to the very end: on her last day, still making an Englishman look silly.",
+      },
+    },
+  ],
   "02-09": [
     {
       year: 1957,
@@ -574,6 +686,22 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
         title: "The Scot who made clouds in a box is born",
         description:
           "C. T. R. Wilson won a Nobel Prize for his cloud chamber, inspired by the clouds on Ben Nevis. Only a Scot would look around and decide to make more clouds.",
+      },
+    },
+  ],
+  "02-15": [
+    {
+      year: 1564,
+      category: "curiosidad",
+      es: {
+        title: "Nace Galileo Galilei",
+        description:
+          "Se empeñó en que la Tierra gira alrededor del Sol y en su época no le hizo gracia a nadie. Normal, Galileo, hijo: te faltó mirar bien. Gira alrededor del Villamarín, y los domingos se nota más.",
+      },
+      en: {
+        title: "Galileo Galilei is born",
+        description:
+          "He insisted that the Earth goes round the Sun, and nobody at the time was amused. Of course not, Galileo, son: you didn't look properly. It goes round the Villamarín, and you notice it more on Sundays.",
       },
     },
   ],
@@ -841,12 +969,12 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       es: {
         title: "Betis 2-1 Real Madrid",
         description:
-          "Sidnei la clava por la escuadra y Tello pone el segundo. Lo último que cantó el Villamarín antes de que se parara el mundo. Buen recuerdo para guardar en casa.",
+          "Sidnei la clava por la escuadra y Tello pone el segundo. Sidnei, que era central, se quedó mirándose la bota como quien encuentra veinte euros en un abrigo.",
       },
       en: {
         title: "Betis 2-1 Real Madrid",
         description:
-          "Sidnei smashes one in and Tello gets the winner. It was the last thing the Villamarín sang before the world stopped. Not a bad memory to take home.",
+          "Sidnei puts it in the top corner and Tello adds the second. Sidnei, a centre-back, stood there looking at his boot like a man who has just found twenty euros in an old coat.",
       },
     },
   ],
@@ -919,12 +1047,12 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       es: {
         title: "Reabre el estadio de Heliópolis",
         description:
-          "Después de años de uso militar, el campo vuelve a ser un campo. Lo importante estaba donde siempre: el césped, la gente y las ganas.",
+          "El Betis recupera su campo después de tenerlo prestado unos años. Volvió como vuelven los táperes: tarde, rayado y sin tapa. Pero era nuestro táper.",
       },
       en: {
         title: "The Heliópolis stadium reopens",
         description:
-          "After years of military use, our ground becomes a football ground again. What mattered was where it had always been: the grass, the people and the hope.",
+          "Betis get their ground back after lending it out for a few years. It came back the way Tupperware does: late, scratched and missing its lid. But it was our Tupperware.",
       },
     },
   ],
@@ -983,12 +1111,12 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       es: {
         title: "El Villamarín ovaciona a Messi",
         description:
-          "Betis 1-4 Barcelona. Messi marca el tercero con una vaselina imposible y la grada bética se levanta a aplaudir y corear su nombre. Perdimos, pero con una clase tremenda.",
+          "Messi la pica desde fuera del área, el balón sube, saluda a los vecinos y baja dentro. Y la grada bética, en pie, aplaudiendo al señor que venía a fastidiarnos la tarde. Educación no nos falta. Nos sobra.",
       },
       en: {
         title: "The Villamarín applauds Messi",
         description:
-          "Betis 1-4 Barcelona. Messi completes his hat-trick with an impossible chip, and the Betis fans stand up, clap and sing his name. We lost, but with tremendous class.",
+          "Messi chips it from outside the box, the ball goes up, says hello to the neighbours and comes down in the net. And the Betis fans stand up to applaud the man who came to spoil our afternoon. We don't lack manners. We have spares.",
       },
     },
   ],
@@ -1373,6 +1501,36 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
         title: "Finidi George is born",
         description:
           "A Nigerian who won the Champions League with Ajax and then owned the right wing at the Villamarín. He celebrated goals by putting on a hat. A hat. And it suited him.",
+      },
+    },
+  ],
+  "04-16": [
+    {
+      year: 1889,
+      category: "curiosidad",
+      es: {
+        title: "Nace Charlie Chaplin",
+        description:
+          "Bombín, bigotito, bastón y caerse de culo una y otra vez con muchísima dignidad. Hemos buscado su carné del Betis. No aparece. Seguimos buscando.",
+      },
+      en: {
+        title: "Charlie Chaplin is born",
+        description:
+          "A bowler hat, a wee moustache, a cane, and falling on his backside again and again with enormous dignity. We have looked for his Betis membership card. No sign of it. We are still looking.",
+      },
+    },
+    {
+      year: 1746,
+      category: "escocia",
+      es: {
+        title: "Batalla de Culloden",
+        description:
+          "Duró menos que una primera parte. El príncipe Carlos se fue antes del final, para no pillar atasco, y acabó escapando a la isla de Skye vestido de criada irlandesa. Betty, se hacía llamar. Betty. Con esas espaldas.",
+      },
+      en: {
+        title: "The Battle of Culloden",
+        description:
+          "It was shorter than a first half. Bonnie Prince Charlie left before the end, to beat the traffic, and later escaped to Skye dressed as an Irish maid. He called himself Betty. Betty. With those shoulders.",
       },
     },
   ],
@@ -1975,12 +2133,12 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       es: {
         title: "La primera final europea",
         description:
-          "Breslavia. Abde marca a los nueve minutos y durante una hora fuimos campeones de Europa. Luego apareció el Chelsea: 1-4. Pero esa hora no nos la quita nadie.",
+          "Breslavia. Marca Abde a los nueve minutos y durante una hora el Betis va ganando una final europea. Una hora. Hay gente que aprovechó para llamar a su ex. Lo que pasó después no lo apuntamos: se acabó el boli.",
       },
       en: {
         title: "Our first European final",
         description:
-          "Wrocław. Abde scores after nine minutes, and for almost an hour we were winning a European final. Then Chelsea turned up: 1-4. But nobody can take that hour away.",
+          "Wrocław. Abde scores after nine minutes and for almost an hour Betis are winning a European final. Almost an hour. Some people used the time to ring their ex. We have no notes on what happened next: the pen ran out.",
       },
     },
   ],
@@ -2039,12 +2197,12 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       es: {
         title: "El último partido de Joaquín",
         description:
-          "Betis 1-1 Valencia, los dos equipos de su vida, y el adiós del capitán con 41 años. Lloró hasta el poste. Luego contó un chiste, claro.",
+          "Contra el Valencia, con 41 años y las piernas de un chaval. De un chaval de 41 años. Se despidió, contó un chiste, se volvió a despedir y contó otro. Creemos que todavía sigue allí.",
       },
       en: {
         title: "Joaquín's last match",
         description:
-          "Betis 1-1 Valencia, the two clubs of his life, and the captain says goodbye at 41. Even the goalposts cried. Then he told a joke, of course.",
+          "Against Valencia, aged 41, with the legs of a young lad. A young lad of 41. He said goodbye, told a joke, said goodbye again and told another. We think he is still there.",
       },
     },
   ],
@@ -2215,12 +2373,12 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       es: {
         title: "Yo voy, Betis",
         description:
-          "Más de 60.000 béticos se manifiestan en Sevilla por la dignidad del club, quince días después de bajar a Segunda. Otros equipos celebran así los títulos. Nosotros, el orgullo.",
+          "Más de 60.000 béticos salen a pasear por Sevilla a la vez, en junio, con la bufanda puesta. En junio. En Sevilla. Eso no es afición: eso es un baño turco con himno.",
       },
       en: {
         title: "Sixty thousand in the street",
         description:
-          "More than 60,000 fans march through Seville for the dignity of the club, two weeks after relegation. Other clubs fill the streets for trophies. We did it for pride.",
+          "More than 60,000 Betis fans go for a walk through Seville at the same time, in June, wearing scarves. In June. In Seville. That is not a fan base. That is a Turkish bath with an anthem.",
       },
     },
   ],
@@ -2322,17 +2480,31 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
   ],
   "06-24": [
     {
-      year: 2012,
-      category: "anecdota",
+      year: 1987,
+      category: "curiosidad",
       es: {
-        title: "Recordamos a Miki Roqué",
+        title: "Nace Leo Messi",
         description:
-          "Se fue con 23 años y el Betis entero se quedó con su nombre. Hoy no hay chiste. Hay un aplauso en el minuto 26. Siempre, Miki.",
+          "En 2019 nos metió tres en el Villamarín y lo aplaudimos de pie. Nos robó la cartera con tanto arte que le dimos también el reloj.",
       },
       en: {
-        title: "We remember Miki Roqué",
+        title: "Leo Messi is born",
         description:
-          "He left us at 23, and all of Betis kept his name. No joke today. Just applause in the 26th minute. Always, Miki.",
+          "In 2019 he put three past us at the Villamarín and we gave him a standing ovation. He picked our pocket so beautifully that we handed him the watch as well.",
+      },
+    },
+    {
+      year: 1314,
+      category: "escocia",
+      es: {
+        title: "Batalla de Bannockburn",
+        description:
+          "Escocia gana en casa contra todo pronóstico. La víspera, Robert the Bruce le partió el casco a un caballero inglés de un hachazo, y cuentan que solo se quejó de una cosa: que se le había roto el hacha. Era la buena.",
+      },
+      en: {
+        title: "The Battle of Bannockburn",
+        description:
+          "Scotland win at home against all the odds. The day before, Robert the Bruce split an English knight's helmet with one swing of his axe, and they say he had only one complaint: he had broken the axe. It was the good one.",
       },
     },
   ],
@@ -2471,12 +2643,12 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       es: {
         title: "Nace Miki Roqué",
         description:
-          "Central, valiente y bético para siempre. Hoy es su cumpleaños y lo celebramos con su número: el 26.",
+          "Central, valiente y bético para siempre. Hoy es su cumpleaños y lo celebramos con su número: el 26. Un aplauso, y que se oiga en Nervión.",
       },
       en: {
         title: "Miki Roqué is born",
         description:
-          "A brave centre-back, and one of ours forever. Today is his birthday, and we celebrate it with his number: 26.",
+          "A centre-back, brave and Bético for ever. Today is his birthday and we celebrate with his number: 26. A round of applause, and make sure they hear it across town.",
       },
     },
   ],
@@ -2775,12 +2947,12 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       es: {
         title: "Nace Nery Pumpido",
         description:
-          "Portero campeón del mundo con Argentina en 1986 que fichó por el Betis. En un entrenamiento se enganchó el anillo en el larguero y casi pierde el dedo. Se lo salvaron, y volvió a jugar un Mundial.",
+          "Portero campeón del mundo con Argentina en 1986. Lo había visto todo. O eso creía él: luego fichó por el Betis y descubrió los domingos.",
       },
       en: {
         title: "Nery Pumpido is born",
         description:
-          "Argentina's World Cup-winning goalkeeper of 1986, who joined Betis. In training his wedding ring caught on the crossbar hook and he nearly lost the finger. Doctors saved it, and he went to another World Cup.",
+          "A World Cup-winning goalkeeper with Argentina in 1986. He had seen it all. Or so he thought: then he signed for Betis and discovered Sundays.",
       },
     },
   ],
@@ -3301,14 +3473,14 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       year: 1876,
       category: "escocia",
       es: {
-        title: "Nace John Macleod, el Nobel de la insulina",
+        title: "Nace John Macleod, un Nobel que compartía",
         description:
-          "Médico escocés, clave en un descubrimiento que salvó millones de vidas. Hoy, gracias y en serio.",
+          "Médico escocés, Nobel por la insulina, y repartió su parte del premio con un compañero. Un escocés invitando, y ante testigos. Medio Edimburgo todavía pide ver el recibo.",
       },
       en: {
-        title: "John Macleod, insulin Nobel laureate, is born",
+        title: "John Macleod is born, a Nobel winner who shared",
         description:
-          "A Scottish physician who shared the Nobel Prize for a discovery that saved millions of lives. Today, a sincere thank you.",
+          "A Scottish doctor, he won the Nobel for insulin and split his share of the prize with a colleague. A Scotsman getting the round in, with witnesses. Half of Edinburgh still wants to see the receipt.",
       },
     },
   ],
@@ -3341,6 +3513,36 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
         title: "HJK 0-2 Betis in Helsinki",
         description:
           "Willian José scores twice. A Brazilian winning a match in Finland for a team from Seville. This is our kind of Europe.",
+      },
+    },
+  ],
+  "09-09": [
+    {
+      year: 1985,
+      category: "curiosidad",
+      es: {
+        title: "Nace Luka Modrić",
+        description:
+          "Con cuarenta años seguía jugando y dando pases con el exterior. Yo con cuarenta años me levanté del sofá con el interior y estuve una semana de baja.",
+      },
+      en: {
+        title: "Luka Modrić is born",
+        description:
+          "At forty he was still playing and passing with the outside of his boot. At forty I got up off the inside of my sofa and missed a week of work.",
+      },
+    },
+    {
+      year: 1513,
+      category: "escocia",
+      es: {
+        title: "Batalla de Flodden",
+        description:
+          "Jacobo IV, que era un caballero, avisó a los ingleses con un mes de antelación de que iba a invadirlos. Un mes. Los ingleses, claro, estaban en casa. Es como mandarle la alineación al Sevilla por WhatsApp con un «¿os viene bien el jueves?».",
+      },
+      en: {
+        title: "The Battle of Flodden",
+        description:
+          "James IV, a true gentleman, gave the English a month's notice that he was going to invade. A month. The English, naturally, were in. It's like texting Sevilla your line-up with 'does Thursday work for you?'",
       },
     },
   ],
@@ -3456,6 +3658,36 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       },
     },
   ],
+  "09-18": [
+    {
+      year: 1709,
+      category: "curiosidad",
+      es: {
+        title: "Nace Samuel Johnson, el del diccionario",
+        description:
+          "Definió la avena como un cereal que en Inglaterra se da a los caballos y en Escocia a las personas. Le contestaron que por eso Inglaterra tiene tan buenos caballos y Escocia tan buena gente. Zasca viejuno. De los que llevan peluca.",
+      },
+      en: {
+        title: "Samuel Johnson is born, the dictionary man",
+        description:
+          "He defined oats as a grain given to horses in England and to people in Scotland. The reply: that is why England has such fine horses, and Scotland such fine people. An antique burn. The kind that wears a wig.",
+      },
+    },
+    {
+      year: 2014,
+      category: "escocia",
+      es: {
+        title: "Referéndum de independencia de Escocia",
+        description:
+          "Votó casi el 85 % de Escocia. El 85 %. En mi comunidad de vecinos hubo que votar una bombilla y fuimos tres y un perro. Ganó el perro. Seguimos a oscuras.",
+      },
+      en: {
+        title: "The Scottish independence referendum",
+        description:
+          "Almost 85% of Scotland turned out to vote. 85%. In my building we held a vote about a light bulb, and three of us came, plus a dog. The dog won. We are still in the dark.",
+      },
+    },
+  ],
   "09-19": [
     {
       year: 1933,
@@ -3463,12 +3695,12 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       es: {
         title: "Nace David McCallum en Glasgow",
         description:
-          "El Illya Kuryakin de El agente de CIPOL y, medio siglo después, el doctor Ducky de Navy. Escocés, y elegante hasta en la sala de autopsias.",
+          "Fue espía con jersey de cuello alto en El agente de CIPOL y luego el doctor Ducky, con pajarita, en Navy. Sesenta años en la tele y ni una tarde en chándal. Escocés, pero planchado.",
       },
       en: {
         title: "David McCallum is born in Glasgow",
         description:
-          "Illya Kuryakin in The Man from U.N.C.L.E. and, decades later, Ducky in NCIS. A Scot who stayed elegant even in the mortuary.",
+          "He was a spy in a polo neck in The Man from U.N.C.L.E. and later Ducky, in a bow tie, in NCIS. Decades on the telly and not one afternoon in a tracksuit. A Scot, but ironed.",
       },
     },
   ],
@@ -3493,14 +3725,14 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       year: 2023,
       category: "escocia",
       es: {
-        title: "Rangers 1-0 Betis en Glasgow",
+        title: "El Betis juega en Glasgow",
         description:
-          "El Betis juega en Ibrox. Perdimos, llovía o iba a llover, y aun así fue un día precioso para los béticos de Escocia.",
+          "El Betis en Ibrox. Llovía o iba a llover, que en Glasgow es lo mismo pero con más ilusión. Los béticos de Escocia fuimos en casa por una vez en la vida. El resultado se lo llevó el viento.",
       },
       en: {
-        title: "Rangers 1-0 Betis in Glasgow",
+        title: "Betis play in Glasgow",
         description:
-          "Betis come to Ibrox. We lost, it was raining or about to, and it was still a lovely day for Betis fans in Scotland.",
+          "Betis at Ibrox. It was raining or about to, which in Glasgow is the same thing but with more hope. For once in our lives, Betis fans in Scotland were at home. The wind took the score away.",
       },
     },
   ],
@@ -4032,22 +4264,6 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       },
     },
   ],
-  "11-10": [
-    {
-      year: 2019,
-      category: "anecdota",
-      es: {
-        title: "Betis 1-2 Sevilla (pero jugamos mejor)",
-        description:
-          "Perdimos el derbi, pero jugamos mejor. Frase que todo bético ha dicho al menos 47 veces en su vida. A veces es verdad. A veces es un mecanismo de defensa.",
-      },
-      en: {
-        title: "Betis 1-2 Sevilla (but we played better)",
-        description:
-          "We lost the derby, but we played better. Every Betis fan has said it at least 47 times in their life. Sometimes it's true. Sometimes it's a coping mechanism.",
-      },
-    },
-  ],
   "11-11": [
     {
       year: 2018,
@@ -4071,12 +4287,12 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       es: {
         title: "Nace Charles Bell en Edimburgo",
         description:
-          "El médico que explicó la parálisis facial que lleva su nombre. La cara que se queda tras un gol en contra en el 95 sigue sin tratamiento.",
+          "El médico que explicó cómo van los nervios por el cuerpo. Los localizó todos. Un bético los tiene en el mismo sitio, pero a partir del minuto 85 se le juntan en la barriga.",
       },
       en: {
         title: "Charles Bell is born in Edinburgh",
         description:
-          "The doctor who described the facial palsy named after him. The face you pull after conceding in the 95th minute still has no cure.",
+          "The doctor who explained how nerves run through the body. He found them all. A Bético has them in the same places, but after the 85th minute they all meet up in the stomach.",
       },
     },
   ],
@@ -4419,14 +4635,14 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       year: 2021,
       category: "escocia",
       es: {
-        title: "Celtic 3-2 Betis en Glasgow",
+        title: "El Betis en Celtic Park",
         description:
-          "El Betis en Celtic Park, ya clasificado. Perdimos 3-2, pero jugar en Escocia es nuestra versión de la Navidad anticipada.",
+          "Cinco goles, noche de Glasgow y el Betis ya clasificado. Navidad por adelantado: luces, cánticos y un señor de verde y blanco abrazándote. No sabías si era de los tuyos o de los suyos. Daba igual.",
       },
       en: {
-        title: "Celtic 3-2 Betis in Glasgow",
+        title: "Betis at Celtic Park",
         description:
-          "Betis at Celtic Park, already through to the next round. We lost 3-2, but Betis playing in Scotland is our idea of an early Christmas.",
+          "Five goals, a Glasgow night and Betis already through. Christmas came early: lights, singing and a man in green and white hugging you. You couldn't tell if he was one of ours or one of theirs. It didn't matter.",
       },
     },
   ],
@@ -4501,12 +4717,12 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       es: {
         title: "Betis 2-3 Rangers",
         description:
-          "Los escoceses ganan en el Villamarín y nos echan de la Europa League. Semana complicada en la oficina para los béticos que vivimos en Escocia.",
+          "Ganaron los escoceses en el Villamarín. Al día siguiente, en una oficina de Edimburgo, un compañero que llevaba seis años sin hablar entró silbando. Seis años. Ni sabíamos que tenía boca.",
       },
       en: {
         title: "Betis 2-3 Rangers",
         description:
-          "The Scots win at the Villamarín and knock us out of the Europa League. It was a long week at the office for Betis fans living in Scotland.",
+          "The Scots won at the Villamarín. The next day, in an Edinburgh office, a colleague who had not spoken for six years walked in whistling. Six years. We didn't even know he had a mouth.",
       },
     },
   ],
@@ -4672,17 +4888,17 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
   ],
   "12-28": [
     {
-      year: 1879,
-      category: "escocia",
+      year: 1895,
+      category: "curiosidad",
       es: {
-        title: "El desastre del puente del Tay",
+        title: "Los Lumière cobran entrada por ver a gente salir",
         description:
-          "Una tormenta derriba el puente ferroviario de Dundee al paso de un tren. Escocia aprendió la lección, y por eso el Forth Bridge es así de robusto. Hoy, un recuerdo y sin bromas.",
+          "Primera sesión de cine de pago de los hermanos Lumière, en París. La película: unos obreros saliendo de la fábrica. Ya está. Eso era. El público, loco. En el Betis pagamos por lo contrario: por ver entrar una.",
       },
       en: {
-        title: "The Tay Bridge disaster",
+        title: "The Lumières charge people to watch people leave",
         description:
-          "A storm brings down the railway bridge at Dundee as a train is crossing. Scotland learned from it, which is why the Forth Bridge is so solid. A moment of respect today, and no jokes.",
+          "The Lumière brothers' first paid film show, in Paris. The film: some workers leaving a factory. That was it. The crowd went wild. Betis fans pay for the opposite: to see one go in.",
       },
     },
     {
@@ -4691,12 +4907,44 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       es: {
         title: "Nace Pachín",
         description:
-          "Campeón de Europa con el Madrid y jugador del Betis después. Nacido el Día de los Inocentes, pero lo suyo iba en serio.",
+          "Campeón de Europa con el Madrid y luego jugador del Betis. Nació el Día de los Inocentes. Cuando contó en casa que se iba a Heliópolis, su madre le miró la espalda por si llevaba un monigote.",
       },
       en: {
         title: "Pachín is born",
         description:
-          "A European champion with Real Madrid and later a Betis player. Born on 28 December, Spain's April Fools' Day, but his football was no joke.",
+          "A European champion with Real Madrid, then a Betis player. He was born on 28 December, Spain's April Fools' Day. When he told them at home where he was going, his mother checked his back for a paper doll.",
+      },
+    },
+  ],
+  "12-29": [
+    {
+      year: 1800,
+      category: "curiosidad",
+      es: {
+        title: "Nace Charles Goodyear, el señor que hizo botar las cosas",
+        description:
+          "Mezcló caucho con azufre, se le cayó en la estufa y aquello empezó a botar. Eso dicen. Gracias a él hay ruedas, hay balones y hay centrales que la mandan a la autopista. Sobre ruedas, todo.",
+      },
+      en: {
+        title: "Charles Goodyear is born, the man who made things bounce",
+        description:
+          "He mixed rubber with sulphur, dropped it on the stove and it came out bouncy. So they say. Thanks to him we have tyres, footballs and centre-backs who hoof one onto the motorway to meet the other.",
+      },
+    },
+  ],
+  "12-30": [
+    {
+      year: 1975,
+      category: "curiosidad",
+      es: {
+        title: "Nace Tiger Woods",
+        description:
+          "El golf lo inventaron los escoceses: un señor le pega a una bola, la pierde y se pasa cuatro horas buscándola bajo la lluvia. Un plan redondo. Luego llegó Tiger, empezó a meterlas todas y se cargó el paseo.",
+      },
+      en: {
+        title: "Tiger Woods is born",
+        description:
+          "The Scots invented golf: a man hits a ball, loses it and spends four hours looking for it in the rain. A perfect day out. Then Tiger came along, started putting them all in the hole and ruined the walk.",
       },
     },
   ],
@@ -4707,12 +4955,12 @@ export const MORE_EFEMERIDES: Record<string, BilingualEfemeride[]> = {
       es: {
         title: "Nace Alex Ferguson en Glasgow",
         description:
-          "El entrenador más ganador del fútbol británico nace en Nochevieja. Desde entonces, añadir minutos al final es una tradición mundial.",
+          "Nació en Nochevieja. A las doce miró el reloj, se puso rojo y pidió cinco minutos más de 1941. Se los dieron.",
       },
       en: {
         title: "Alex Ferguson is born in Glasgow",
         description:
-          "The most successful manager in British football is born on Hogmanay. Adding a few extra minutes at the end has been a worldwide tradition ever since.",
+          "He was born on Hogmanay. At midnight he looked at his watch, went red and demanded five more minutes of 1941. He got them.",
       },
     },
   ],
