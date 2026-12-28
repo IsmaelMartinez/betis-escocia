@@ -27,7 +27,7 @@ describe("English texts cover all the Spanish content", () => {
       category: "titulo",
       title: "BETIS WIN THE COPA DEL REY",
     });
-    const [fallback] = getEfemeridesForDate(new Date(2026, 11, 29), "en");
+    const [fallback] = getEfemeridesForDate(new Date(2026, 11, 22), "en");
     expect(fallback.title).toBe("December: Edinburgh lights up");
     expect(getCategoryLabel("escocia", "en")).toBe("Scotland");
   });

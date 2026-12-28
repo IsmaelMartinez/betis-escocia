@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import { EFEMERIDES_EN } from "@/data/efemerides.en";
 import { MORE_EFEMERIDES } from "@/data/efemerides.more";
 import {
   getEfemeridesForDate,
@@ -99,6 +100,19 @@ describe("efemerides data", () => {
       expect(new Set(all.map((e) => `${e.year} ${e.es.title}`)).size).toBe(
         all.length,
       );
+    });
+
+    it("is only happy things: no deaths, battles or disasters", () => {
+      const sad =
+        /\b(muere|muerte|muertos?|murió|batalla|desastre|ejecución|ejecutad[ao]|guerra|tragedia|dies|died|killed|battle|disaster|execution|executed|war|tragedy)\b/i;
+      const texts = [
+        ...Object.values(EFEMERIDES).flat(),
+        ...Object.values(EFEMERIDES_EN).flat(),
+        ...all.flatMap(({ es, en }) => [es, en]),
+      ];
+      for (const { title, description } of texts) {
+        expect(`${title} ${description}`).not.toMatch(sad);
+      }
     });
 
     it("means most days of the year have something of their own", () => {

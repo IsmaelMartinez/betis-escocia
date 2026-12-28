@@ -27,7 +27,8 @@ export interface Efemeride {
     | "anecdota"
     | "europa"
     | "cumple"
-    | "escocia";
+    | "escocia"
+    | "curiosidad";
 }
 
 /**
@@ -129,7 +130,7 @@ export const EFEMERIDES: Record<string, Efemeride[]> = {
       year: 2023,
       title: "Año nuevo, vida bética",
       description:
-        "Empezamos el año como campeones de Copa. Mientras el resto de España se recuperaba de las uvas, los béticos seguíamos celebrando. Llevábamos desde abril. No pensábamos parar.",
+        "Nos comimos las uvas siendo campeones de Copa. Doce campanadas y en cada una un «campeones, campeones». Nadie llegó a la número doce con la boca cerrada. Precioso y pegajoso.",
       category: "titulo",
     },
   ],
@@ -142,15 +143,6 @@ export const EFEMERIDES: Record<string, Efemeride[]> = {
       description:
         "Remontada de las que quitan años de vida. El Villamarín rugía tanto que se oyó en Triana. Dicen que un señor de Nervión se quejó del ruido. Se le invitó amablemente a mudarse.",
       category: "gol",
-    },
-  ],
-  "02-15": [
-    {
-      year: 1941,
-      title: "Un día cualquiera en el Betis de posguerra",
-      description:
-        "El Betis seguía existiendo contra todo pronóstico. Como siempre. La historia del Betis es básicamente un ejercicio de supervivencia con toques de arte. Como cocinar con lo que hay en la nevera pero que salga un plato estrella Michelin.",
-      category: "anecdota",
     },
   ],
 
@@ -280,44 +272,26 @@ export const EFEMERIDES: Record<string, Efemeride[]> = {
   // =====================
 
   // === ENERO (Escocia) ===
-  "01-14": [
-    {
-      year: 1872,
-      title: "Muere Greyfriars Bobby",
-      description:
-        "El perrito más fiel de Edimburgo pasa a mejor vida tras 14 años vigilando la tumba de su dueño. Si un Skye Terrier puede ser así de leal, imagina un bético. Nosotros llevamos desde 1907 sin movernos del lado de nuestro equipo. Bobby nos entiende.",
-      category: "escocia",
-    },
-  ],
   "01-19": [
     {
       year: 1736,
       title: "Nace James Watt en Greenock",
       description:
-        "Nace el hombre que perfeccionó la máquina de vapor y arrancó la Revolución Industrial. Sin Watt no hay trenes, no hay fábricas, no hay modernidad. Escocia inventó el futuro, básicamente. Y el Betis lo adoptó con su estilo propio.",
+        "Cuentan que un escocés se quedó mirando una tetera y le salió la Revolución Industrial. Yo me quedé mirando una tetera el otro día y lo que me salió fue que llegué tarde al partido.",
       category: "escocia",
     },
   ],
   "01-25": [
     {
       year: 1759,
-      title: "Nace Robert Burns en Alloway",
+      title: "Nace Robert Burns, el poeta que le escribió a un embutido",
       description:
-        "Nace el poeta nacional de Escocia. Cada 25 de enero, los escoceses cenan haggis, recitan poesía y brindan con whisky. Burns Night es como una Feria de Abril pero con más lana y menos sevillanas. Igual de intensa.",
+        "Cada 25 de enero, Escocia entera se pone falda, saca la gaita, le recita un poema a un haggis y luego se lo come mirándolo a los ojos. Y el raro soy yo por hablarle a la tele.",
       category: "escocia",
     },
   ],
 
   // === FEBRERO (Escocia) ===
-  "02-08": [
-    {
-      year: 1587,
-      title: "Ejecución de María Estuardo",
-      description:
-        "Mary Queen of Scots es ejecutada en el castillo de Fotheringhay. Reina de Escocia, reina de Francia, prisionera de Inglaterra. Una vida más dramática que una temporada del Betis en los 2000. Y eso es decir mucho.",
-      category: "escocia",
-    },
-  ],
 
   // === MARZO (Escocia) ===
   "03-03": [
@@ -350,9 +324,9 @@ export const EFEMERIDES: Record<string, Efemeride[]> = {
   "03-24": [
     {
       year: 1603,
-      title: "Jacobo VI une las coronas de Escocia e Inglaterra",
+      title: "Un escocés se queda con el trono de Inglaterra",
       description:
-        "Jacobo VI de Escocia se convierte en Jacobo I de Inglaterra tras la muerte de Isabel I. Un escocés en el trono inglés. Es como si un bético dirigiera el Sevilla FC. Técnicamente posible, humanamente impensable.",
+        "Jacobo VI de Escocia pasa a ser también Jacobo I de Inglaterra. Fue por uno y le pusieron dos. Como en el bar, pero con coronas.",
       category: "escocia",
     },
   ],
@@ -364,15 +338,6 @@ export const EFEMERIDES: Record<string, Efemeride[]> = {
       title: "Declaración de Arbroath",
       description:
         "Los nobles escoceses envían una carta al Papa declarando la independencia de Escocia. 'No es por la gloria ni por las riquezas, sino por la libertad'. Básicamente, el primer 'manque pierda' de la historia. Con latín y sellos de cera.",
-      category: "escocia",
-    },
-  ],
-  "04-16": [
-    {
-      year: 1746,
-      title: "Batalla de Culloden",
-      description:
-        "La última batalla campal en suelo británico. Los jacobitas caen derrotados en 40 minutos. El fin de una era para las Highlands. Triste, heroico, inevitable. Como perder un derbi en el minuto 93. Pero con espadas.",
       category: "escocia",
     },
   ],
@@ -404,15 +369,6 @@ export const EFEMERIDES: Record<string, Efemeride[]> = {
       title: "Golazo de Archie Gemmill vs Países Bajos",
       description:
         "Mundial de Argentina. Escocia 3-2 Países Bajos. Gemmill recoge el balón, se va de tres holandeses y la clava. Uno de los goles más bonitos de la historia de los Mundiales. Escocia perdió la clasificación igualmente. Muy bético todo.",
-      category: "escocia",
-    },
-  ],
-  "06-24": [
-    {
-      year: 1314,
-      title: "Batalla de Bannockburn",
-      description:
-        "Robert the Bruce derrota al ejército inglés de Eduardo II en la batalla más importante de la historia escocesa. Independencia asegurada. Braveheart pero de verdad. Y sin Mel Gibson, que eso siempre es una mejora.",
       category: "escocia",
     },
   ],
@@ -455,24 +411,6 @@ export const EFEMERIDES: Record<string, Efemeride[]> = {
       title: "Se inaugura el Forth Road Bridge",
       description:
         "Se abre el puente colgante sobre el Firth of Forth, complementando al puente ferroviario de 1890. Dos puentes icónicos uno al lado del otro. Escocia y sus puentes: conectando orillas desde siempre. Como el Betis conecta Sevilla con Edimburgo.",
-      category: "escocia",
-    },
-  ],
-  "09-09": [
-    {
-      year: 1513,
-      title: "Batalla de Flodden",
-      description:
-        "La peor derrota militar de Escocia. El rey Jacobo IV muere junto a miles de escoceses enfrentándose a Inglaterra. Un desastre absoluto. Escocia perdió su rey, su ejército y su optimismo. Lo recuperaron todo. Son escoceses. Son casi béticos.",
-      category: "escocia",
-    },
-  ],
-  "09-18": [
-    {
-      year: 2014,
-      title: "Referéndum de independencia de Escocia",
-      description:
-        "Escocia vota sobre su independencia del Reino Unido. 55% dice no, 45% dice sí. Un país dividido pero democrático. La noche más larga en Edimburgo desde... bueno, desde cualquier noche de invierno en Edimburgo, que aquí oscurece a las 15:30.",
       category: "escocia",
     },
   ],
@@ -568,6 +506,7 @@ export function getCategoryEmoji(category: Efemeride["category"]): string {
     europa: "🌍",
     cumple: "🎂",
     escocia: "🏴󠁧󠁢󠁳󠁣󠁴󠁿",
+    curiosidad: "🤪",
   };
   return emojis[category];
 }
@@ -589,6 +528,7 @@ export function getCategoryLabel(
       europa: "Europe",
       cumple: "Birthday",
       escocia: "Scotland",
+      curiosidad: "Random",
     };
     return english[category];
   }
@@ -601,6 +541,7 @@ export function getCategoryLabel(
     europa: "Europa",
     cumple: "Cumpleaños",
     escocia: "Escocia",
+    curiosidad: "Cosas que pasan",
   };
   return labels[category];
 }
