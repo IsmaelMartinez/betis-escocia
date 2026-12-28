@@ -320,6 +320,19 @@ describe("convertFootballDataMatchToCardProps", () => {
     expect(screen.getByText(/04\/01\/2027 \d\d:00/)).toBeInTheDocument();
   });
 
+  it("shows summer kick-offs in Scottish time", () => {
+    render(
+      <MatchCard
+        opponent="Real Madrid"
+        competition="LaLiga"
+        isHome
+        date="2027-05-15T23:30:00Z"
+        status="TIMED"
+      />,
+    );
+    expect(screen.getByText("16/05/2027 00:30")).toBeInTheDocument();
+  });
+
   it("marks Betis as home and uses the opponent's team details", () => {
     const result = convertFootballDataMatchToCardProps(betisHomeMatch);
 
