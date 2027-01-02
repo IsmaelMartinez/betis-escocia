@@ -43,7 +43,7 @@ Other workflows:
 All upstream calls to football-data.org are cached with `unstable_cache`:
 
 - `/api/standings` and the `/clasificacion` page share one cached copy of the table for 1 h (tag `la-liga-standings`, in `src/lib/standings/cachedStandings.ts`).
-- `src/lib/matches/cachedMatches.ts` caches the upcoming and recent match lists for 30 min and the list behind `/partidos/[matchId]` for 10 min (tag `betis-matches`). `/api/matches` reads from it. An empty upstream result is not cached, so a short outage does not blank the widgets for the whole window.
+- `src/lib/matches/cachedMatches.ts` caches each season's matches for 10 min (tag `betis-matches`) for `/api/matches` and the match pages. A failed upstream request is not cached.
 
 To invalidate by hand, call `revalidateTag` with one of the tags above from server code. Both API routes export `dynamic = "force-dynamic"`, so they run as functions on Vercel.
 

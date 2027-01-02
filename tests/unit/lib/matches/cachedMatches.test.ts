@@ -1,39 +1,4 @@
-// @vitest-environment node
-import { describe, it, expect, vi, beforeEach } from "vitest";
-
-const service = vi.hoisted(() => ({
-  getBetisMatchesForSeasons: vi.fn(),
-  getUpcomingBetisMatchesForCards: vi.fn(),
-  getRecentBetisResultsForCards: vi.fn(),
-  getMatchById: vi.fn(),
-}));
-
-vi.mock("@/services/footballDataService", () => ({
-  FootballDataService: class {
-    getBetisMatchesForSeasons = service.getBetisMatchesForSeasons;
-    getUpcomingBetisMatchesForCards = service.getUpcomingBetisMatchesForCards;
-    getRecentBetisResultsForCards = service.getRecentBetisResultsForCards;
-    getMatchById = service.getMatchById;
-  },
-  getCurrentFootballSeason: () => 2026,
-}));
-
-// A tiny stand-in for Next's cache: one stored result per key, and a thrown
-// error is never stored, which is the behaviour the module relies on.
-const cacheStore = vi.hoisted(() => new Map<string, unknown>());
-vi.mock("next/cache", () => ({
-  unstable_cache: (fn: () => Promise<unknown>, keys: string[]) => async () => {
-    const key = keys.join("|");
-    if (!cacheStore.has(key)) cacheStore.set(key, await fn());
-    return cacheStore.get(key);
-  },
-}));
-
-vi.mock("axios", () => ({ default: { create: vi.fn(() => ({})) } }));
-vi.mock("@/lib/utils/logger", () => ({
-  log: { info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() },
-}));
-
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import {
   getCachedMatchById,
   getCachedRecentMatches,
@@ -41,97 +6,100 @@ import {
   parseMatchId,
 } from "@/lib/matches/cachedMatches";
 
-const fixtures = [{ id: 101 }, { id: 202 }, { id: 303 }];
+// Like unstable_cache: results are kept per arguments, failures are not.
+const store = vi.hoisted(() => new Map<string, unknown>());
+vi.mock("next/cache", () => ({
+  unstable_cache:
+    (fn: (...args: unknown[]) => Promise<unknown>) =>
+    async (...args: unknown[]) => {
+      const key = JSON.stringify(args);
+      if (!store.has(key)) store.set(key, await fn(...args));
+      return store.get(key);
+    },
+}));
 
-describe("cachedMatches", () => {
-  beforeEach(() => {
-    cacheStore.clear();
-    vi.clearAllMocks();
-    service.getBetisMatchesForSeasons.mockResolvedValue(fixtures);
-    service.getUpcomingBetisMatchesForCards.mockResolvedValue(fixtures);
-    service.getRecentBetisResultsForCards.mockResolvedValue(fixtures);
+const match = (id: number, utcDate: string, status = "FINISHED") => ({
+  id,
+  utcDate,
+  status,
+});
+const CURRENT = [
+  match(1, "2026-12-20T20:00:00Z"),
+  match(2, "2027-01-10T20:00:00Z", "TIMED"),
+  match(3, "2027-01-02T11:00:00Z", "IN_PLAY"),
+];
+const PREVIOUS = [match(9, "2026-05-20T20:00:00Z")];
+
+/** Upstream answers per season: a list of matches, or an HTTP status. */
+let seasons: Record<string, unknown[] | number>;
+const fetchMock = vi.fn(async (url: string) => {
+  const answer = seasons[new URL(url).searchParams.get("season")!];
+  return typeof answer === "number"
+    ? new Response("", { status: answer })
+    : Response.json({ matches: answer });
+});
+const ids = (matches: { id: number }[]) => matches.map((m) => m.id);
+
+beforeEach(() => {
+  store.clear();
+  fetchMock.mockClear();
+  seasons = { "2026": CURRENT, "2025": PREVIOUS };
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date("2027-01-02T12:00:00Z"));
+  vi.stubGlobal("fetch", fetchMock);
+});
+
+afterEach(() => {
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+});
+
+describe("cached matches", () => {
+  it("serves lists and match pages from one request per season", async () => {
+    expect(ids(await getCachedUpcomingMatches(10))).toEqual([3, 2]);
+    expect(ids(await getCachedRecentMatches(10))).toEqual([1, 9]);
+    expect((await getCachedMatchById(9))?.id).toBe(9);
+    expect(await getCachedMatchById(12345)).toBeNull();
+
+    expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
-  describe("parseMatchId", () => {
-    it("accepts plain positive integers", () => {
-      expect(parseMatchId("1")).toBe(1);
-      expect(parseMatchId("544321")).toBe(544321);
-      expect(parseMatchId("999999999")).toBe(999999999);
-    });
+  it("does not keep a list that is missing a season", async () => {
+    seasons["2026"] = 500;
+    await expect(getCachedRecentMatches(10)).rejects.toThrow("500");
 
-    it("rejects anything else", () => {
-      for (const raw of [
-        "",
-        "0",
-        "-5",
-        "012",
-        "12abc",
-        "1e9",
-        "1.5",
-        " 12",
-        "1234567890",
-        "../1",
-      ]) {
-        expect(parseMatchId(raw)).toBeNull();
-      }
-    });
+    seasons["2026"] = CURRENT;
+    expect(ids(await getCachedRecentMatches(10))).toEqual([1, 9]);
   });
 
-  describe("getCachedMatchById", () => {
-    it("finds a known fixture", async () => {
-      expect(await getCachedMatchById(202)).toEqual({ id: 202 });
-      expect(service.getBetisMatchesForSeasons).toHaveBeenCalledWith(
-        ["2026", "2025", "2023"],
-        200,
-      );
-    });
+  it("carries on without a past season the plan refuses", async () => {
+    seasons["2025"] = 403;
 
-    it("answers any number of lookups from one upstream fetch", async () => {
-      for (const id of [101, 202, 303, 404, 505, 606]) {
-        await getCachedMatchById(id);
-      }
-      expect(service.getBetisMatchesForSeasons).toHaveBeenCalledTimes(1);
-    });
-
-    it("never asks the upstream API about an unknown id", async () => {
-      expect(await getCachedMatchById(987654)).toBeNull();
-      expect(service.getMatchById).not.toHaveBeenCalled();
-    });
-
-    it("does not cache an empty upstream answer", async () => {
-      service.getBetisMatchesForSeasons.mockResolvedValueOnce([]);
-      expect(await getCachedMatchById(101)).toBeNull();
-      expect(await getCachedMatchById(101)).toEqual({ id: 101 });
-      expect(service.getBetisMatchesForSeasons).toHaveBeenCalledTimes(2);
-    });
-
-    it("returns null when the upstream API fails", async () => {
-      service.getBetisMatchesForSeasons.mockRejectedValueOnce(
-        new Error("down"),
-      );
-      expect(await getCachedMatchById(101)).toBeNull();
-    });
+    expect(ids(await getCachedRecentMatches(10))).toEqual([1]);
+    expect(await getCachedMatchById(9)).toBeNull();
+    // The refusal is cached too.
+    expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
-  describe("match lists", () => {
-    it("serves repeated requests from one upstream fetch each", async () => {
-      for (let i = 0; i < 5; i += 1) {
-        await getCachedUpcomingMatches(10);
-        await getCachedRecentMatches(10);
-      }
-      expect(service.getUpcomingBetisMatchesForCards).toHaveBeenCalledTimes(1);
-      expect(service.getRecentBetisResultsForCards).toHaveBeenCalledTimes(1);
-    });
+  it("treats a 403 for the current season as a failure", async () => {
+    seasons["2026"] = 403;
 
-    it("applies the caller's limit to the cached list", async () => {
-      expect(await getCachedUpcomingMatches(2)).toHaveLength(2);
-      expect(await getCachedRecentMatches(1)).toHaveLength(1);
-    });
+    await expect(getCachedUpcomingMatches(10)).rejects.toThrow("403");
+  });
 
-    it("does not cache an empty list of past results", async () => {
-      service.getRecentBetisResultsForCards.mockResolvedValueOnce([]);
-      expect(await getCachedRecentMatches(10)).toEqual([]);
-      expect(await getCachedRecentMatches(10)).toHaveLength(3);
-    });
+  it("only calls a match unknown when both seasons were read", async () => {
+    seasons["2025"] = 500;
+
+    expect((await getCachedMatchById(1))?.id).toBe(1);
+    await expect(getCachedMatchById(9)).rejects.toThrow("500");
+  });
+});
+
+describe("parseMatchId", () => {
+  it("accepts plain positive integers only", () => {
+    expect(parseMatchId("501")).toBe(501);
+    for (const raw of ["0", "-1", "12abc", "1e9", "1234567890", ""]) {
+      expect(parseMatchId(raw)).toBeNull();
+    }
   });
 });

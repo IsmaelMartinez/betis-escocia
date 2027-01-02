@@ -60,7 +60,7 @@ export default function AllMatches({ className = "" }: AllMatchesProps) {
   // request settles; a retry shows the loading state again first.
   const fetchAllMatches = useCallback(
     () =>
-      fetch("/api/matches?type=all&live=true")
+      fetch("/api/matches?type=all")
         .then(async (response) => {
           if (!response.ok) {
             throw new Error(`HTTP ${response.status}`);

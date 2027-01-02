@@ -45,7 +45,7 @@ Pre-commit hooks run before each commit: ESLint, Prettier, TypeScript. They inst
 
 - **Frontend**: Next.js 16 App Router, React 19, TypeScript
 - **Styling**: Tailwind CSS 4 with custom Betis branding
-- **External data**: football-data.org for matches and La Liga standings, cached with `unstable_cache`: standings for 1 h in `src/lib/standings/cachedStandings.ts` (shared by `/api/standings` and `/clasificacion`), match lists for 30 min and the match-page lookup for 10 min in `src/lib/matches/cachedMatches.ts`
+- **External data**: football-data.org for matches and La Liga standings, requested with plain `fetch` and cached with `unstable_cache`: standings for 1 h in `src/lib/standings/cachedStandings.ts` (shared by `/api/standings` and `/clasificacion`), each season's Betis matches for 10 min in `src/lib/matches/cachedMatches.ts`
 - **Testing**: Vitest 5 + Playwright
 
 ### Key Directories
@@ -56,7 +56,7 @@ src/
 ├── components/          # Reusable React components
 ├── data/                # Static content (pena-historia, the peña's story; leyendas and joaquin, one line per entry with both languages; efemérides, add new dates to efemerides.more.ts: real dates, told as jokes in the style of La Hora Chanante, and only happy, silly or football things, never disasters or sadness; battles and old Scottish history are fine if the joke is funny enough)
 ├── lib/                 # Utilities, constants, the API handler wrapper
-├── services/            # FootballDataService (axios-rate-limited client)
+├── services/            # Football-Data.org requests (plain fetch functions)
 └── types/               # TypeScript type definitions
 
 tests/
@@ -72,7 +72,7 @@ e2e/                     # Playwright E2E tests (all public-route)
 - Public pages: `/` (next match first), `/partidos`, `/partidos/[matchId]`, `/clasificacion`, `/la-pena` (who we are + how to join), `/historia` (the peña's own story, from `src/data/pena-historia.ts`, with a source for each chapter where there is one; the Betis legends and Joaquín stay in closed `<details>` at the end, because the peña asked not to see them when the page opens), `/visita` (guide for visiting béticos) and the same pages in English under `/en` (see Languages). The four menu sections are Partidos, Clasificación, La Peña and Historia (`navItems()` in `src/lib/constants/pena.ts`, which also holds the address, socials and join steps).
 - Languages: Spanish has no prefix, English is under `/en` (`/en/matches`, `/en/matches/[matchId]`, `/en/table`, `/en/club`, `/en/history`, `/en/visit`). `ROUTES` in `src/lib/i18n/locale.ts` pairs the addresses, and the ES/EN toggle in the header (`LanguageToggle`) uses it to stay on the same page. Route files only set metadata and render a shared view from `src/components/pages/` with a `locale`; client components call `useLocale()`. Texts sit in a `TEXT = { es, en }` object in each component, and long content in `src/data/*.en.ts`. Any new text or page needs both languages, and internal links must use `ROUTES`, never a literal path.
 - Old addresses redirect permanently (`redirects()` in `next.config.js`): `/nosotros` → `/la-pena`, `/unete` → `/la-pena#unete`, `/jugadores-historicos` → `/historia#leyendas`, `/joaquin` → `/historia#joaquin`.
-- API: `/api/matches` and `/api/standings`. Both set `dynamic = "force-dynamic"` and cache the upstream calls with `unstable_cache`: `/api/standings` through `src/lib/standings/cachedStandings.ts` (1 h, tag `la-liga-standings`), `/api/matches` through `src/lib/matches/cachedMatches.ts` (30 min, tag `betis-matches`). `/partidos/[matchId]` uses the same module (10 min), and only looks ids up among known Betis fixtures, never requesting `/matches/{id}`, so guessing ids costs no per-id upstream request. The `/clasificacion` page reads the same cached standings as `/api/standings`.
+- API: `/api/matches` (`type` = `all`, `upcoming` or `recent`) and `/api/standings`. Both set `dynamic = "force-dynamic"` and cache the upstream calls with `unstable_cache`: `/api/standings` through `src/lib/standings/cachedStandings.ts` (1 h, tag `la-liga-standings`), `/api/matches` through `src/lib/matches/cachedMatches.ts` (10 min per season, tag `betis-matches`). Lists and `/partidos/[matchId]` share that cache (current and previous season; Next keeps one copy for the route and one for the pages). An upstream failure is a 500, never an empty list; a 403 for the previous season (not in the free plan) counts as no matches. The match page only looks ids up among those fixtures, never requesting `/matches/{id}`, so guessing ids costs no per-id upstream request. Its lookup runs with no Suspense boundary above it so an unknown id is a real 404. The `/clasificacion` page reads the same cached standings as `/api/standings`.
 - `/votacion` and everything under it redirect to `/`: the redesign vote is over and its pages and API were removed. Its result is recorded in `docs/redesign/README.md`.
 - `/sitemap.xml` is generated by `src/app/sitemap.ts`
 
@@ -135,16 +135,12 @@ import { z } from "zod";
 
 const querySchema = z.object({
   type: z.enum(["all", "upcoming", "recent"]).default("all"),
-  live: z
-    .string()
-    .default("false")
-    .transform((val) => val === "true"),
 });
 
 export const GET = createApiHandler({
   schema: querySchema,
   handler: async (data) => {
-    return { success: true, items: await fetchItems(data.type, data.live) };
+    return { success: true, items: await fetchItems(data.type) };
   },
 });
 ```
@@ -161,7 +157,7 @@ All routes are anonymous; there is no auth context.
 
 ### Mocking external data
 
-- API-route integration tests: mock `FootballDataService` directly (see `tests/integration/api/matches-comprehensive.test.ts`).
+- API-route integration tests: stub `global.fetch` and pass `unstable_cache` through (see `tests/integration/api/matches.test.ts`).
 - Component unit tests (`AllMatches`, `NextMatchCard`, `StandingsSnippet`): stub `global.fetch` with `vi.stubGlobal("fetch", vi.fn())`.
 
 ### E2E (Playwright)

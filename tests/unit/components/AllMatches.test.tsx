@@ -66,7 +66,7 @@ describe("AllMatches", () => {
     await waitFor(() => {
       expect(screen.getByText("Valencia CF")).toBeInTheDocument();
     });
-    expect(fetch).toHaveBeenCalledWith("/api/matches?type=all&live=true");
+    expect(fetch).toHaveBeenCalledWith("/api/matches?type=all");
   });
 
   it("offers competitions only when there is more than one", async () => {

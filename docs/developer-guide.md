@@ -32,7 +32,7 @@ Optional:
 | `GOOGLE_SITE_VERIFICATION` | Google Search Console verification tag.                                  |
 | `FOOTBALL_DATA_API_URL`    | Overrides the football-data.org base URL (rare).                         |
 
-The rate limit (10 requests per minute) and the cache windows are constants in the code, not environment variables.
+The cache windows are constants in the code, not environment variables.
 
 Pre-commit hooks (ESLint, Prettier, type-check) run through Lefthook. They are installed by the `prepare` script on `npm install`.
 
@@ -41,7 +41,7 @@ Pre-commit hooks (ESLint, Prettier, type-check) run through Lefthook. They are i
 - **Next.js 16 App Router** with React 19 and TypeScript.
 - **Static pages**: `/`, `/nosotros`, `/unete`, `/jugadores-historicos`, `/joaquin` and `/partidos`. The match widgets on these pages are client components that fetch from `/api/matches` and `/api/standings`.
 - **Dynamic pages**: `/clasificacion` reads the table through `src/lib/standings/cachedStandings.ts`. `/partidos/[matchId]` looks the match up through `src/lib/matches/cachedMatches.ts`.
-- **API routes**: `/api/matches` and `/api/standings` use the `createApiHandler` wrapper. Upstream calls are cached with `unstable_cache`: standings for 1 h in `src/lib/standings/cachedStandings.ts`, match lists for 30 min and the match-page lookup for 10 min in `src/lib/matches/cachedMatches.ts`.
+- **API routes**: `/api/matches` and `/api/standings` use the `createApiHandler` wrapper. Upstream calls are cached with `unstable_cache`: standings for 1 h in `src/lib/standings/cachedStandings.ts`, each season's matches for 10 min in `src/lib/matches/cachedMatches.ts`.
 - **Static content** lives in `src/data/` as TypeScript constants (`leyendas`, `efemerides`).
 - **No authentication and no admin surface.**
 

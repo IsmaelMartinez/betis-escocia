@@ -1,7 +1,7 @@
 // Football-Data.org API type definitions
 // Based on the actual API response structure from Football-Data.org
 
-export type MatchStatus =
+type MatchStatus =
   | "SCHEDULED"
   | "TIMED"
   | "IN_PLAY"
@@ -12,7 +12,7 @@ export type MatchStatus =
   | "CANCELLED"
   | "AWARDED";
 
-export interface Team {
+interface Team {
   id: number;
   name: string;
   shortName: string;
@@ -20,7 +20,7 @@ export interface Team {
   crest: string;
 }
 
-export interface Competition {
+interface Competition {
   id: number;
   name: string;
   code: string;
@@ -28,7 +28,7 @@ export interface Competition {
   emblem: string;
 }
 
-export interface Season {
+interface Season {
   id: number;
   startDate: string;
   endDate: string;
@@ -36,7 +36,7 @@ export interface Season {
   winner?: Team;
 }
 
-export interface Score {
+interface Score {
   winner?: "HOME_TEAM" | "AWAY_TEAM" | "DRAW";
   duration: "REGULAR" | "EXTRA_TIME" | "PENALTY_SHOOTOUT";
   fullTime: {
@@ -57,14 +57,14 @@ export interface Score {
   };
 }
 
-export interface Referee {
+interface Referee {
   id: number;
   name: string;
   type: string;
   nationality: string;
 }
 
-export interface Odds {
+interface Odds {
   msg: string;
 }
 
@@ -89,77 +89,6 @@ export interface Match {
   season: Season;
 }
 
-// API Response wrappers
-export interface MatchesResponse {
-  filters: {
-    season: string;
-    matchday?: string;
-    status?: string;
-    dateFrom?: string;
-    dateTo?: string;
-  };
-  resultSet: {
-    count: number;
-    competitions: string;
-    first: string;
-    last: string;
-    played: number;
-  };
-  matches: Match[];
-}
-
-export interface TeamMatchesResponse {
-  filters: {
-    permission: string;
-    limit: number;
-  };
-  resultSet: {
-    count: number;
-    first: string;
-    last: string;
-    played: number;
-  };
-  matches: Match[];
-}
-
-// Error response structure
-export interface ApiError {
-  message: string;
-  errorCode?: number;
-  details?: string;
-}
-
-export interface ApiResponse<T> {
-  data?: T;
-  error?: ApiError;
-  status: number;
-}
-
-// Utility types for our app
-export interface ProcessedMatch {
-  id: number;
-  opponent: string;
-  date: string;
-  competition: string;
-  isHome: boolean;
-  result?: string;
-  status: MatchStatus;
-  matchday?: number;
-  opponentCrest?: string;
-  competitionEmblem?: string;
-  score?: {
-    home: number | null;
-    away: number | null;
-  };
-}
-
-// Watch party data (for community features)
-export interface WatchParty {
-  location: string;
-  address: string;
-  time: string;
-}
-
 // Enhanced match card props
 export interface MatchCardProps {
   readonly id: number;
@@ -176,23 +105,4 @@ export interface MatchCardProps {
     home: number | null;
     away: number | null;
   };
-  readonly watchParty?: WatchParty;
 }
-
-// Service method return types
-export interface ServiceResponse<T> {
-  success: boolean;
-  data?: T;
-  error?: string;
-  details?: Record<string, unknown>;
-}
-
-export type MatchFilters = {
-  status?: MatchStatus[];
-  dateFrom?: string;
-  dateTo?: string;
-  competition?: string[];
-  homeAway?: "home" | "away" | "all";
-  limit?: number;
-  offset?: number;
-};

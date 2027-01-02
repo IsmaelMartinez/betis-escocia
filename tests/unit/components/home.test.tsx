@@ -60,9 +60,7 @@ describe("NextMatchCard", () => {
     );
     expect(screen.getByText("Girona FC – Real Betis")).toBeInTheDocument();
     // Without live=true the route answers from (empty) local data.
-    expect(fetchMock).toHaveBeenCalledWith(
-      "/api/matches?type=upcoming&live=true",
-    );
+    expect(fetchMock).toHaveBeenCalledWith("/api/matches?type=upcoming");
   });
 
   it("says the time is to be confirmed when LaLiga has not set it", async () => {

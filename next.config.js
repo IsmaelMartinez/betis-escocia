@@ -124,16 +124,10 @@ const nextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   // Performance optimizations
-  compiler: {
-    removeConsole:
-      process.env.NODE_ENV === "production"
-        ? { exclude: ["error", "warn"] }
-        : false,
-  },
   // Only enable source maps in production if needed for debugging
   productionBrowserSourceMaps: false,
   experimental: {
-    optimizePackageImports: ["lucide-react", "date-fns", "zod"],
+    optimizePackageImports: ["lucide-react", "zod"],
   },
 };
 

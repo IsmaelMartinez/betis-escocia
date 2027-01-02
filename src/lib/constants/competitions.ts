@@ -3,10 +3,9 @@
  * Tartán bético palette, flat (no gradients), and each badge carries its own
  * text colour. LaLiga, which is nearly every fixture, uses saltire blue.
  */
-export interface CompetitionConfig {
+interface CompetitionConfig {
   badge: string;
   displayName: string;
-  shortName: string;
 }
 
 interface CompetitionMatcher {
@@ -20,7 +19,6 @@ const COMPETITION_MATCHERS: CompetitionMatcher[] = [
     config: {
       badge: "bg-tartan-blue text-white",
       displayName: "LaLiga",
-      shortName: "LaLiga",
     },
   },
   {
@@ -28,7 +26,6 @@ const COMPETITION_MATCHERS: CompetitionMatcher[] = [
     config: {
       badge: "bg-tartan-navy text-white",
       displayName: "Champions League",
-      shortName: "UCL",
     },
   },
   {
@@ -36,7 +33,6 @@ const COMPETITION_MATCHERS: CompetitionMatcher[] = [
     config: {
       badge: "bg-tartan-purple text-white",
       displayName: "Europa League",
-      shortName: "UEL",
     },
   },
   {
@@ -44,7 +40,6 @@ const COMPETITION_MATCHERS: CompetitionMatcher[] = [
     config: {
       badge: "bg-tartan-green text-white",
       displayName: "Conference League",
-      shortName: "UECL",
     },
   },
   {
@@ -52,7 +47,6 @@ const COMPETITION_MATCHERS: CompetitionMatcher[] = [
     config: {
       badge: "bg-tartan-purple text-white",
       displayName: "Supercopa de España",
-      shortName: "Supercopa",
     },
   },
   {
@@ -60,7 +54,6 @@ const COMPETITION_MATCHERS: CompetitionMatcher[] = [
     config: {
       badge: "bg-betis-oro text-tartan-navy",
       displayName: "Copa del Rey",
-      shortName: "Copa",
     },
   },
 ];
@@ -68,7 +61,6 @@ const COMPETITION_MATCHERS: CompetitionMatcher[] = [
 const DEFAULT_CONFIG: CompetitionConfig = {
   badge: "bg-tartan-green text-white",
   displayName: "",
-  shortName: "",
 };
 
 function getCompetitionConfig(competition: string): CompetitionConfig {
@@ -78,7 +70,6 @@ function getCompetitionConfig(competition: string): CompetitionConfig {
   return {
     ...DEFAULT_CONFIG,
     displayName: competition,
-    shortName: competition.substring(0, 8),
   };
 }
 

@@ -18,6 +18,7 @@ import {
   getFormResultStyle,
 } from "@/app/clasificacion/utils";
 import { ROUTES, type Locale } from "@/lib/i18n/locale";
+import { REAL_BETIS_TEAM_ID } from "@/lib/constants/team";
 
 const TEXT = {
   es: {
@@ -256,7 +257,7 @@ async function StandingsContent({ locale }: { locale: Locale }) {
                   <StandingRow
                     key={entry.team.id}
                     entry={entry}
-                    isBetis={entry.team.id === 90}
+                    isBetis={entry.team.id === REAL_BETIS_TEAM_ID}
                     locale={locale}
                   />
                 ))}
