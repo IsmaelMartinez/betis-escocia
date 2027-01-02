@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import sitemap from "../../../src/app/sitemap";
 
-const BASE_URL = "https://betis-escocia.vercel.app";
+const BASE_URL = "https://rbetisescocia.com";
 
 describe("sitemap", () => {
   const mockDate = new Date("2025-01-01T12:00:00.000Z");

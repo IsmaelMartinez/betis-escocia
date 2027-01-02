@@ -2,7 +2,7 @@ import { MetadataRoute } from "next";
 import { translatePath } from "@/lib/i18n/locale";
 
 const BASE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://betis-escocia.vercel.app";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://rbetisescocia.com";
 
 const PAGES: {
   path: string;

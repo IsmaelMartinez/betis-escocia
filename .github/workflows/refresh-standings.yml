@@ -21,7 +21,7 @@ jobs:
     name: Check La Liga standings
     runs-on: ubuntu-latest
     env:
-      URL: https://betis-escocia.vercel.app/api/standings
+      URL: https://rbetisescocia.com/api/standings
       # The cache window is 1 h; allow a few windows of slack.
       MAX_AGE_SECONDS: 10800
     steps:
@@ -67,7 +67,7 @@ jobs:
     name: Check Betis matches
     runs-on: ubuntu-latest
     env:
-      URL: https://betis-escocia.vercel.app/api/matches?type=recent
+      URL: https://rbetisescocia.com/api/matches?type=recent
     steps:
       - name: Request /api/matches
         run: |

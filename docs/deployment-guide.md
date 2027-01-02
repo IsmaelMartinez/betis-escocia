@@ -51,7 +51,9 @@ Static assets (`/images/*`, `/_next/static/*`, `/fonts/*`) have one-year immutab
 
 ## Domains and DNS
 
-Vercel handles the canonical Vercel URL and SSL. If a custom domain is added, set `NEXT_PUBLIC_SITE_URL` so the sitemap and the Open Graph metadata use it.
+The site lives at https://rbetisescocia.com. The domain is registered in AWS Route 53 with auto-renew on, and its DNS zone is there too: the apex `A` records and the `www` `CNAME` point to Vercel. Vercel hosts the site, issues the SSL certificate and redirects `www` to the apex.
+
+The address is the default for the sitemap and the Open Graph metadata (`NEXT_PUBLIC_SITE_URL` overrides it). It is also written in `public/robots.txt`, `public/manifest.json` and `.github/workflows/refresh-standings.yml`.
 
 ## Rollback
 

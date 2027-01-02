@@ -27,7 +27,7 @@ const bodyFont = Source_Sans_3({
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://betis-escocia.vercel.app",
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://rbetisescocia.com",
   ),
   title: {
     default: "No busques más que no hay - Peña Bética Escocesa",
