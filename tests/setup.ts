@@ -1,4 +1,4 @@
-import "@testing-library/jest-dom";
+import "@testing-library/jest-dom/vitest";
 import { beforeAll, afterAll, vi } from "vitest";
 
 // Suppress console errors and warnings during tests

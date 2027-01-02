@@ -74,11 +74,7 @@ describe("OfflineMessage", () => {
     it("renders offline message when offline", () => {
       render(<OfflineMessage isOnline={false} />);
 
-      expect(
-        screen.getByText(
-          "Sin conexión a internet - Mostrando información guardada",
-        ),
-      ).toBeInTheDocument();
+      expect(screen.getByText("Sin conexión a internet")).toBeInTheDocument();
     });
 
     it("applies correct styling classes when offline", () => {
@@ -114,9 +110,7 @@ describe("OfflineMessage", () => {
     it("has proper accessibility structure", () => {
       render(<OfflineMessage isOnline={false} />);
 
-      const message = screen.getByText(
-        "Sin conexión a internet - Mostrando información guardada",
-      );
+      const message = screen.getByText("Sin conexión a internet");
       const outerContainer = document.querySelector(".text-center");
 
       expect(outerContainer).toBeInTheDocument();
@@ -134,21 +128,13 @@ describe("OfflineMessage", () => {
 
       rerender(<OfflineMessage isOnline={false} />);
 
-      expect(
-        screen.getByText(
-          "Sin conexión a internet - Mostrando información guardada",
-        ),
-      ).toBeInTheDocument();
+      expect(screen.getByText("Sin conexión a internet")).toBeInTheDocument();
     });
 
     it("hides message when transitioning from offline to online", () => {
       const { rerender } = render(<OfflineMessage isOnline={false} />);
 
-      expect(
-        screen.getByText(
-          "Sin conexión a internet - Mostrando información guardada",
-        ),
-      ).toBeInTheDocument();
+      expect(screen.getByText("Sin conexión a internet")).toBeInTheDocument();
 
       rerender(<OfflineMessage isOnline={true} />);
 
@@ -224,11 +210,7 @@ describe("OfflineDetector", () => {
 
       render(<OfflineDetector />);
 
-      expect(
-        screen.getByText(
-          "Sin conexión a internet - Mostrando información guardada",
-        ),
-      ).toBeInTheDocument();
+      expect(screen.getByText("Sin conexión a internet")).toBeInTheDocument();
     });
   });
 
@@ -238,11 +220,7 @@ describe("OfflineDetector", () => {
 
       render(<OfflineDetector />);
 
-      expect(
-        screen.getByText(
-          "Sin conexión a internet - Mostrando información guardada",
-        ),
-      ).toBeInTheDocument();
+      expect(screen.getByText("Sin conexión a internet")).toBeInTheDocument();
     });
 
     it("cleans up event listeners on unmount", () => {

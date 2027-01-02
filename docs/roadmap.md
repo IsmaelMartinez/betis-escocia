@@ -1,6 +1,6 @@
 # Roadmap
 
-**Last updated:** 2026-12-26
+**Last updated:** 2027-01-02
 
 This document tracks planned and possible future work for the Peña Bética Escocesa site. Since the 2026-05 simplification the site is a public static site with two football-data.org-backed API routes. The database, authentication, admin panel, trivia, RSVP/contact surface, feature-flag abstraction, Storybook, MSW and Sentry have all been removed. The site stores no data.
 
@@ -44,16 +44,16 @@ Dependabot runs weekly with a seven-day cooldown. Minor and patch updates are gr
 
 ### Developer experience
 
-- **CI/CD Enhancement**: Add Lighthouse / accessibility audits to the pipeline, and run the Playwright suite in CI.
+- **CI/CD Enhancement**: Add Lighthouse / accessibility audits to the pipeline.
 
 ### Infrastructure
 
-- **E2E Test Coverage**: Expand Playwright tests for the public routes (currently smoke-only, and not run in CI).
+- **E2E Test Coverage**: Expand Playwright tests for the public routes (currently smoke-only).
 
 ## What's working well (preserve)
 
 - `createApiHandler` pattern for API routes (validation + response shaping)
 - ADR practice (a slim set of records documenting load-bearing decisions)
-- CI/CD pipeline with required vs. non-blocking checks
+- CI/CD pipeline with required checks
 - Branded design tokens (`bg-betis-verde`, `bg-betis-oro`, `bg-scotland-navy`)
 - Repo Butler health monitoring
