@@ -12,7 +12,7 @@
  * The voice is La Hora Chanante: a very serious narrator saying nonsense.
  */
 
-import { dayKey, type Efemeride } from "@/lib/efemerides";
+import type { Efemeride } from "@/lib/efemerides";
 import type { Locale } from "@/lib/i18n/locale";
 
 type EfemerideText = Pick<Efemeride, "title" | "description">;
@@ -6167,11 +6167,9 @@ export const EFEMERIDES: Record<string, BilingualEfemeride[]> = {
   ],
 };
 
-export function getEfemeridesForDate(
-  date: Date,
-  locale: Locale = "es",
-): Efemeride[] {
-  return (EFEMERIDES[dayKey(date)] ?? []).map((e) => ({
+/** The entries for a "MM-DD" day, in one language. */
+export function getEfemerides(day: string, locale: Locale): Efemeride[] {
+  return (EFEMERIDES[day] ?? []).map((e) => ({
     year: e.year,
     category: e.category,
     ...e[locale],

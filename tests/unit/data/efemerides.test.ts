@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { EFEMERIDES, getEfemeridesForDate } from "@/data/efemerides";
-import { getCategoryEmoji, getCategoryLabel } from "@/lib/efemerides";
+import { EFEMERIDES, getEfemerides } from "@/data/efemerides";
+import { dayKey, getCategoryEmoji, getCategoryLabel } from "@/lib/efemerides";
 import {
   GET,
   generateStaticParams,
@@ -57,31 +57,29 @@ describe("efemerides data", () => {
       const empty: string[] = [];
       // A leap year, so that 29 February counts too
       for (let i = 0; i < 366; i++) {
-        const date = new Date(2024, 0, 1 + i);
-        if (getEfemeridesForDate(date).length === 0) {
-          empty.push(date.toDateString());
-        }
+        const day = dayKey(new Date(2024, 0, 1 + i));
+        if (!EFEMERIDES[day]?.length) empty.push(day);
       }
       expect(empty).toEqual([]);
     });
   });
 
-  describe("getEfemeridesForDate", () => {
+  describe("getEfemerides", () => {
     it("returns events for a date with data (April 28 - Liga title)", () => {
-      const result = getEfemeridesForDate(new Date(2024, 3, 28));
+      const result = getEfemerides("04-28", "es");
 
       expect(result[0].year).toBe(1935);
       expect(result[0].category).toBe("titulo");
     });
 
     it("returns events for June 11 (Copa del Rey 2005)", () => {
-      const result = getEfemeridesForDate(new Date(2024, 5, 11));
+      const result = getEfemerides("06-11", "es");
 
       expect(result.map((e) => e.title)).toContain("BETIS CAMPEÓN DE COPA");
     });
 
     it("returns the texts in the language asked for", () => {
-      const [copa] = getEfemeridesForDate(new Date(2026, 3, 23), "en");
+      const [copa] = getEfemerides("04-23", "en");
       expect(copa).toMatchObject({
         year: 2022,
         category: "titulo",
@@ -91,7 +89,7 @@ describe("efemerides data", () => {
     });
 
     it("returns Scotland events for Scotland-specific dates", () => {
-      const result = getEfemeridesForDate(new Date(2024, 0, 25)); // Burns Night
+      const result = getEfemerides("01-25", "es"); // Burns Night
 
       expect(result[0].category).toBe("escocia");
       expect(result[0].title).toContain("Robert Burns");
@@ -110,9 +108,7 @@ describe("efemerides data", () => {
         params: Promise.resolve({ locale: "en", day: "02-29" }),
       });
 
-      expect(await res.json()).toEqual(
-        getEfemeridesForDate(new Date(2024, 1, 29), "en"),
-      );
+      expect(await res.json()).toEqual(getEfemerides("02-29", "en"));
     });
   });
 

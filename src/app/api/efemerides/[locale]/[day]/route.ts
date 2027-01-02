@@ -1,4 +1,4 @@
-import { EFEMERIDES, getEfemeridesForDate } from "@/data/efemerides";
+import { EFEMERIDES, getEfemerides } from "@/data/efemerides";
 import type { Locale } from "@/lib/i18n/locale";
 
 // One JSON file per day and language, written at build time. Anything else
@@ -17,7 +17,5 @@ export async function GET(
   { params }: { params: Promise<{ locale: string; day: string }> },
 ) {
   const { locale, day } = await params;
-  // Noon in 2024, a leap year, so that 29 February exists
-  const date = new Date(`2024-${day}T12:00:00`);
-  return Response.json(getEfemeridesForDate(date, locale as Locale));
+  return Response.json(getEfemerides(day, locale as Locale));
 }

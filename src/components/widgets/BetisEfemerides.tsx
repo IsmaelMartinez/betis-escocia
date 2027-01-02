@@ -47,7 +47,7 @@ function EfemerideCard({ efemeride }: { efemeride: Efemeride }) {
           {label}
         </span>
         {efemeride.year > 0 && (
-          <span className="text-sm font-heading font-bold text-betis-oro">
+          <span className="text-sm font-heading font-bold text-tartan-purple">
             {efemeride.year}
           </span>
         )}
