@@ -18,8 +18,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/images/logo_no_texto.jpg",
-        width: 1200,
-        height: 630,
+        width: 400,
+        height: 378,
         alt: "Peña Bética Escocesa",
       },
     ],

@@ -59,7 +59,6 @@ describe("NextMatchCard", () => {
       "Real Betis – Sevilla FC",
     );
     expect(screen.getByText("Girona FC – Real Betis")).toBeInTheDocument();
-    // Without live=true the route answers from (empty) local data.
     expect(fetchMock).toHaveBeenCalledWith("/api/matches?type=upcoming");
   });
 

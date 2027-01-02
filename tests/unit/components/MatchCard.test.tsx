@@ -294,6 +294,7 @@ describe("convertFootballDataMatchToCardProps", () => {
   it("shows the date with 'Hora por confirmar' for a SCHEDULED match", () => {
     render(
       <MatchCard
+        id={1}
         opponent="Real Madrid"
         competition="LaLiga"
         isHome
@@ -309,6 +310,7 @@ describe("convertFootballDataMatchToCardProps", () => {
   it("shows the kick-off time once it is set (TIMED)", () => {
     render(
       <MatchCard
+        id={1}
         opponent="Real Madrid"
         competition="LaLiga"
         isHome
@@ -323,6 +325,7 @@ describe("convertFootballDataMatchToCardProps", () => {
   it("shows summer kick-offs in Scottish time", () => {
     render(
       <MatchCard
+        id={1}
         opponent="Real Madrid"
         competition="LaLiga"
         isHome

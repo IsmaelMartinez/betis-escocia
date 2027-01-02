@@ -154,6 +154,7 @@ All routes are anonymous; there is no auth context.
 - jsdom environment for React components.
 - v8 coverage; thresholds are set in `vitest.config.ts`.
 - Global setup in `tests/setup.ts`.
+- `npm run type-check` covers `tests/` too.
 
 ### Mocking external data
 

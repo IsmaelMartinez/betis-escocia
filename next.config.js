@@ -123,7 +123,6 @@ const nextConfig = {
   // Security improvements
   poweredByHeader: false,
   reactStrictMode: true,
-  // Performance optimizations
   // Only enable source maps in production if needed for debugging
   productionBrowserSourceMaps: false,
   experimental: {

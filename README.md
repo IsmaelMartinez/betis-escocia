@@ -42,10 +42,10 @@ No authentication and no admin surface. The site is a static public page; match 
 
 - Match listing and individual match pages (`/partidos`)
 - La Liga standings (`/clasificacion`)
-- About the peña (`/nosotros`)
-- Joining and visiting info (`/unete`)
-- Historic Betis players (`/jugadores-historicos`)
-- Joaquín easter egg (`/joaquin`)
+- About the peña and how to join (`/la-pena`)
+- The peña's story, Betis legends and Joaquín (`/historia`)
+- Guide for visiting béticos (`/visita`)
+- All of the above in English under `/en`
 - Daily Betis "efemérides" on the homepage
 
 ## Documentation

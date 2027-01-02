@@ -70,10 +70,7 @@ export default function AllMatches({ className = "" }: AllMatchesProps) {
             (payload.matches ?? []).map(convertFootballDataMatchToCardProps),
           );
         })
-        .catch((err) => {
-          console.error("Error fetching matches:", err);
-          setFailed(true);
-        })
+        .catch(() => setFailed(true))
         .finally(() => setIsLoading(false)),
     [],
   );

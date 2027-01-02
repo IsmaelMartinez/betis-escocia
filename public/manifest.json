@@ -14,67 +14,9 @@
   "icons": [
     {
       "src": "/images/logo_no_texto.jpg",
-      "sizes": "72x72",
+      "sizes": "400x378",
       "type": "image/jpeg",
       "purpose": "any"
-    },
-    {
-      "src": "/images/logo_no_texto.jpg",
-      "sizes": "96x96",
-      "type": "image/jpeg",
-      "purpose": "any"
-    },
-    {
-      "src": "/images/logo_no_texto.jpg",
-      "sizes": "128x128",
-      "type": "image/jpeg",
-      "purpose": "any"
-    },
-    {
-      "src": "/images/logo_no_texto.jpg",
-      "sizes": "144x144",
-      "type": "image/jpeg",
-      "purpose": "any"
-    },
-    {
-      "src": "/images/logo_no_texto.jpg",
-      "sizes": "152x152",
-      "type": "image/jpeg",
-      "purpose": "any"
-    },
-    {
-      "src": "/images/logo_no_texto.jpg",
-      "sizes": "192x192",
-      "type": "image/jpeg",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "/images/logo_no_texto.jpg",
-      "sizes": "384x384",
-      "type": "image/jpeg",
-      "purpose": "any"
-    },
-    {
-      "src": "/images/logo_no_texto.jpg",
-      "sizes": "512x512",
-      "type": "image/jpeg",
-      "purpose": "any maskable"
-    }
-  ],
-  "screenshots": [
-    {
-      "src": "/images/logo_no_texto.jpg",
-      "sizes": "1280x720",
-      "type": "image/jpeg",
-      "form_factor": "wide",
-      "label": "Página principal de la Peña Bética Escocesa"
-    },
-    {
-      "src": "/images/logo_no_texto.jpg",
-      "sizes": "750x1334",
-      "type": "image/jpeg",
-      "form_factor": "narrow",
-      "label": "Vista móvil de la Peña Bética Escocesa"
     }
   ],
   "shortcuts": [
@@ -86,7 +28,7 @@
       "icons": [
         {
           "src": "/images/logo_no_texto.jpg",
-          "sizes": "192x192",
+          "sizes": "400x378",
           "type": "image/jpeg"
         }
       ]
@@ -99,7 +41,7 @@
       "icons": [
         {
           "src": "/images/logo_no_texto.jpg",
-          "sizes": "192x192",
+          "sizes": "400x378",
           "type": "image/jpeg"
         }
       ]
