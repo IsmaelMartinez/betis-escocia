@@ -5,8 +5,8 @@ import { useOnlineStatus } from "@/hooks/useOnlineStatus";
 import { useLocale } from "@/lib/i18n/useLocale";
 
 const TEXT = {
-  es: "Sin conexión a internet - Mostrando información guardada",
-  en: "No internet connection - Showing saved information",
+  es: "Sin conexión a internet",
+  en: "No internet connection",
 };
 
 interface OfflineMessageProps {
@@ -39,10 +39,8 @@ export function OfflineMessage({ isOnline }: OfflineMessageProps) {
   );
 }
 
-export function OfflineDetector() {
+export default function OfflineDetector() {
   const isOnline = useOnlineStatus();
 
   return <OfflineMessage isOnline={isOnline} />;
 }
-
-export default OfflineDetector;

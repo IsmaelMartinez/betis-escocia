@@ -39,10 +39,10 @@ Pre-commit hooks (ESLint, Prettier, type-check) run through Lefthook. They are i
 ## Architecture
 
 - **Next.js 16 App Router** with React 19 and TypeScript.
-- **Static pages**: `/`, `/nosotros`, `/unete`, `/jugadores-historicos`, `/joaquin` and `/partidos`. The match widgets on these pages are client components that fetch from `/api/matches` and `/api/standings`.
+- **Pages**: `/`, `/partidos`, `/la-pena`, `/historia` and `/visita`, plus their English versions under `/en`. The match widgets on these pages are client components that fetch from `/api/matches` and `/api/standings`.
 - **Dynamic pages**: `/clasificacion` reads the table through `src/lib/standings/cachedStandings.ts`. `/partidos/[matchId]` looks the match up through `src/lib/matches/cachedMatches.ts`.
 - **API routes**: `/api/matches` and `/api/standings` use the `createApiHandler` wrapper. Upstream calls are cached with `unstable_cache`: standings for 1 h in `src/lib/standings/cachedStandings.ts`, match lists for 30 min and the match-page lookup for 10 min in `src/lib/matches/cachedMatches.ts`.
-- **Static content** lives in `src/data/` as TypeScript constants (`leyendas`, `efemerides`).
+- **Static content** lives in `src/data/` as TypeScript constants (`pena-historia`, `leyendas`, `joaquin`, `efemerides`).
 - **No authentication and no admin surface.**
 
 ## Code Patterns
