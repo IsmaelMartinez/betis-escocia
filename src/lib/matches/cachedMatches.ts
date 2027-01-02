@@ -37,6 +37,9 @@ const fetchSeason = unstable_cache(
         log.warn("Season not included in the Football-Data plan", { season });
         return [];
       }
+      // Logged here because callers may not see it: a lookup can succeed
+      // from the other season, and Next refreshes the cache in the background.
+      log.error("Season request failed", error, { season });
       throw error;
     }
   },

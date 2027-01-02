@@ -91,6 +91,12 @@ describe("cached matches", () => {
     seasons["2025"] = 500;
 
     expect((await getCachedMatchById(1))?.id).toBe(1);
+    // The page works, but the failed season must not go unnoticed.
+    expect(console.error).toHaveBeenCalledWith(
+      "Season request failed",
+      expect.any(Error),
+      { season: 2025 },
+    );
     await expect(getCachedMatchById(9)).rejects.toThrow("500");
   });
 });
