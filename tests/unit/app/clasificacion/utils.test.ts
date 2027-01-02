@@ -154,11 +154,11 @@ describe("Clasificacion Utils", () => {
 
   describe("getFormResultStyle", () => {
     it("should return win style for W", () => {
-      expect(getFormResultStyle("W")).toBe("bg-betis-verde text-white");
+      expect(getFormResultStyle("W")).toBe("bg-tartan-green text-white");
     });
 
     it("should return draw style for D", () => {
-      expect(getFormResultStyle("D")).toBe("bg-betis-oro text-white");
+      expect(getFormResultStyle("D")).toBe("bg-betis-oro text-tartan-navy");
     });
 
     it("should return loss style for L", () => {
@@ -202,8 +202,8 @@ describe("Clasificacion Utils", () => {
       expect(form).toEqual(["W", "D", "L", "W", "W"]);
 
       // Check form result styles
-      expect(getFormResultStyle(form[0])).toBe("bg-betis-verde text-white"); // W
-      expect(getFormResultStyle(form[1])).toBe("bg-betis-oro text-white"); // D
+      expect(getFormResultStyle(form[0])).toBe("bg-tartan-green text-white"); // W
+      expect(getFormResultStyle(form[1])).toBe("bg-betis-oro text-tartan-navy"); // D
       expect(getFormResultStyle(form[2])).toBe("bg-red-500 text-white"); // L
     });
 

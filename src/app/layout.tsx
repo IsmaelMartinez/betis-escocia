@@ -66,22 +66,8 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: [
-      { url: "/images/logo_no_texto.jpg", sizes: "32x32", type: "image/jpeg" },
-      {
-        url: "/images/logo_no_texto.jpg",
-        sizes: "192x192",
-        type: "image/jpeg",
-      },
-    ],
-    apple: [
-      {
-        url: "/images/logo_no_texto.jpg",
-        sizes: "180x180",
-        type: "image/jpeg",
-      },
-    ],
-    shortcut: "/images/logo_no_texto.jpg",
+    icon: "/images/logo_no_texto.jpg",
+    apple: "/images/logo_no_texto.jpg",
   },
   manifest: "/manifest.json",
   openGraph: {
@@ -95,8 +81,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/images/logo_no_texto.jpg",
-        width: 1200,
-        height: 630,
+        width: 400,
+        height: 378,
         alt: "Peña Bética Escocesa - No busques más que no hay",
       },
     ],

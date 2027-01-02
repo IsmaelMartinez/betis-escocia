@@ -308,11 +308,11 @@ describe("Clasificacion Page Helper Functions", () => {
 
   describe("getFormResultStyle function", () => {
     it("returns correct styles for wins", () => {
-      expect(getFormResultStyle("W")).toBe("bg-betis-verde text-white");
+      expect(getFormResultStyle("W")).toBe("bg-tartan-green text-white");
     });
 
     it("returns correct styles for draws", () => {
-      expect(getFormResultStyle("D")).toBe("bg-betis-oro text-white");
+      expect(getFormResultStyle("D")).toBe("bg-betis-oro text-tartan-navy");
     });
 
     it("returns correct styles for losses", () => {
