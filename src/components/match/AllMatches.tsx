@@ -159,7 +159,7 @@ export default function AllMatches({ className = "" }: AllMatchesProps) {
               setFailed(false);
               void fetchAllMatches();
             }}
-            className="bg-betis-verde hover:bg-betis-verde-dark text-white px-4 py-2 rounded-md font-medium transition-colors"
+            className="bg-tartan-green hover:bg-betis-verde-dark text-white px-4 py-2 rounded-md font-medium transition-colors"
           >
             {t.retry}
           </button>
@@ -192,7 +192,7 @@ export default function AllMatches({ className = "" }: AllMatchesProps) {
               }}
               className={`px-3 py-1 rounded-md text-sm font-medium transition-colors ${
                 filter === value
-                  ? "bg-betis-verde text-white"
+                  ? "bg-tartan-green text-white"
                   : "bg-gray-200 text-gray-700 hover:bg-gray-300"
               }`}
             >
@@ -210,7 +210,7 @@ export default function AllMatches({ className = "" }: AllMatchesProps) {
               }}
               className={`px-3 py-1 rounded-md text-sm font-medium transition-colors ${
                 competitionFilter === "all"
-                  ? "bg-betis-verde text-white"
+                  ? "bg-tartan-green text-white"
                   : "bg-gray-200 text-gray-700 hover:bg-gray-300"
               }`}
             >
@@ -225,7 +225,7 @@ export default function AllMatches({ className = "" }: AllMatchesProps) {
                 }}
                 className={`px-3 py-1 rounded-md text-sm font-medium transition-colors ${
                   competitionFilter === competition
-                    ? "bg-betis-verde text-white"
+                    ? "bg-tartan-green text-white"
                     : "bg-gray-200 text-gray-700 hover:bg-gray-300"
                 }`}
               >

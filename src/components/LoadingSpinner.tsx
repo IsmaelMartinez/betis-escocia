@@ -30,7 +30,7 @@ export default function LoadingSpinner({
   return (
     <div className={`flex flex-col items-center justify-center ${className}`}>
       <div
-        className={`${sizeClasses[size]} animate-spin rounded-full border-4 border-gray-300 border-t-betis-green`}
+        className={`${sizeClasses[size]} animate-spin rounded-full border-4 border-gray-300 border-t-betis-verde`}
         aria-label={text}
       />
       {text && <p className="mt-2 text-sm text-gray-600">{text}</p>}

@@ -52,9 +52,9 @@ Pre-commit hooks run before each commit: ESLint, Prettier, TypeScript. They inst
 
 ```
 src/
-├── app/                 # Next.js App Router (pages & two API routes)
+├── app/                 # Next.js App Router (pages & API routes)
 ├── components/          # Reusable React components
-├── data/                # Static content (pena-historia, the peña's story; leyendas and joaquin, one line per entry with both languages; efemérides, add new dates to efemerides.more.ts: real dates, told as jokes in the style of La Hora Chanante, and only happy, silly or football things, never disasters or sadness; battles and old Scottish history are fine if the joke is funny enough)
+├── data/                # Static content (pena-historia, the peña's story; leyendas and joaquin, one line per entry with both languages; efemérides, add new dates to efemerides.ts, both languages side by side: real dates, told as jokes in the style of La Hora Chanante, and only happy, silly or football things, never disasters or sadness; battles and old Scottish history are fine if the joke is funny enough)
 ├── lib/                 # Utilities, constants, the API handler wrapper
 ├── services/            # Football-Data.org requests (plain fetch functions)
 └── types/               # TypeScript type definitions
@@ -70,9 +70,10 @@ e2e/                     # Playwright E2E tests (all public-route)
 ### Routes
 
 - Public pages: `/` (next match first), `/partidos`, `/partidos/[matchId]`, `/clasificacion`, `/la-pena` (who we are + how to join), `/historia` (the peña's own story, from `src/data/pena-historia.ts`, with a source for each chapter where there is one; the Betis legends and Joaquín stay in closed `<details>` at the end, because the peña asked not to see them when the page opens), `/visita` (guide for visiting béticos) and the same pages in English under `/en` (see Languages). The four menu sections are Partidos, Clasificación, La Peña and Historia (`navItems()` in `src/lib/constants/pena.ts`, which also holds the address, socials and join steps).
-- Languages: Spanish has no prefix, English is under `/en` (`/en/matches`, `/en/matches/[matchId]`, `/en/table`, `/en/club`, `/en/history`, `/en/visit`). `ROUTES` in `src/lib/i18n/locale.ts` pairs the addresses, and the ES/EN toggle in the header (`LanguageToggle`) uses it to stay on the same page. Route files only set metadata and render a shared view from `src/components/pages/` with a `locale`; client components call `useLocale()`. Texts sit in a `TEXT = { es, en }` object in each component, and long content in `src/data/*.en.ts`. Any new text or page needs both languages, and internal links must use `ROUTES`, never a literal path.
+- Languages: Spanish has no prefix, English is under `/en` (`/en/matches`, `/en/matches/[matchId]`, `/en/table`, `/en/club`, `/en/history`, `/en/visit`). `ROUTES` in `src/lib/i18n/locale.ts` pairs the addresses, and the ES/EN toggle in the header (`LanguageToggle`) uses it to stay on the same page. Route files only set metadata and render a shared view from `src/components/pages/` with a `locale`; client components call `useLocale()`. Texts sit in a `TEXT = { es, en }` object in each component, and long content in `src/data/`, both languages side by side. Any new text or page needs both languages, and internal links must use `ROUTES`, never a literal path.
 - Old addresses redirect permanently (`redirects()` in `next.config.js`): `/nosotros` → `/la-pena`, `/unete` → `/la-pena#unete`, `/jugadores-historicos` → `/historia#leyendas`, `/joaquin` → `/historia#joaquin`.
 - API: `/api/matches` (`type` = `all`, `upcoming` or `recent`) and `/api/standings`. Both set `dynamic = "force-dynamic"` and cache the upstream calls with `unstable_cache`: `/api/standings` through `src/lib/standings/cachedStandings.ts` (1 h, tag `la-liga-standings`), `/api/matches` through `src/lib/matches/cachedMatches.ts` (10 min per season, tag `betis-matches`). Lists and `/partidos/[matchId]` share that cache (current and previous season; Next keeps one copy for the route and one for the pages). An upstream failure is a 500, never an empty list; a 403 for the previous season (not in the free plan) counts as no matches. The match page only looks ids up among those fixtures, never requesting `/matches/{id}`, so guessing ids costs no per-id upstream request. Its lookup runs with no Suspense boundary above it so an unknown id is a real 404. The `/clasificacion` page reads the same cached standings as `/api/standings`.
+- `/api/efemerides/[locale]/[day]` (`es`/`en`, `MM-DD`): «Tal día como hoy», one JSON file per day and language written at build time, unknown ones 404. `BetisEfemerides` fetches the visitor's day, so the home page stays static and client code must never import `src/data/efemerides.ts` (types and category labels are in `src/lib/efemerides.ts`).
 - `/votacion` and everything under it redirect to `/`: the redesign vote is over and its pages and API were removed. Its result is recorded in `docs/redesign/README.md`.
 - `/sitemap.xml` is generated by `src/app/sitemap.ts`
 
@@ -85,41 +86,11 @@ The peña voted for the "Tartán bético" design in December 2026. Build new UI 
 - Colours: `tartan-blue` (#0065bd, saltire blue: header, section heads), `tartan-green` (#007f40, Betis green darkened for 4.5:1 text contrast: primary buttons, active nav, Betis row; the `.bg-tartan` pattern keeps the vivid #00954c), `tartan-purple` (#6b2c91, thistle: eyebrows, highlight bands), `tartan-navy` (#0e1b3d: text, footer), `tartan-page` (#f2f5fb: page background), `tartan-muted` (#4b5a7a: secondary text). Use them as Tailwind classes, e.g. `bg-tartan-blue`, `text-tartan-muted`.
 - One tartan treatment: `.bg-tartan` (and `.bg-saltire` for the flag band) as a frame only (header strip, page hero band, footer strip). Never put running text on it: titles sit on white cards (`PageHeader`).
 - No decorative layers: no `pattern-*` overlays, glows or hero-fusion gradients. The one exception is seasonal: from 1 December to 6 January `SeasonalBanner` shows a greeting (dates in `src/lib/seasonal.ts`) with light snow, plus fireworks on 31 December and 1 January. Visitors can switch the effects off for two days, and they never run with `prefers-reduced-motion`.
-- Two typefaces: Oswald (`font-display`) for headings, Source Sans 3 for everything else. `font-accent` now maps to the body face.
+- Two typefaces: Oswald (`font-display`) for headings, Source Sans 3 (set on `body`) for everything else.
 
-The older brand colours below still exist and remain valid for existing components.
+The Betis and Scotland colours (`betis-verde`, `-dark`, `-light`, `-pale`, `betis-oro`, `betis-negro`, `scotland-navy`, `scotland-blue`) remain valid. All colours are `@theme` tokens in `globals.css`, so `hover:` and `/20` variants work; do not hand-write colour classes, which would override them.
 
-**Never use generic Tailwind greens.** Always use branded color classes.
-
-### Brand Colors
-
-- **Primary Green**: `bg-betis-verde` (not `bg-green-600`)
-- **Dark Green**: `bg-betis-verde-dark` (not `bg-green-700`)
-- **Light Green**: `bg-betis-verde-light` (not `bg-green-100`)
-- **Pale Green**: `bg-betis-verde-pale` (not `bg-green-50`)
-- **Gold Accent**: `bg-betis-oro` (not `bg-yellow-400`)
-- **Scottish Navy**: `bg-scotland-navy` (for footer/dark sections)
-
-### Color Migration Reference
-
-| DON'T USE                     | USE INSTEAD                                     |
-| ----------------------------- | ----------------------------------------------- |
-| `bg-green-50/100`             | `bg-betis-verde-pale/light`                     |
-| `bg-green-500/600`            | `bg-betis-verde`                                |
-| `bg-green-700`                | `bg-betis-verde-dark`                           |
-| `text-green-*`                | `text-betis-verde` or `text-betis-verde-dark`   |
-| `text-green-400` (on dark bg) | `text-betis-oro`                                |
-| `hover:bg-green-700`          | `hover:bg-betis-verde-dark`                     |
-| `border-green-*`              | `border-betis-verde` or `border-betis-verde/20` |
-
-### CSS Variables (defined in `globals.css`)
-
-```css
---betis-verde: #048d47 /* Authentic Betis green */ --betis-verde-dark: #036b38
-  /* Hover states, headers */ --betis-verde-light: #e8f5ed
-  /* Light backgrounds */ --betis-oro: #d4af37 /* Gold highlights, CTAs */
-  --scotland-navy: #0b1426 /* Footer, dark sections */;
-```
+**Never use generic Tailwind greens.** White text goes on `bg-tartan-green` or `bg-betis-verde-dark`, not `bg-betis-verde` (4.28:1, below AA). `text-betis-verde` is the darker `#036b38` for the same reason.
 
 ### Mobile-First Design
 

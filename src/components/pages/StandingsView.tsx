@@ -191,7 +191,7 @@ function StandingsUnavailable({ locale }: { locale: Locale }) {
           <p className="font-body text-gray-700 mb-6">{t.unavailableText}</p>
           <Link
             href={ROUTES.matches[locale]}
-            className="inline-block bg-betis-verde hover:bg-betis-verde-dark text-white font-heading font-semibold px-6 py-3 rounded-xl transition-colors"
+            className="inline-block bg-tartan-green hover:bg-betis-verde-dark text-white font-heading font-semibold px-6 py-3 rounded-xl transition-colors"
           >
             {t.viewMatches}
           </Link>

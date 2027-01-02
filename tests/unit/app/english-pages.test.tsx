@@ -43,15 +43,24 @@ const row = (position: number, id: number) => ({
   form: "W,D,L",
 });
 
+const efemeride = {
+  year: 1935,
+  title: "Betis win the league",
+  description: "A very serious narrator says so.",
+  category: "titulo",
+};
+
 beforeEach(() => {
   vi.stubGlobal(
     "fetch",
     vi.fn(async (url: string) => ({
       ok: true,
-      json: async () =>
-        url.includes("standings")
+      json: async () => {
+        if (url.includes("efemerides")) return [efemeride];
+        return url.includes("standings")
           ? { standings: { table: [row(4, 1), row(5, 90), row(6, 2)] } }
-          : { matches: [match(1, "TIMED"), match(2, "SCHEDULED")] },
+          : { matches: [match(1, "TIMED"), match(2, "SCHEDULED")] };
+      },
     })),
   );
 });
