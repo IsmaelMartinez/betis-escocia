@@ -67,7 +67,7 @@ jobs:
     name: Check Betis matches
     runs-on: ubuntu-latest
     env:
-      URL: https://betis-escocia.vercel.app/api/matches?type=recent
+      URL: https://rbetisescocia.com/api/matches?type=recent
     steps:
       - name: Request /api/matches
         run: |
