@@ -8,8 +8,8 @@ vi.mock("@/components/home/NextMatchCard", () => ({
 vi.mock("@/components/home/StandingsSnippet", () => ({
   default: () => <div data-testid="standings" />,
 }));
-vi.mock("next/dynamic", () => ({
-  default: () => () => <div data-testid="efemerides" />,
+vi.mock("@/components/widgets/BetisEfemerides", () => ({
+  default: () => <div data-testid="efemerides" />,
 }));
 
 describe("Home page", () => {

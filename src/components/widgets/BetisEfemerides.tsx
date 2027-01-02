@@ -1,12 +1,12 @@
 "use client";
 
-import { useMemo, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import {
-  getEfemeridesForDate,
+  dayKey,
   getCategoryEmoji,
   getCategoryLabel,
   type Efemeride,
-} from "@/data/efemerides";
+} from "@/lib/efemerides";
 import type { Locale } from "@/lib/i18n/locale";
 import { useLocale } from "@/lib/i18n/useLocale";
 
@@ -70,7 +70,7 @@ export default function BetisEfemerides() {
   const locale = useLocale();
   const t = TEXT[locale];
   // The page is prerendered, so "today" must come from the visitor's browser.
-  // The server snapshot is empty, which renders nothing until hydration.
+  // The server snapshot is empty, which shows the placeholder until hydration.
   const todayKey = useSyncExternalStore(
     subscribeToNothing,
     () => new Date().toDateString(),
@@ -80,11 +80,30 @@ export default function BetisEfemerides() {
     () => (todayKey ? new Date(todayKey) : null),
     [todayKey],
   );
-  const efemerides = useMemo<Efemeride[]>(
-    () => (today ? getEfemeridesForDate(today, locale) : []),
-    [today, locale],
-  );
-  const dateStr = today ? formatDay(today, locale) : "";
+  const url = today ? `/api/efemerides/${locale}/${dayKey(today)}` : "";
+  // Kept with its address, so another day or language never shows stale text
+  const [loaded, setLoaded] = useState<{
+    url: string;
+    efemerides: Efemeride[];
+  }>();
+
+  useEffect(() => {
+    if (!url) return;
+    const controller = new AbortController();
+    fetch(url, { signal: controller.signal })
+      .then((res) => (res.ok ? res.json() : []))
+      .catch(() => [])
+      .then((efemerides: Efemeride[]) => {
+        if (!controller.signal.aborted) setLoaded({ url, efemerides });
+      });
+    return () => controller.abort();
+  }, [url]);
+
+  const efemerides = loaded?.url === url ? loaded?.efemerides : undefined;
+
+  if (!today || !efemerides) {
+    return <div className="h-48 animate-pulse rounded-lg bg-white shadow-sm" />;
+  }
 
   if (efemerides.length === 0) {
     return null;
@@ -103,7 +122,7 @@ export default function BetisEfemerides() {
             <h2 className="font-display text-xl font-bold uppercase text-white">
               {t.title}
             </h2>
-            <p className="text-sm text-white/90">{dateStr}</p>
+            <p className="text-sm text-white/90">{formatDay(today, locale)}</p>
           </div>
           <div className="text-3xl sm:text-4xl" aria-hidden="true">
             📜
