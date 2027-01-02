@@ -1,19 +1,10 @@
 import Link from "next/link";
-import dynamic from "next/dynamic";
 import Thistle from "@/components/Thistle";
 import NextMatchCard from "@/components/home/NextMatchCard";
 import StandingsSnippet from "@/components/home/StandingsSnippet";
+import BetisEfemerides from "@/components/widgets/BetisEfemerides";
 import { INSTAGRAM, PUB } from "@/lib/constants/pena";
 import { ROUTES, type Locale } from "@/lib/i18n/locale";
-
-const BetisEfemerides = dynamic(
-  () => import("@/components/widgets/BetisEfemerides"),
-  {
-    loading: () => (
-      <div className="h-48 animate-pulse rounded-lg bg-white shadow-sm" />
-    ),
-  },
-);
 
 const TEXT = {
   es: {
