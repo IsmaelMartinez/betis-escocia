@@ -63,9 +63,7 @@ Call the route handler directly. `createApiHandler` validates query parameters w
 import { NextRequest } from "next/server";
 import { GET } from "@/app/api/matches/route";
 
-const request = new NextRequest(
-  "http://localhost:3000/api/matches?type=all&live=true",
-);
+const request = new NextRequest("http://localhost:3000/api/matches?type=all");
 const response = await GET(request);
 const data = await response.json();
 
@@ -73,7 +71,7 @@ expect(response.status).toBe(200);
 expect(data.matches).toBeInstanceOf(Array);
 ```
 
-Mock `FootballDataService` and `next/cache` so tests do not hit the live API or the Next.js cache. See `tests/integration/api/matches-comprehensive.test.ts` for a working example.
+Stub `fetch` and mock `next/cache` so tests do not hit the live API or the Next.js cache. See `tests/integration/api/matches.test.ts` for a working example.
 
 ## Type-checking
 

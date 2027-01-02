@@ -6,18 +6,10 @@ Accepted
 
 ## Libraries Chosen
 
-### Date Handling: date-fns
+### Dates and HTTP: no library
 
-- **Why**: Modular, tree-shakeable, immutable, TypeScript support
-- **Usage**: Import only needed functions
-- **Rejected**: Moment.js (large), Luxon (heavier than needed)
-
-```typescript
-import { format, formatDistanceToNow } from "date-fns";
-import { es } from "date-fns/locale";
-
-format(date, "dd MMM yyyy", { locale: es });
-```
+- **Why**: native `Date`, `Intl.DateTimeFormat` and `fetch` cover what the site needs
+- **Removed**: date-fns, axios and axios-rate-limit (January 2027)
 
 ### Validation: Zod
 
@@ -27,12 +19,6 @@ format(date, "dd MMM yyyy", { locale: es });
 ```typescript
 import { z } from "zod";
 const matchesQuerySchema = z.object({
-  type: z
-    .enum(["all", "upcoming", "recent", "conference", "friendlies"])
-    .default("all"),
-  live: z
-    .string()
-    .default("false")
-    .transform((val) => val === "true"),
+  type: z.enum(["all", "upcoming", "recent"]).default("all"),
 });
 ```

@@ -16,9 +16,8 @@ vi.mock("next/cache", () => ({
 
 const getLaLigaStandings = vi.hoisted(() => vi.fn());
 vi.mock("@/services/footballDataService", () => ({
-  FootballDataService: class {
-    getLaLigaStandings = getLaLigaStandings;
-  },
+  fetchLaLigaStandings: getLaLigaStandings,
+  getCurrentFootballSeason: () => 2026,
 }));
 
 vi.mock("@/lib/utils/logger", () => ({
@@ -55,20 +54,11 @@ describe("getCachedStandings", () => {
     expect(Number.isNaN(Date.parse(result.lastUpdated))).toBe(false);
   });
 
-  it.each([
-    [
-      "an empty table, which is how the service reports a failure",
-      { table: [] },
-    ],
-    ["nothing", null],
-  ])(
-    "throws when the upstream returns %s, so it is not cached",
-    async (_label, response) => {
-      getLaLigaStandings.mockResolvedValue(response);
+  it("throws on an empty table, so it is not cached", async () => {
+    getLaLigaStandings.mockResolvedValue({ table: [] });
 
-      await expect(getCachedStandings()).rejects.toThrow(
-        "No se pudieron obtener las clasificaciones",
-      );
-    },
-  );
+    await expect(getCachedStandings()).rejects.toThrow(
+      "No se pudieron obtener las clasificaciones",
+    );
+  });
 });

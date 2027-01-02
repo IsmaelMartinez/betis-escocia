@@ -9,6 +9,7 @@ import {
   matchDate,
   matchTime,
 } from "@/lib/matches/kickoff";
+import { REAL_BETIS_TEAM_ID } from "@/lib/constants/team";
 import { useLocale } from "@/lib/i18n/useLocale";
 
 const TEXT = {
@@ -52,7 +53,7 @@ export default function ShareMatch({ match, opponent }: ShareMatchProps) {
 
     if (homeScore === null || awayScore === null) return null;
 
-    const isBetisHome = match.homeTeam.id === 90;
+    const isBetisHome = match.homeTeam.id === REAL_BETIS_TEAM_ID;
     return isBetisHome
       ? `${homeScore} - ${awayScore}`
       : `${awayScore} - ${homeScore}`;

@@ -1,36 +1,33 @@
-import axios, { AxiosInstance } from "axios";
-import rateLimit from "axios-rate-limit";
 import type { Match } from "@/types/match";
-import { getYear, isAfter, isBefore, compareDesc, compareAsc } from "date-fns";
-import { log } from "@/lib/utils/logger";
 import { REAL_BETIS_TEAM_ID } from "@/lib/constants/team";
 
-const API_KEY = process.env.FOOTBALL_DATA_API_KEY;
+/**
+ * Requests to Football-Data.org. Every failure throws: callers decide what a
+ * visitor sees, and nothing failed is ever cached as data.
+ */
 const BASE_URL =
   process.env.FOOTBALL_DATA_API_URL || "https://api.football-data.org/v4";
+/** Below the 10 s the API routes are allowed to run. */
+const TIMEOUT_MS = 8000;
 
-export { REAL_BETIS_TEAM_ID };
-export const LALIGA_COMPETITION_ID = "PD";
-
-// Helper function to determine current football season
-// Football seasons run from August to May/June
-// The API expects the START year of the season (e.g., 2025 for 2025-2026 season)
-export function getCurrentFootballSeason(): number {
-  const now = new Date();
-  const currentYear = getYear(now);
-  const currentMonth = now.getMonth(); // 0-indexed: 0=Jan, 7=Aug
-
-  // If we're in Jan-July, we're in the season that STARTED in the previous calendar year
-  // If we're in Aug-Dec, we're in the season that STARTS in the current calendar year
-  if (currentMonth < 7) {
-    // January (0) through July (6) -> use previous year as the season START year
-    return currentYear - 1;
+export class FootballDataError extends Error {
+  constructor(
+    readonly status: number,
+    path: string,
+  ) {
+    super(`Football-Data.org answered ${status} for ${path}`);
+    this.name = "FootballDataError";
   }
-  // August (7) through December (11) -> use current year as the season START year
-  return currentYear;
 }
 
-// Types
+/**
+ * The season's start year, which is what the API expects: 2026 for 2026-27.
+ * January to July belong to the season that started the year before.
+ */
+export function getCurrentFootballSeason(now = new Date()): number {
+  return now.getMonth() < 7 ? now.getFullYear() - 1 : now.getFullYear();
+}
+
 export interface StandingEntry {
   position: number;
   team: {
@@ -51,232 +48,34 @@ export interface StandingEntry {
   goalDifference: number;
 }
 
-// Create a rate-limited axios instance
-export class FootballDataService {
-  private http: AxiosInstance;
-
-  constructor(axiosInstance: AxiosInstance) {
-    this.http = rateLimit(axiosInstance, {
-      maxRequests: 10,
-      perMilliseconds: 60000,
-      maxRPS: 10,
-    });
-    this.http.defaults.headers.common["X-Auth-Token"] =
-      process.env.FOOTBALL_DATA_API_KEY;
-    this.http.defaults.headers.common["User-Agent"] = "Betis-Escocia-App/1.0";
-  }
-  async fetchRealBetisMatches(season: string): Promise<Match[]> {
-    // Use the same format as the working script
-    const url = `${BASE_URL}/teams/${REAL_BETIS_TEAM_ID}/matches?competitions=${LALIGA_COMPETITION_ID}&season=${season}`;
-
-    log.debug("Football-Data API request", {
-      url,
-      season,
-      teamId: REAL_BETIS_TEAM_ID,
-      competitionId: LALIGA_COMPETITION_ID,
-      hasApiKey: !!API_KEY,
-    });
-
-    try {
-      const response = await this.http.get(url);
-      log.debug("Football-Data API response", {
-        status: response.status,
-        matchCount: response.data.matches?.length || 0,
-      });
-      return response.data.matches;
-    } catch (error: unknown) {
-      if (error && typeof error === "object" && "response" in error) {
-        const axiosError = error as {
-          response?: { status?: number; statusText?: string; data?: unknown };
-          config?: { url?: string };
-        };
-        log.error(
-          "Football-Data API request failed",
-          error as unknown as Error,
-          {
-            status: axiosError.response?.status,
-            statusText: axiosError.response?.statusText,
-            url: axiosError.config?.url,
-            season,
-          },
-        );
-      } else {
-        log.error(
-          "Football-Data API request failed",
-          error as unknown as Error,
-          {
-            season,
-          },
-        );
-      }
-      throw error;
-    }
-  }
-
-  async fetchLaLigaStandings(
-    season: string,
-  ): Promise<{ table: StandingEntry[] }[]> {
-    const url = `${BASE_URL}/competitions/PD/standings?season=${season}`;
-    try {
-      const response = await this.http.get(url);
-      return response.data.standings;
-    } catch (error) {
-      log.error("Error fetching La Liga standings", error as Error, {
-        season,
-        url,
-      });
-      throw error;
-    }
-  }
-
-  async getBetisMatchesForSeasons(
-    seasons: string[],
-    limit: number = 50,
-  ): Promise<Match[]> {
-    const allMatches: Match[] = [];
-
-    for (const season of seasons) {
-      try {
-        const matches = await this.fetchRealBetisMatches(season);
-        allMatches.push(...matches);
-      } catch (error) {
-        log.error(
-          `Error fetching matches for season ${season}`,
-          error as Error,
-          { season },
-        );
-      }
-    }
-
-    return allMatches.slice(0, limit);
-  }
-
-  async getUpcomingBetisMatchesForCards(limit: number = 10): Promise<Match[]> {
-    const currentSeason = getCurrentFootballSeason();
-    const seasons = [currentSeason.toString()];
-
-    const allMatches = await this.getBetisMatchesForSeasons(seasons, 100);
-    const now = new Date();
-
-    return allMatches
-      .filter(
-        (match) =>
-          // A match being played is neither in the future nor finished, so
-          // without this it would be in no list until it ends.
-          match.status === "IN_PLAY" ||
-          match.status === "PAUSED" ||
-          isAfter(new Date(match.utcDate), now),
-      )
-      .sort((a, b) => compareAsc(new Date(a.utcDate), new Date(b.utcDate)))
-      .slice(0, limit);
-  }
-
-  async getRecentBetisResultsForCards(limit: number = 10): Promise<Match[]> {
-    const currentSeason = getCurrentFootballSeason();
-    const seasons = [
-      currentSeason.toString(),
-      (currentSeason - 1).toString(),
-      "2023",
-    ];
-
-    const allMatches = await this.getBetisMatchesForSeasons(seasons, 100);
-    const now = new Date();
-
-    return allMatches
-      .filter(
-        (match) =>
-          isBefore(new Date(match.utcDate), now) && match.status === "FINISHED",
-      )
-      .sort((a, b) => compareDesc(new Date(a.utcDate), new Date(b.utcDate)))
-      .slice(0, limit);
-  }
-
-  async getMatchById(matchId: number): Promise<Match | null> {
-    // First try to get the match directly by ID
-    try {
-      const url = `${BASE_URL}/matches/${matchId}`;
-      log.debug("Trying direct match API", { matchId, url });
-
-      const response = await this.http.get(url);
-      log.debug("Direct match API response", { status: response.status });
-
-      if (response.data && response.data.id === matchId) {
-        // Check if it's a Real Betis match
-        const isBetisMatch =
-          response.data.homeTeam.id === REAL_BETIS_TEAM_ID ||
-          response.data.awayTeam.id === REAL_BETIS_TEAM_ID;
-
-        if (isBetisMatch) {
-          log.info("Found Betis match", {
-            matchId,
-            homeTeam: response.data.homeTeam.name,
-            awayTeam: response.data.awayTeam.name,
-          });
-          return response.data;
-        }
-      }
-    } catch (error: unknown) {
-      if (error && typeof error === "object" && "response" in error) {
-        const axiosError = error as {
-          response?: { status?: number; data?: { message?: string } };
-          message?: string;
-        };
-        log.debug("Direct match API failed, trying fallback", {
-          matchId,
-          status: axiosError.response?.status,
-          message: axiosError.response?.data?.message || axiosError.message,
-        });
-      } else {
-        log.debug("Direct match API failed, trying fallback", {
-          matchId,
-          error,
-        });
-      }
-    }
-
-    // Fallback to searching through seasons
-    const currentSeason = getCurrentFootballSeason();
-    const seasons = [
-      currentSeason.toString(),
-      (currentSeason - 1).toString(),
-      "2023",
-    ];
-
-    const allMatches = await this.getBetisMatchesForSeasons(seasons, 200);
-
-    return allMatches.find((match) => match.id === matchId) || null;
-  }
-
-  async getLaLigaStandings(): Promise<{ table: StandingEntry[] }> {
-    const currentSeason = getCurrentFootballSeason();
-
-    const standings = await this.fetchLaLigaStandings(currentSeason.toString());
-
-    // The API returns standings in the format: { standings: [{ table: [...] }] }
-    // We want to return just the first table (regular season standings)
-    if (standings && standings.length > 0) {
-      return standings[0];
-    }
-
-    return { table: [] };
-  }
-
-  isHomeMatch(match: Match): boolean {
-    return match.homeTeam.id === REAL_BETIS_TEAM_ID;
-  }
-
-  getOpponent(match: Match): string {
-    return this.isHomeMatch(match) ? match.awayTeam.name : match.homeTeam.name;
-  }
-
-  getResult(match: Match): string {
-    if (match.score?.winner === "DRAW") return "Draw";
-    return (match.score?.winner === "HOME_TEAM" && this.isHomeMatch(match)) ||
-      (match.score?.winner === "AWAY_TEAM" && !this.isHomeMatch(match))
-      ? "Win"
-      : "Lose";
-  }
+async function request<T>(path: string): Promise<T> {
+  const response = await fetch(`${BASE_URL}${path}`, {
+    headers: {
+      "X-Auth-Token": process.env.FOOTBALL_DATA_API_KEY ?? "",
+      "User-Agent": "Betis-Escocia-App/1.0",
+    },
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+  });
+  if (!response.ok) throw new FootballDataError(response.status, path);
+  return (await response.json()) as T;
 }
 
-const footballDataService = new FootballDataService(axios.create());
-export default footballDataService;
+/** Betis's LaLiga fixtures for one season. */
+export async function fetchBetisMatches(season: number): Promise<Match[]> {
+  const path = `/teams/${REAL_BETIS_TEAM_ID}/matches?competitions=PD&season=${season}`;
+  const { matches } = await request<{ matches?: Match[] }>(path);
+  if (!Array.isArray(matches)) {
+    throw new Error(`Football-Data.org sent no match list for ${path}`);
+  }
+  return matches;
+}
+
+export async function fetchLaLigaStandings(
+  season: number,
+): Promise<{ table: StandingEntry[] }> {
+  const { standings } = await request<{
+    standings?: { table: StandingEntry[] }[];
+  }>(`/competitions/PD/standings?season=${season}`);
+  // The first table is the regular season one.
+  return standings?.[0] ?? { table: [] };
+}

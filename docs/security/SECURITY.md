@@ -20,7 +20,7 @@ Static assets (`/images/*`, `/_next/static/*`, `/fonts/*`) carry an immutable on
 
 ## Input validation
 
-- `/api/matches` accepts the query parameters `type` and `live`, validated by a Zod schema in the route through `createApiHandler` (`src/lib/api/apiUtils.ts`). `/api/standings` takes no input. Invalid input returns HTTP 400 with a Spanish error message. Unexpected errors return a generic HTTP 500, so internal error text never reaches the browser.
+- `/api/matches` accepts the query parameter `type`, validated by a Zod schema in the route through `createApiHandler` (`src/lib/api/apiUtils.ts`). `/api/standings` takes no input. Invalid input returns HTTP 400 with a Spanish error message. Unexpected errors return a generic HTTP 500, so internal error text never reaches the browser.
 - `/partidos/[matchId]` accepts only plain digits as the id and looks it up among the Betis fixtures already cached. It never requests `/matches/{id}` from upstream, so guessing ids costs at most the shared fixture-list refresh, not one request per id.
 
 ## Upstream API quota
