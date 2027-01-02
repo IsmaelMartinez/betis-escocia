@@ -194,7 +194,7 @@ const MatchCard: React.FC<MatchCardProps> = (props) => {
             <div className="text-right flex-1">
               <div className="flex items-center justify-end space-x-2">
                 <p
-                  className={`font-bold text-lg ${localTeam.isBetis ? "text-betis-green" : ""}`}
+                  className={`font-bold text-lg ${localTeam.isBetis ? "text-betis-verde" : ""}`}
                 >
                   {localTeam.name}
                 </p>
@@ -210,7 +210,7 @@ const MatchCard: React.FC<MatchCardProps> = (props) => {
             <div className="text-left flex-1">
               <div className="flex items-center justify-start space-x-2">
                 <p
-                  className={`font-bold text-lg ${visitorTeam.isBetis ? "text-betis-green" : ""}`}
+                  className={`font-bold text-lg ${visitorTeam.isBetis ? "text-betis-verde" : ""}`}
                 >
                   {visitorTeam.name}
                 </p>

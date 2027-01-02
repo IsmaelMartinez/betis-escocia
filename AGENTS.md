@@ -85,41 +85,11 @@ The peña voted for the "Tartán bético" design in December 2026. Build new UI 
 - Colours: `tartan-blue` (#0065bd, saltire blue: header, section heads), `tartan-green` (#007f40, Betis green darkened for 4.5:1 text contrast: primary buttons, active nav, Betis row; the `.bg-tartan` pattern keeps the vivid #00954c), `tartan-purple` (#6b2c91, thistle: eyebrows, highlight bands), `tartan-navy` (#0e1b3d: text, footer), `tartan-page` (#f2f5fb: page background), `tartan-muted` (#4b5a7a: secondary text). Use them as Tailwind classes, e.g. `bg-tartan-blue`, `text-tartan-muted`.
 - One tartan treatment: `.bg-tartan` (and `.bg-saltire` for the flag band) as a frame only (header strip, page hero band, footer strip). Never put running text on it: titles sit on white cards (`PageHeader`).
 - No decorative layers: no `pattern-*` overlays, glows or hero-fusion gradients. The one exception is seasonal: from 1 December to 6 January `SeasonalBanner` shows a greeting (dates in `src/lib/seasonal.ts`) with light snow, plus fireworks on 31 December and 1 January. Visitors can switch the effects off for two days, and they never run with `prefers-reduced-motion`.
-- Two typefaces: Oswald (`font-display`) for headings, Source Sans 3 for everything else. `font-accent` now maps to the body face.
+- Two typefaces: Oswald (`font-display`) for headings, Source Sans 3 (set on `body`) for everything else.
 
-The older brand colours below still exist and remain valid for existing components.
+The Betis and Scotland colours (`betis-verde`, `-dark`, `-light`, `-pale`, `betis-oro`, `betis-negro`, `scotland-navy`, `scotland-blue`) remain valid. All colours are `@theme` tokens in `globals.css`, so `hover:` and `/20` variants work; do not hand-write colour classes, which would override them.
 
-**Never use generic Tailwind greens.** Always use branded color classes.
-
-### Brand Colors
-
-- **Primary Green**: `bg-betis-verde` (not `bg-green-600`)
-- **Dark Green**: `bg-betis-verde-dark` (not `bg-green-700`)
-- **Light Green**: `bg-betis-verde-light` (not `bg-green-100`)
-- **Pale Green**: `bg-betis-verde-pale` (not `bg-green-50`)
-- **Gold Accent**: `bg-betis-oro` (not `bg-yellow-400`)
-- **Scottish Navy**: `bg-scotland-navy` (for footer/dark sections)
-
-### Color Migration Reference
-
-| DON'T USE                     | USE INSTEAD                                     |
-| ----------------------------- | ----------------------------------------------- |
-| `bg-green-50/100`             | `bg-betis-verde-pale/light`                     |
-| `bg-green-500/600`            | `bg-betis-verde`                                |
-| `bg-green-700`                | `bg-betis-verde-dark`                           |
-| `text-green-*`                | `text-betis-verde` or `text-betis-verde-dark`   |
-| `text-green-400` (on dark bg) | `text-betis-oro`                                |
-| `hover:bg-green-700`          | `hover:bg-betis-verde-dark`                     |
-| `border-green-*`              | `border-betis-verde` or `border-betis-verde/20` |
-
-### CSS Variables (defined in `globals.css`)
-
-```css
---betis-verde: #048d47 /* Authentic Betis green */ --betis-verde-dark: #036b38
-  /* Hover states, headers */ --betis-verde-light: #e8f5ed
-  /* Light backgrounds */ --betis-oro: #d4af37 /* Gold highlights, CTAs */
-  --scotland-navy: #0b1426 /* Footer, dark sections */;
-```
+**Never use generic Tailwind greens.** White text goes on `bg-tartan-green` or `bg-betis-verde-dark`, not `bg-betis-verde` (4.28:1, below AA). `text-betis-verde` is the darker `#036b38` for the same reason.
 
 ### Mobile-First Design
 

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Oswald, Source_Sans_3 } from "next/font/google";
+import { Oswald, Source_Sans_3 } from "next/font/google";
 import "./globals.css";
 import Layout from "@/components/layout/Layout";
 import OfflineDetector from "@/components/OfflineDetector";
@@ -9,33 +9,17 @@ const isVercel = process.env.VERCEL === "1";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
-// Core system fonts (fallbacks)
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-  display: "swap",
-  preload: true,
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-  display: "swap",
-  preload: true,
-});
-
-// Design System v2 fonts
 // Display font: Oswald - bold, condensed, perfect for sports/impact headlines
 const displayFont = Oswald({
-  variable: "--font-display",
+  variable: "--font-oswald",
   subsets: ["latin"],
   display: "swap",
   weight: ["400", "500", "600", "700"],
 });
 
-// Body/Heading font: Source Sans 3 - professional, readable, Spanish heritage
+// Body font: Source Sans 3 - professional, readable, Spanish heritage
 const bodyFont = Source_Sans_3({
-  variable: "--font-body",
+  variable: "--font-source-sans",
   subsets: ["latin", "latin-ext"],
   display: "swap",
   weight: ["400", "500", "600", "700"],
@@ -82,22 +66,8 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: [
-      { url: "/images/logo_no_texto.jpg", sizes: "32x32", type: "image/jpeg" },
-      {
-        url: "/images/logo_no_texto.jpg",
-        sizes: "192x192",
-        type: "image/jpeg",
-      },
-    ],
-    apple: [
-      {
-        url: "/images/logo_no_texto.jpg",
-        sizes: "180x180",
-        type: "image/jpeg",
-      },
-    ],
-    shortcut: "/images/logo_no_texto.jpg",
+    icon: "/images/logo_no_texto.jpg",
+    apple: "/images/logo_no_texto.jpg",
   },
   manifest: "/manifest.json",
   openGraph: {
@@ -111,8 +81,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/images/logo_no_texto.jpg",
-        width: 1200,
-        height: 630,
+        width: 400,
+        height: 378,
         alt: "Peña Bética Escocesa - No busques más que no hay",
       },
     ],
@@ -148,7 +118,7 @@ export default function RootLayout({
   return (
     <html lang="es">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${displayFont.variable} ${bodyFont.variable} antialiased`}
+        className={`${displayFont.variable} ${bodyFont.variable} antialiased`}
       >
         <OfflineDetector />
         <Layout>{children}</Layout>

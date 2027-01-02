@@ -72,7 +72,7 @@ describe("LoadingSpinner", () => {
         "rounded-full",
         "border-4",
         "border-gray-300",
-        "border-t-betis-green",
+        "border-t-betis-verde",
       );
     });
 
