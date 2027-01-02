@@ -1,5 +1,4 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import axios from "axios";
 
 vi.mock("next/server", () => {
   class MockNextRequest {
@@ -36,8 +35,6 @@ vi.mock("next/cache", () => ({
 
 import { NextRequest } from "next/server";
 
-vi.mock("axios");
-
 const standingsResult = {
   table: [
     {
@@ -72,11 +69,8 @@ const getLaLigaStandingsMock = vi.fn(() =>
 );
 
 vi.mock("@/services/footballDataService", () => ({
-  FootballDataService: class {
-    getLaLigaStandings() {
-      return getLaLigaStandingsMock();
-    }
-  },
+  fetchLaLigaStandings: () => getLaLigaStandingsMock(),
+  getCurrentFootballSeason: () => 2026,
 }));
 
 vi.mock("@/lib/utils/logger", () => ({
@@ -88,12 +82,9 @@ vi.mock("@/lib/utils/logger", () => ({
 }));
 
 describe("Standings API", () => {
-  const mockAxios = vi.mocked(axios);
-
   beforeEach(() => {
     getLaLigaStandingsMock.mockReset();
     getLaLigaStandingsMock.mockResolvedValue(standingsResult as never);
-    mockAxios.create = vi.fn(() => ({}) as never);
   });
 
   describe("GET /api/standings", () => {
@@ -111,7 +102,7 @@ describe("Standings API", () => {
     });
 
     it("returns a generic 500 when the upstream API returns no standings", async () => {
-      getLaLigaStandingsMock.mockResolvedValue(null as never);
+      getLaLigaStandingsMock.mockResolvedValue({ table: [] } as never);
 
       const { GET } = await import("@/app/api/standings/route");
       const request = new NextRequest("http://localhost:3000/api/standings");

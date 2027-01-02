@@ -5,10 +5,10 @@ import Image from "next/image";
 import { getCachedMatchById, parseMatchId } from "@/lib/matches/cachedMatches";
 import { Match } from "@/types/match";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
-import LoadingSpinner from "@/components/LoadingSpinner";
 import ShareMatch from "@/components/match/ShareMatch";
 import BetisLogo from "@/components/BetisLogo";
-import { Suspense, type ReactNode } from "react";
+import type { ReactNode } from "react";
+import { log } from "@/lib/utils/logger";
 import {
   KICKOFF_TBC,
   SCOTTISH_TIME,
@@ -19,6 +19,7 @@ import {
 import { getCompetitionDisplayName } from "@/lib/constants/competitions";
 import { PUB } from "@/lib/constants/pena";
 import { ROUTES, alternatesFor, type Locale } from "@/lib/i18n/locale";
+import { REAL_BETIS_TEAM_ID } from "@/lib/constants/team";
 
 export interface MatchDetailPageProps {
   params: Promise<{ matchId: string }>;
@@ -38,6 +39,9 @@ const TEXT = {
     watchAt: "Lo vemos en el",
     directions: "Cómo llegar",
     back: "Volver a Partidos",
+    unavailable: "Partido no disponible",
+    unavailableText:
+      "No hemos podido cargar este partido. Vuelve a intentarlo en unos minutos.",
     status: {
       IN_PLAY: "En juego",
       PAUSED: "Pausado",
@@ -60,6 +64,9 @@ const TEXT = {
     watchAt: "We are watching it at the",
     directions: "Directions",
     back: "Back to matches",
+    unavailable: "Match not available",
+    unavailableText:
+      "We could not load this match. Please try again in a few minutes.",
     status: {
       IN_PLAY: "In play",
       PAUSED: "Paused",
@@ -96,7 +103,9 @@ export async function matchDetailMetadata(
     }
 
     const opponent =
-      match.homeTeam.id === 90 ? match.awayTeam.name : match.homeTeam.name;
+      match.homeTeam.id === REAL_BETIS_TEAM_ID
+        ? match.awayTeam.name
+        : match.homeTeam.name;
     const date = matchDate(match.utcDate);
 
     return {
@@ -105,7 +114,7 @@ export async function matchDetailMetadata(
       alternates: alternatesFor("matches", locale, `/${matchId}`),
     };
   } catch (error) {
-    console.error("Error generating metadata:", error);
+    log.error("Could not build the match metadata", error, { matchId });
     return {
       title: t.fallbackTitle,
     };
@@ -126,7 +135,7 @@ function getMatchResult(match: Match): string | null {
 
 // Check if Betis is playing at home
 function isBetisHome(match: Match): boolean {
-  return match.homeTeam.id === 90; // Real Betis team ID
+  return match.homeTeam.id === REAL_BETIS_TEAM_ID;
 }
 
 // Get opponent team
@@ -139,20 +148,8 @@ function getOpponent(match: Match): { name: string; crest: string } {
 }
 
 // Main component for rendering match details
-async function MatchDetailContent({
-  matchId,
-  locale,
-}: {
-  matchId: number;
-  locale: Locale;
-}) {
+function MatchDetail({ match, locale }: { match: Match; locale: Locale }) {
   const t = TEXT[locale];
-  const match = await getCachedMatchById(matchId);
-
-  if (!match) {
-    notFound();
-  }
-
   const date = matchDate(match.utcDate);
   const time = matchTime(match.utcDate);
   const timeConfirmed = isKickoffConfirmed(match.status);
@@ -284,7 +281,33 @@ function Team({
   );
 }
 
-// Main page component with error boundary and loading
+// Shown when football-data.org cannot be reached: we do not know whether the
+// match exists, so this is not the 404 page.
+function MatchUnavailable({ locale }: { locale: Locale }) {
+  const t = TEXT[locale];
+  return (
+    <div className="min-h-screen bg-tartan-page px-4 py-8">
+      <div
+        role="alert"
+        className="mx-auto max-w-xl rounded-lg bg-white p-8 text-center shadow-sm"
+      >
+        <h1 className="font-display text-2xl font-bold uppercase">
+          {t.unavailable}
+        </h1>
+        <p className="mt-3 text-tartan-muted">{t.unavailableText}</p>
+        <Link
+          href={ROUTES.matches[locale]}
+          className="mt-4 inline-block font-semibold text-tartan-blue underline"
+        >
+          ← {t.back}
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+// The lookup happens here, with no Suspense boundary above it, so that
+// notFound() runs before the response starts and the status is 404.
 export async function renderMatchDetail(
   { params }: MatchDetailPageProps,
   locale: Locale,
@@ -296,17 +319,21 @@ export async function renderMatchDetail(
     notFound();
   }
 
+  let match: Match | null;
+  try {
+    match = await getCachedMatchById(matchId);
+  } catch (error) {
+    log.error("Match lookup failed", error, { matchId });
+    return <MatchUnavailable locale={locale} />;
+  }
+
+  if (!match) {
+    notFound();
+  }
+
   return (
     <ErrorBoundary>
-      <Suspense
-        fallback={
-          <div className="min-h-screen bg-tartan-page flex items-center justify-center">
-            <LoadingSpinner />
-          </div>
-        }
-      >
-        <MatchDetailContent matchId={matchId} locale={locale} />
-      </Suspense>
+      <MatchDetail match={match} locale={locale} />
     </ErrorBoundary>
   );
 }

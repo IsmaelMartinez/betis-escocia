@@ -1,4 +1,4 @@
-name: Standings health check
+name: Standings and matches health check
 
 # Calls the production standings endpoint once a day and fails when the
 # endpoint is down, the table does not have 20 teams, or the table is stale.
@@ -6,6 +6,7 @@ name: Standings health check
 # (an expired API key, for example), so staleness is what reveals an outage.
 # A request after the cache window starts a background refresh, so a stale
 # first answer gets one retry before it counts as a failure.
+# It also checks that the production matches endpoint answers with results.
 
 on:
   schedule:
@@ -59,5 +60,28 @@ jobs:
           fi
           if [ "$AGE" -gt "$MAX_AGE_SECONDS" ]; then
             echo "::error::Standings were last fetched ${AGE}s ago; football-data.org may be failing (check FOOTBALL_DATA_API_KEY)"
+            exit 1
+          fi
+
+  check-matches:
+    name: Check Betis matches
+    runs-on: ubuntu-latest
+    env:
+      URL: https://betis-escocia.vercel.app/api/matches?type=recent
+    steps:
+      - name: Request /api/matches
+        run: |
+          set -euo pipefail
+
+          HTTP_CODE=$(curl -s -o response.json -w "%{http_code}" "$URL")
+          echo "HTTP status: $HTTP_CODE"
+          if [ "$HTTP_CODE" -ne 200 ]; then
+            echo "::error::Matches endpoint returned HTTP $HTTP_CODE"
+            exit 1
+          fi
+          COUNT=$(jq -r '.matches | length' response.json)
+          echo "Recent matches: $COUNT"
+          if [ "$COUNT" -eq 0 ]; then
+            echo "::error::Matches endpoint returned no recent results"
             exit 1
           fi

@@ -1,8 +1,8 @@
-import axios from "axios";
 import { unstable_cache } from "next/cache";
 import {
-  FootballDataService,
-  StandingEntry,
+  fetchLaLigaStandings,
+  getCurrentFootballSeason,
+  type StandingEntry,
 } from "@/services/footballDataService";
 import { log } from "@/lib/utils/logger";
 
@@ -24,20 +24,18 @@ export type StandingsResponse = {
 
 /**
  * The current table. Throws when the upstream call fails or returns no
- * rows: the service reports a failure as an empty table, and throwing keeps
- * that out of the cache, so a brief outage does not blank the page for an
- * hour.
+ * rows: throwing keeps that out of the cache, so a brief outage does not
+ * blank the page for an hour.
  */
 export const getCachedStandings = unstable_cache(
   async (): Promise<StandingsResponse> => {
-    const service = new FootballDataService(axios.create());
-    const standings = await service.getLaLigaStandings();
+    const standings = await fetchLaLigaStandings(getCurrentFootballSeason());
 
-    if (!standings?.table?.length) {
+    if (!standings.table.length) {
       throw new Error("No se pudieron obtener las clasificaciones");
     }
 
-    log.info("Fetched fresh LaLiga standings", undefined, {
+    log.info("Fetched fresh LaLiga standings", {
       teamCount: standings.table.length,
     });
 

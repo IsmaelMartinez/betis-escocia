@@ -60,7 +60,7 @@ export default function AllMatches({ className = "" }: AllMatchesProps) {
   // request settles; a retry shows the loading state again first.
   const fetchAllMatches = useCallback(
     () =>
-      fetch("/api/matches?type=all&live=true")
+      fetch("/api/matches?type=all")
         .then(async (response) => {
           if (!response.ok) {
             throw new Error(`HTTP ${response.status}`);
@@ -70,10 +70,7 @@ export default function AllMatches({ className = "" }: AllMatchesProps) {
             (payload.matches ?? []).map(convertFootballDataMatchToCardProps),
           );
         })
-        .catch((err) => {
-          console.error("Error fetching matches:", err);
-          setFailed(true);
-        })
+        .catch(() => setFailed(true))
         .finally(() => setIsLoading(false)),
     [],
   );

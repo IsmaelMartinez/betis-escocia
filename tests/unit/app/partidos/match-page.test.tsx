@@ -1,6 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen } from "@testing-library/react";
-import type { ReactElement } from "react";
 import type { Match } from "@/types/match";
 import MatchDetailPage, {
   generateMetadata,
@@ -67,21 +66,14 @@ function match(overrides: Partial<Match> = {}): Match {
   };
 }
 
-/** Renders the page: the async match content sits inside ErrorBoundary > Suspense. */
 async function renderPage(id: string, Page = MatchDetailPage) {
-  const page = (await Page({
-    params: Promise.resolve({ matchId: id }),
-  })) as ReactElement<{ children: ReactElement<{ children: ReactElement }> }>;
-  const content = page.props.children.props.children as ReactElement<{
-    matchId: number;
-  }>;
-  const type = content.type as (p: {
-    matchId: number;
-  }) => Promise<ReactElement>;
-  return render(await type(content.props));
+  return render(await Page({ params: Promise.resolve({ matchId: id }) }));
 }
 
-beforeEach(() => vi.mocked(getCachedMatchById).mockReset());
+// Braces matter: a function returned from beforeEach is run as teardown.
+beforeEach(() => {
+  vi.mocked(getCachedMatchById).mockReset();
+});
 
 describe("/partidos/[matchId]", () => {
   it("shows a finished home match with its full score breakdown", async () => {
@@ -172,6 +164,20 @@ describe("/partidos/[matchId]", () => {
     vi.mocked(getCachedMatchById).mockResolvedValue(null);
     await expect(renderPage("999")).rejects.toThrow("NEXT_NOT_FOUND");
     await expect(renderPage("12abc")).rejects.toThrow("NEXT_NOT_FOUND");
+  });
+
+  it("does not claim the match is missing during an outage", async () => {
+    vi.mocked(getCachedMatchById).mockRejectedValue(new Error("upstream 503"));
+
+    await renderPage("501");
+
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "No hemos podido cargar este partido",
+    );
+    const m = await generateMetadata({
+      params: Promise.resolve({ matchId: "501" }),
+    });
+    expect(m.title).toBe("Detalles del partido - Peña Bética Escocesa");
   });
 });
 

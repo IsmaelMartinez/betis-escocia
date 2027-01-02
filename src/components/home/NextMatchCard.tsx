@@ -109,7 +109,7 @@ export default function NextMatchCard() {
 
   useEffect(() => {
     let cancelled = false;
-    fetch("/api/matches?type=upcoming&live=true")
+    fetch("/api/matches?type=upcoming")
       .then(async (res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const body = (await res.json()) as { matches?: Match[] };
