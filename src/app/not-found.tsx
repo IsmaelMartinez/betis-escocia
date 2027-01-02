@@ -24,8 +24,8 @@ export default function NotFound() {
     <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center px-4">
       <div className="max-w-md w-full text-center">
         <div className="mb-8">
-          <h1 className="text-6xl font-black text-betis-green mb-4">404</h1>
-          <h2 className="text-2xl font-bold text-betis-black mb-4">
+          <h1 className="text-6xl font-black text-betis-verde mb-4">404</h1>
+          <h2 className="text-2xl font-bold text-betis-negro mb-4">
             {t.title}
           </h2>
           <p className="text-gray-600 mb-8">{t.text}</p>
@@ -34,7 +34,7 @@ export default function NotFound() {
         <div className="space-y-4">
           <Link
             href={ROUTES.home[locale]}
-            className="inline-block bg-betis-green text-white px-6 py-3 rounded-lg font-semibold hover:bg-betis-green/90 transition-colors"
+            className="inline-block bg-tartan-green text-white px-6 py-3 rounded-lg font-semibold hover:bg-betis-verde-dark transition-colors"
           >
             {t.home}
           </Link>
