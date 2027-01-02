@@ -18,7 +18,7 @@ npm run test:e2e:headed  # Playwright with browser UI
 tests/
 ├── unit/                # Components, pages, hooks, data and library functions
 ├── integration/         # API routes and the football-data.org client
-└── setup.ts             # jest-dom matchers and polyfills for jsdom
+└── setup.ts             # jest-dom matchers, console silencing
 
 e2e/                     # Playwright specs (public routes only)
 ```
@@ -39,7 +39,7 @@ vi.mock("@/components/match/MatchCard", () => ({
 
 ### Mocking `fetch` for client components
 
-`AllMatches` and `UpcomingMatchesWidget` fetch from `/api/matches`. Stub `fetch` per test:
+`AllMatches` and `NextMatchCard` fetch from `/api/matches`. Stub `fetch` per test:
 
 ```typescript
 beforeEach(() => {
@@ -74,6 +74,10 @@ expect(data.matches).toBeInstanceOf(Array);
 ```
 
 Mock `FootballDataService` and `next/cache` so tests do not hit the live API or the Next.js cache. See `tests/integration/api/matches-comprehensive.test.ts` for a working example.
+
+## Type-checking
+
+`npm run type-check` covers `tests/` and `e2e/` as well as `src/`.
 
 ## E2E
 
