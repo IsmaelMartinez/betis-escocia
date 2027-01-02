@@ -10,7 +10,7 @@ The peña voted anonymously on five design directions at `/votacion` (#553, #558
 
 Next:
 
-- Move to the voted domain, rbetisescocia.com, with betisedinburgh.com redirecting to it.
+- Optionally register betisedinburgh.com and redirect it to rbetisescocia.com, the voted domain the site has used since January 2027.
 - A photo gallery once there are peña photos to show; until then the site links to Instagram.
 
 ## Completed: static-site simplification

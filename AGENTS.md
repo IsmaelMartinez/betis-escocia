@@ -150,7 +150,7 @@ Only one variable is required:
 
 Optional:
 
-- `NEXT_PUBLIC_SITE_URL`: used by `sitemap.ts` and `metadataBase`; defaults to the production Vercel URL
+- `NEXT_PUBLIC_SITE_URL`: used by `sitemap.ts` and `metadataBase`; defaults to https://rbetisescocia.com
 - `GOOGLE_SITE_VERIFICATION`: Google Search Console verification meta tag
 - `FOOTBALL_DATA_API_URL`: overrides the football-data.org base URL
 
