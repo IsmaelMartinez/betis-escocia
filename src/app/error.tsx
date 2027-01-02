@@ -46,7 +46,7 @@ export default function Error({
         <div className="space-y-4">
           <button
             onClick={() => reset()}
-            className="inline-block bg-betis-verde text-white px-6 py-3 rounded-lg font-semibold hover:bg-betis-verde-dark transition-colors mr-4"
+            className="inline-block bg-tartan-green text-white px-6 py-3 rounded-lg font-semibold hover:bg-betis-verde-dark transition-colors mr-4"
           >
             {t.retry}
           </button>

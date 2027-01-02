@@ -6,9 +6,9 @@ The site deploys to Vercel through its GitHub integration. Merging to `main` tri
 
 1. Connect the GitHub repository to a Vercel project.
 2. Set the environment variables (see below).
-3. `main` is protected by a repository ruleset: changes go through a PR, and the `Tests (Required)` check must pass before merge.
+3. `main` is protected by a repository ruleset: changes go through a PR, and the `Tests (Required)`, `E2E (Playwright)`, CodeQL and OSV-Scanner checks must pass before merge.
 
-`vercel.json` installs with `npm ci`, pins the region to `lhr1` (London) and limits API functions to 10 seconds.
+`vercel.json` installs with `npm ci` and pins the region to `lhr1` (London).
 
 ## Environment variables
 
@@ -21,14 +21,14 @@ Set these in the Vercel project's "Environment Variables" panel. Required ones m
 | `GOOGLE_SITE_VERIFICATION` | Server (build)  | Optional  | Google Search Console verification.       |
 | `FOOTBALL_DATA_API_URL`    | Server          | Optional  | Overrides the football-data.org base URL. |
 
-Vercel Analytics and Speed Insights are rendered only when `VERCEL=1`, which Vercel sets on its own builds.
+Vercel Analytics and Speed Insights are rendered only when `VERCEL=1`, which Vercel sets on its own builds. There is no external error monitoring, so the Vercel logs are the only post-deploy signal for errors.
 
 ## CI
 
 `.github/workflows/ci.yml` runs on PRs to `main` and on pushes to `main` and `staging`. It has two jobs:
 
-- `Tests (Required)` runs lint, type-check, the Vitest suite with coverage (failing below the thresholds in `vitest.config.ts`), and the production build. It uploads coverage to Codecov and is the merge gate. Only the build step receives `FOOTBALL_DATA_API_KEY`.
-- `E2E (Playwright)` builds the site and runs the Playwright suite in Chromium against `next start`. It runs without the football-data.org key, so every page must render when the API is unavailable. It is not a required check.
+- `Tests (Required)` runs lint, the format check, type-check, the Vitest suite with coverage (failing below the thresholds in `vitest.config.ts`), and the production build. It uploads coverage to Codecov. Only the build step receives `FOOTBALL_DATA_API_KEY`.
+- `E2E (Playwright)` builds the site and runs the Playwright suite in Chromium against `next start`. It runs without the football-data.org key, so every page must render when the API is unavailable.
 
 GitHub's default CodeQL setup runs separately, and `.github/workflows/osv-scanner.yml` scans dependencies for known vulnerabilities. The Vercel preview deploy is non-blocking but useful for a manual check.
 
@@ -51,7 +51,7 @@ Static assets (`/images/*`, `/_next/static/*`, `/fonts/*`) have one-year immutab
 
 ## Domains and DNS
 
-Vercel handles the canonical Vercel URL and SSL. If a custom domain is added, set `NEXT_PUBLIC_SITE_URL` so the sitemap, the Open Graph metadata and the voting route's same-origin check use it.
+Vercel handles the canonical Vercel URL and SSL. If a custom domain is added, set `NEXT_PUBLIC_SITE_URL` so the sitemap and the Open Graph metadata use it.
 
 ## Rollback
 

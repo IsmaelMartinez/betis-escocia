@@ -38,9 +38,9 @@ export function formatForm(form: string): string[] {
 export function getFormResultStyle(result: string): string {
   switch (result) {
     case "W":
-      return "bg-betis-verde text-white";
+      return "bg-tartan-green text-white";
     case "D":
-      return "bg-betis-oro text-white";
+      return "bg-betis-oro text-tartan-navy";
     case "L":
       return "bg-red-500 text-white";
     default:

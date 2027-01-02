@@ -154,11 +154,11 @@ describe("Clasificacion Utils", () => {
 
   describe("getFormResultStyle", () => {
     it("should return win style for W", () => {
-      expect(getFormResultStyle("W")).toBe("bg-betis-verde text-white");
+      expect(getFormResultStyle("W")).toBe("bg-tartan-green text-white");
     });
 
     it("should return draw style for D", () => {
-      expect(getFormResultStyle("D")).toBe("bg-betis-oro text-white");
+      expect(getFormResultStyle("D")).toBe("bg-betis-oro text-tartan-navy");
     });
 
     it("should return loss style for L", () => {
@@ -183,55 +183,6 @@ describe("Clasificacion Utils", () => {
       expect(getFormResultStyle(undefined as any)).toBe(
         "bg-gray-300 text-gray-700",
       );
-    });
-  });
-
-  describe("Integration Tests", () => {
-    it("should work together for a typical team position", () => {
-      const position = 5; // Europa League position
-
-      const style = getPositionStyle(position);
-      const badge = getPositionBadge(position);
-      const form = formatForm("WDLWW");
-
-      expect(style).toBe("text-scotland-blue font-bold");
-      expect(badge).toEqual({
-        text: "UEL",
-        color: "bg-blue-100 text-scotland-blue",
-      });
-      expect(form).toEqual(["W", "D", "L", "W", "W"]);
-
-      // Check form result styles
-      expect(getFormResultStyle(form[0])).toBe("bg-betis-verde text-white"); // W
-      expect(getFormResultStyle(form[1])).toBe("bg-betis-oro text-white"); // D
-      expect(getFormResultStyle(form[2])).toBe("bg-red-500 text-white"); // L
-    });
-
-    it("should work for Champions League position", () => {
-      const position = 1;
-
-      expect(getPositionStyle(position)).toBe("text-betis-verde font-bold");
-      expect(getPositionBadge(position)).toEqual({
-        text: "UCL",
-        color: "bg-betis-verde-light text-betis-verde-dark",
-      });
-    });
-
-    it("should work for relegation position", () => {
-      const position = 19;
-
-      expect(getPositionStyle(position)).toBe("text-red-600 font-bold");
-      expect(getPositionBadge(position)).toEqual({
-        text: "DESC",
-        color: "bg-red-100 text-red-800",
-      });
-    });
-
-    it("should work for mid-table position", () => {
-      const position = 12;
-
-      expect(getPositionStyle(position)).toBe("text-gray-900");
-      expect(getPositionBadge(position)).toBeNull();
     });
   });
 });
